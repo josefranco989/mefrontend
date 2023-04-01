@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo 'Styling, testing and building your project before committing'
+
+yarn check-types || {
+    echo '❌ Failed type check ❌'
+    false;
+}
+
+yarn check-format || {
+    echo '❌ Failed format check ❌'
+    false;
+}
+
+yarn check-lint || {
+    echo '❌ Failed eslint check ❌'
+    false;
+}
+
+echo 'Format and Type checks passed, creating build...'
+
+yarn build || {
+    echo '❌ Build failed, View the errors above to see why ❌'
+    false;
+}
+
+echo '✅ Build check passed, commiting code now.. ️‍🔥 ️‍🔥'
