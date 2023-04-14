@@ -24,7 +24,7 @@ export default function Home() {
             alignItems: 'center',
           }}
         >
-          <Typography variant="h3" color="custom.electric500" gutterBottom>
+          <Typography variant="text1" color="electric600" gutterBottom>
             Welcome to meTokens
           </Typography>
         </Box>
