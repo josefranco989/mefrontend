@@ -5,8 +5,50 @@ import { PaletteOptions } from "@mui/material/styles";
 
 declare module "@mui/material/styles" {
   interface Palette {
+    // Define additional color options
     electric100: string;
+    electric200: string;
+    electric250: string;
+    electric300: string;
+    electric400: string;
+    electric500: string;
+    electric600: string;
+    electric700: string;
+    glass0: string;
+    glass100: string;
+    glass200: string;
+    glass300: string;
+    glass400: string;
+    glass500: string;
+    glass600: string;
+    glass700: string;
+    glass800: string;
+    glass900: string;
+    green100: string;
+    green200: string;
+    green300: string;
+    green400: string;
+    red100: string;
+    red200: string;
+    red300: string;
+    red400: string;
+    yellow100: string;
+    yellow200: string;
+    yellow300: string;
+    yellow400: string;
+    black: string;
+    gray1: string;
+    gray2: string;
+    gray3: string;
+    gray4: string;
+    gray5: string;
+    gray6: string;
+    gray7: string;
+    gray8: string;
+    gray9: string;
+    white: string;
   }
+
   interface PaletteOptions {
     // Define additional color options
     electric100: string;

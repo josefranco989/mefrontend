@@ -111,10 +111,10 @@ const theme = createTheme({
     MuiAppBar: {
       styleOverrides: {
         colorPrimary: {
-          backgroundColor: "white"
-        }
-      }
-    }
+          backgroundColor: "white",
+        },
+      },
+    },
   },
   typography: {
     fontFamily: manrope.style.fontFamily,
