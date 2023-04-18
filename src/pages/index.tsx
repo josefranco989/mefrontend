@@ -1,11 +1,9 @@
 import Head from "next/head";
-import Container from '@mui/material/Container';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import theme from "styles/theme/theme";
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
+import Box from "@mui/material/Box";
 
 export default function Home() {
-
   return (
     <>
       <Head>
@@ -18,10 +16,10 @@ export default function Home() {
         <Box
           sx={{
             my: 4,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
           }}
         >
           <Typography variant="text1" color="electric600" gutterBottom>

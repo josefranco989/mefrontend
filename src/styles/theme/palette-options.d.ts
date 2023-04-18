@@ -1,9 +1,8 @@
 // Import the PaletteOptions interface from the Material-UI library's styles module
-import { PaletteOptions } from '@mui/material/styles';
+import { PaletteOptions } from "@mui/material/styles";
 
 // Declare a new property for the PaletteOptions interface
-declare module '@mui/material/styles' {
-
+declare module "@mui/material/styles" {
   interface PaletteOptions {
     // Define additional color options
     electric100: string;
@@ -81,7 +80,7 @@ declare module '@mui/material/styles' {
 
 // Declare a new property for the TypographyPropsVariantOverrides interface
 // This is used to specify which values are allowed for the `variant` prop of the `Typography` component
-declare module '@mui/material/Typography' {
+declare module "@mui/material/Typography" {
   interface TypographyPropsVariantOverrides {
     // Allow the new variants defined in the TypographyVariants interface
     fontStyle: true;
