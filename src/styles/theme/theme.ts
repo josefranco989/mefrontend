@@ -60,7 +60,7 @@ const colorsPalette = {
   gray8: "#F4F4F4",
   gray9: "#FAFAFA",
   white: "#FFF",
-}
+};
 
 // Create a theme instance.
 const theme = createTheme({
@@ -106,6 +106,15 @@ const theme = createTheme({
     gray8: "#F4F4F4",
     gray9: "#FAFAFA",
     white: "#FFF",
+  },
+  components: {
+    MuiAppBar: {
+      styleOverrides: {
+        colorPrimary: {
+          backgroundColor: "white"
+        }
+      }
+    }
   },
   typography: {
     fontFamily: manrope.style.fontFamily,

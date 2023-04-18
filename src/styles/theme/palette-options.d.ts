@@ -2,7 +2,11 @@
 import { PaletteOptions } from "@mui/material/styles";
 
 // Declare a new property for the PaletteOptions interface
+
 declare module "@mui/material/styles" {
+  interface Palette {
+    electric100: string;
+  }
   interface PaletteOptions {
     // Define additional color options
     electric100: string;
