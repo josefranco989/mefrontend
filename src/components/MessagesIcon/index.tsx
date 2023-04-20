@@ -9,7 +9,7 @@ const BadgeIcon = styled(Badge)<BadgeProps>(({ theme }) => ({
 
 export default function MessagesIcon() {
   return (
-    <BadgeIcon badgeContent={4} color="primary">
+    <BadgeIcon badgeContent={4} color="error">
       <MailIcon color="action" />
     </BadgeIcon>
   );
