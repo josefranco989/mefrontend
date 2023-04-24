@@ -6,47 +6,47 @@ import { styled } from "@mui/material/styles";
 import ListItemText, { ListItemTextProps } from "@mui/material/ListItemText";
 
 const MeTokensListItemText = styled(ListItemText)<ListItemTextProps>(({ theme }) => ({
-    fontFamily: theme.typography.fontFamily
+  fontFamily: theme.typography.fontFamily,
 }));
 
 const MenuItems = () => {
-    return (
-        <div>
-            <Toolbar />
-            <List>
-                <ListItem key="discover" disablePadding>
-                    <ListItemButton>
-                        <MeTokensListItemText primary={"Discover"} />
-                    </ListItemButton>
-                </ListItem>
-                <ListItem key="my-me-token" disablePadding>
-                    <ListItemButton>
-                        <MeTokensListItemText primary={"My meToken"} />
-                    </ListItemButton>
-                </ListItem>
-                <ListItem key="portfolio" disablePadding>
-                    <ListItemButton>
-                        <MeTokensListItemText primary={"My Portfolio"} />
-                    </ListItemButton>
-                </ListItem>
-                <ListItem key="dao" disablePadding>
-                    <ListItemButton>
-                        <MeTokensListItemText primary={"DAO"} />
-                    </ListItemButton>
-                </ListItem>
-                <ListItem key="settings" disablePadding>
-                    <ListItemButton>
-                        <MeTokensListItemText primary={"Settings"} />
-                    </ListItemButton>
-                </ListItem>
-                <ListItem key="docs" disablePadding>
-                    <ListItemButton>
-                        <MeTokensListItemText primary={"Docs"} />
-                    </ListItemButton>
-                </ListItem>
-            </List>
-        </div>
-    );
-}
+  return (
+    <div>
+      <Toolbar />
+      <List>
+        <ListItem key="discover" disablePadding>
+          <ListItemButton>
+            <MeTokensListItemText primary={"Discover"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem key="my-me-token" disablePadding>
+          <ListItemButton>
+            <MeTokensListItemText primary={"My meToken"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem key="portfolio" disablePadding>
+          <ListItemButton>
+            <MeTokensListItemText primary={"My Portfolio"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem key="dao" disablePadding>
+          <ListItemButton>
+            <MeTokensListItemText primary={"DAO"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem key="settings" disablePadding>
+          <ListItemButton>
+            <MeTokensListItemText primary={"Settings"} />
+          </ListItemButton>
+        </ListItem>
+        <ListItem key="docs" disablePadding>
+          <ListItemButton>
+            <MeTokensListItemText primary={"Docs"} />
+          </ListItemButton>
+        </ListItem>
+      </List>
+    </div>
+  );
+};
 
-export default MenuItems
+export default MenuItems;
