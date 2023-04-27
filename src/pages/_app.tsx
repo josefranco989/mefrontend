@@ -7,6 +7,7 @@ import { CacheProvider, EmotionCache } from "@emotion/react";
 import theme from "../styles/theme/theme";
 import createEmotionCache from "../utils/createEmotionCache";
 import Sidebar from "components/Sidebar";
+import { Footer } from "components/Footer";
 
 // Client-side cache, shared for the whole session of the user in the browser.
 const clientSideEmotionCache = createEmotionCache();
@@ -25,7 +26,6 @@ export default function MyApp(props: MyAppProps) {
       <ThemeProvider theme={theme}>
         {/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
         <CssBaseline />
-        <Sidebar />
         <Component {...pageProps} />
       </ThemeProvider>
     </CacheProvider>

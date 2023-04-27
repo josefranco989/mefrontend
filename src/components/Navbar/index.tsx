@@ -45,7 +45,7 @@ function ResponsiveAppBar() {
   };
 
   return (
-    <MeTokensNavbar position="static" elevation={0} sx={{ zIndex: 999 }}>
+    <MeTokensNavbar position="fixed" elevation={0} sx={{ zIndex: 999 }}>
       <MeTokensNavbarContainer maxWidth="xl">
         <Toolbar disableGutters sx={{ borderBottom: 1 }}>
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "flex" } }}>

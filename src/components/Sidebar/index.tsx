@@ -1,83 +1,55 @@
-import * as React from "react";
-import Box from "@mui/material/Box";
-import CssBaseline from "@mui/material/CssBaseline";
-import Drawer from "@mui/material/Drawer";
-import MeTokensAppBar from "components/Navbar/index";
-import MenuItems from "./MenuItems";
+import { styled } from "@mui/material/styles";
+import ResponsiveAppBar from "components/Navbar";
+import { NAV_ITEMS } from "utils/data";
 
-const drawerWidth = 240;
+const Breakpoints = {
+  xs: 320,
+  sm: 768,
+  md: 1200,
+  lg: 1600,
+};
 
-interface Props {
-  /**
-   * Injected by the documentation to work in an iframe.
-   * You won't need it on your project.
-   */
-  window?: () => Window;
-}
+// const navItems = NAV_ITEMS(false, address);
 
-export default function Sidebar(props: Props) {
-  const { window } = props;
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+const navItems = [
+  { name: "Discover", location: "/" },
+  { name: "Create", location: "/" },
+  { name: "My Portfolio", location: "/" },
+  { name: "Settings", location: "/" },
+  { name: "Docs", location: "/" },
+];
 
-  const handleDrawerToggle = () => {
-    setMobileOpen(!mobileOpen);
-  };
+const Navbar = styled("div")(({ theme }) => ({
+  backgroundColor: theme.palette.glass0,
+  display: "none",
+  height: "calc(100vh - 80px)",
+  flexDirection: "column",
+  gap: "24px",
+  padding: "40px 0 0 32px",
+  position: "fixed",
+  top: "100px",
+  width: "235px",
+  zIndex: 2,
+  [`@media(min-width: ${Breakpoints.sm}px)`]: {
+    display: "flex",
+  },
+}));
 
-  const container = window !== undefined ? () => window().document.body : undefined;
+const NavItem = styled("div")(({ theme }) => ({
+  cursor: "pointer",
+}));
 
+export default function Sidebar() {
   return (
     <>
-      <MeTokensAppBar />
-
-      <Box
-        sx={{
-          display: "flex",
-          border: 0,
-        }}
-      >
-        <CssBaseline />
-
-        <Box
-          component="nav"
-          sx={{
-            width: { sm: drawerWidth },
-            flexShrink: { sm: 0 },
-            zIndex: 1,
-            border: 0,
-          }}
-          aria-label="mailbox folders"
-        >
-          {/* The implementation can be swapped with js to avoid SEO duplication of links. */}
-          <Drawer
-            container={container}
-            variant="temporary"
-            open={mobileOpen}
-            onClose={handleDrawerToggle}
-            ModalProps={{
-              keepMounted: true, // Better open performance on mobile.
-            }}
-            sx={{
-              zIndex: 1,
-              border: 0,
-              display: { xs: "block", sm: "none" },
-              "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth, border: 0 },
-            }}
-          >
-            <MenuItems />
-          </Drawer>
-
-          <Drawer
-            variant="permanent"
-            sx={{
-              display: { xs: "none", sm: "block" },
-              "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth, border: 0 },
-            }}
-            open
-          >
-            <MenuItems />
-          </Drawer>
-        </Box>
-      </Box>
+      <ResponsiveAppBar />
+      <Navbar>
+        {navItems.map((item, index) => (
+          <NavItem key={index}>
+            <div style={{ display: "flex", gap: "6px" }}>{item.name}</div>
+          </NavItem>
+        ))}
+      </Navbar>
     </>
   );
 }

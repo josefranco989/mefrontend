@@ -1,11 +1,7 @@
 import { styled } from "@mui/material/styles";
 import { Box, BoxProps, Card, CardProps, Typography, TypographyProps } from "@mui/material";
 
-export const DiscoverBox = styled(Box)<BoxProps>(({ theme }) => ({
-  marginLeft: 267,
-  marginRight: 50,
-  marginTop: 90,
-}));
+export const DiscoverBox = styled(Box)<BoxProps>(({ theme }) => ({}));
 
 export const DiscoverBoxHeader = styled("div")(({ theme }) => ({
   paddingInline: "0px",
