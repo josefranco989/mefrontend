@@ -4,6 +4,7 @@ import ProfileAvatar from "./Avatar";
 import { Typography, TypographyProps, useMediaQuery } from "@mui/material";
 import ProfileBio from "./ProfileBio";
 import { breakpoints } from "styles/theme";
+import ProfileActions from "./ProfileActions";
 // import { ReactComponent as OpenInNew } from '../images/openInNew.svg';
 
 const ProfileBanner = styled("div")(({ theme }) => ({
@@ -116,7 +117,9 @@ const ProfileContainer = () => {
                 }
               />
             )}
-            <ProfileActionsAndSocialsContainer></ProfileActionsAndSocialsContainer>
+            <ProfileActionsAndSocialsContainer>
+              <ProfileActions />
+            </ProfileActionsAndSocialsContainer>
           </ProfileInfoContainer>
         </div>
       </div>

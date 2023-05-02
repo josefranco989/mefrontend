@@ -5,6 +5,7 @@ import { breakpoints } from "styles/theme";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import TokenSwap from "components/TokenSwap";
 import { useMediaQuery } from "@mui/material";
+import ProfileSkeleton from "components/UI/Profile/ProfileSkeleton";
 
 const ProfilePageContainer = styled("div")(({ theme }) => ({
   alignItems: "flex-start",
@@ -57,27 +58,34 @@ const Profile = () => {
   const router = useRouter();
   const { id } = router.query;
 
+  const isConnecting = false;
+  const isLoadingProfile = false;
+
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   return (
     <MainLayout>
-      <ProfilePageContainer>
-        <ProfilePageContainerLeft>
-          <ProfileContainer />
-          {!sm && (
-            <ProfilePageTokenSwapContainer>
-              <TokenSwap />
-            </ProfilePageTokenSwapContainer>
-          )}
-        </ProfilePageContainerLeft>
-        <ProfilePageContainerRight>
-          {sm && (
-            <ProfilePageTokenSwapContainer>
-              <TokenSwap />
-            </ProfilePageTokenSwapContainer>
-          )}
-        </ProfilePageContainerRight>
-      </ProfilePageContainer>
+      {!isConnecting && !isLoadingProfile ? (
+        <ProfilePageContainer>
+          <ProfilePageContainerLeft>
+            <ProfileContainer />
+            {!sm && (
+              <ProfilePageTokenSwapContainer>
+                <TokenSwap />
+              </ProfilePageTokenSwapContainer>
+            )}
+          </ProfilePageContainerLeft>
+          <ProfilePageContainerRight>
+            {sm && (
+              <ProfilePageTokenSwapContainer>
+                <TokenSwap />
+              </ProfilePageTokenSwapContainer>
+            )}
+          </ProfilePageContainerRight>
+        </ProfilePageContainer>
+      ) : (
+        <ProfileSkeleton />
+      )}
     </MainLayout>
   );
 };
