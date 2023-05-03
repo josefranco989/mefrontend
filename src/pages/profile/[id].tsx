@@ -1,3 +1,4 @@
+// import react, {useState, useEffect} from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { styled } from "@mui/material/styles";
@@ -75,6 +76,7 @@ const Profile = () => {
               </ProfilePageTokenSwapContainer>
             )}
           </ProfilePageContainerLeft>
+
           <ProfilePageContainerRight>
             {sm && (
               <ProfilePageTokenSwapContainer>

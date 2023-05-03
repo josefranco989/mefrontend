@@ -1,7 +1,14 @@
 import { styled } from "@mui/material";
-import TokenInput from "components/Input/TokenInput";
+// import TokenInput from "components/Input/TokenInput";
 import switchIcon from "images/switch.svg";
 import Image from "next/image";
+// No SSR
+import dynamic from "next/dynamic";
+
+// Dinamic Components (with no SSR)
+const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
+  ssr: false,
+});
 
 const TokenSwapContainer = styled("div")(({ theme }) => ({
   background: theme.palette.glass100,

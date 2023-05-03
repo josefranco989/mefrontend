@@ -1,27 +1,7 @@
-import type {
-  DailyCurrencyPriceCandlesDetailsFragment,
-  DailyMeTokenDetailsFragment,
-  DailyTokenHistoryDetailsFragment,
-  HoldingStateDetailsFragment,
-  HourlyCurrencyPriceCandlesDetailsFragment,
-  HourlyMeTokenDetailsFragment,
-  HourlyTokenHistoryDetailsFragment,
-  LatestMeTokenStateDetailsFragment,
-  MeTokenDetailsFragment,
-  MeTokenHoldingDetailsFragment,
-  PortfolioHistoryDetailsFragment,
-  TopHolderDetailsFragment,
-  TransactionDetailsFragment,
-  UserHoldingStateHistoryDetailsFragment,
-} from "graphql/autogen/types";
-import type {
-  CurrencyPriceCandle,
-  Holding,
-  MeToken2,
-  MeTokenState,
-  TokenTransaction,
-  User,
-} from "web3/types";
+import IPFSGatewayTools from "@pinata/ipfs-gateway-tools/dist/browser";
+import { ADDRESS_ZERO, IPFS_GATEWAY } from "web3/constants";
+
+const gatewayTools = new IPFSGatewayTools();
 
 export const MILLISECONDS_MINUTE = 60 * 1000;
 export const MILLISECONDS_HOUR = MILLISECONDS_MINUTE * 60;
@@ -29,20 +9,6 @@ export const MILLISECONDS_DAY = MILLISECONDS_HOUR * 24;
 export const MILLISECONDS_WEEK = MILLISECONDS_DAY * 7;
 export const MILLISECONDS_MONTH = MILLISECONDS_DAY * 30;
 export const MILLISECONDS_YEAR = MILLISECONDS_MONTH * 12;
-
-export const parseMeToken = (
-  meTokenDetails:
-    | MeTokenState
-    | HourlyMeTokenDetailsFragment
-    | DailyMeTokenDetailsFragment
-    | MeTokenDetailsFragment
-    | LatestMeTokenStateDetailsFragment
-    | MeTokenHoldingDetailsFragment
-    | DailyTokenHistoryDetailsFragment
-    | HourlyTokenHistoryDetailsFragment,
-): MeToken2 => ({
-  ...meTokenDetails,
-});
 
 export const TIMEFRAME_TO_SECONDS: { [key: string]: number } = {
   "24HR": Math.round((Date.now() - MILLISECONDS_DAY) / 1000),
@@ -79,9 +45,15 @@ export const formatNumber = (num: number | string, decimals?: number): string =>
   if (typeof num === "string") num = num.replace(/,/g, "");
   if (!Number(num)) return "0"; // Don't append decimals to 0
   // If number contains 5 decimals than format with appropriate suffix
-  if (num >= 10 ** 5) return formatLargeNumber(Math.abs(+num));
+  if (+num >= 10 ** 5) return formatLargeNumber(Math.abs(+num));
   return (Math.floor(Math.abs(Number(num)) * 1_00) / 1_00).toLocaleString(undefined, {
     minimumFractionDigits: decimals ?? 2,
     maximumFractionDigits: decimals ?? 2,
   });
+};
+
+export const parseIpfsImage = (src: string): string => {
+  if (!src) return "";
+  // return gatewayTools.convertToDesiredGateway(src, IPFS_GATEWAY);
+  return src.replace("ipfs://", "https://metokens.mypinata.cloud/ipfs/");
 };

@@ -1,43 +1,49 @@
 import { styled } from "@mui/material/styles";
+import { parseIpfsImage } from "utils/utils";
+import bannerFive from "../../../images/banners/bannerFive.png";
+import bannerFour from "../../../images/banners/bannerFour.png";
+import bannerOne from "../../../images/banners/bannerOne.png";
+import bannerThree from "../../../images/banners/bannerThree.png";
+import bannerTwo from "../../../images/banners/bannerTwo.png";
+import { CSSProperties, ReactNode } from "react";
+
+const BANNERS = [bannerOne, bannerTwo, bannerThree, bannerFour, bannerFive];
 
 interface DiscoverCardBannerProps {
-  cardBanner: string;
+  background: {
+    original: {
+      src: string;
+      width?: number;
+      height?: number;
+      mimeType?: string;
+    };
+  } | null;
+  index: number;
+  children: ReactNode;
 }
 
-interface DiscoverCardAvatarProps {
-  cardAvatar: string;
-}
+const DiscoverCardBannerContainer = styled("div")(({ theme }) => ({
+  background: `${theme.palette.glass300}`,
+  backgroundSize: "cover",
+  borderRadius: "8px 8px 0px 0px",
+  height: "120px",
+  position: "relative",
+  width: "100%",
+}));
 
-export const DiscoverCardBanner = styled("div")<DiscoverCardBannerProps>(
-  ({ theme, cardBanner }) => ({
-    background: `${theme.palette.glass300}`,
-    backgroundImage: `url(${cardBanner})`,
-    backgroundSize: "cover",
-    borderRadius: "8px 8px 0px 0px",
-    height: "120px",
-    position: "relative",
-    width: "100%",
-  }),
-);
+const DiscoverCardBanner = ({ background, index, children }: DiscoverCardBannerProps) => {
+  return (
+    <DiscoverCardBannerContainer
+      style={{
+        backgroundImage:
+          background?.original?.src && background?.original?.src !== ""
+            ? `url(${parseIpfsImage(background.original.src)})`
+            : `url(${BANNERS[index % 5]})`,
+      }}
+    >
+      {children}
+    </DiscoverCardBannerContainer>
+  );
+};
 
-export const DiscoverCardAvatar = styled("div")<DiscoverCardAvatarProps>(
-  ({ theme, cardAvatar }) => ({
-    alignItems: "center",
-    backgroundImage: `url(${cardAvatar})`,
-    borderRadius: "50%",
-    cursor: "pointer",
-    display: "flex",
-    justifyContent: "center",
-    userSelect: "none",
-    backgroundPosition: "center",
-    backgroundSize: "contain",
-    height: "78px",
-    width: "78px",
-    //...
-    border: "2px solid white",
-    left: "24px",
-    marginInline: "auto",
-    position: "absolute",
-    top: "80px",
-  }),
-);
+export default DiscoverCardBanner;

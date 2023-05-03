@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Tooltip as ReactTooltip } from "react-tooltip";
+// import { Tooltip as ReactTooltip } from "react-tooltip";
 import { styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { RiUserFollowLine, RiUserUnfollowLine } from "react-icons/ri";
@@ -37,33 +37,31 @@ const ProfileActions = () => {
   const isFollowing = true;
   const hasToken = true;
 
-  const [isMounted, setIsMounted] = useState(false); // Need this for the react-tooltip on Next
-
-  useEffect(() => {
-    console.log("Mounted Check for Tooltip..");
-    setIsMounted(true);
-  }, []);
+  // useEffect(() => {
+  //   console.log("Mounted Check for Tooltip..");
+  //   setIsMounted(true);
+  // }, []);
 
   const sm = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   return (
     <>
-      {isMounted && <ReactTooltip id="profile-action-item" place={"top"} />}
+      {/* {isMounted && <ReactTooltip id="profile-action-item" place={"top"} />} */}
       {!ownProfile ? (
         <ActionsContainer>
           {showFollowButton &&
             (isFollowing ? (
               <MeTokenActionButton
-                data-tooltip-id="profile-action-item"
-                data-tooltip-content="Unfollow"
+              // data-tooltip-id="profile-action-item"
+              // data-tooltip-content="Unfollow"
               >
                 <RiUserUnfollowLine />
                 {sm && <div>Unfollow</div>}
               </MeTokenActionButton>
             ) : (
               <MeTokenActionButton
-                data-tooltip-id="profile-action-item"
-                data-tooltip-content="Follow"
+              // data-tooltip-id="profile-action-item"
+              // data-tooltip-content="Follow"
               >
                 <RiUserFollowLine />
                 {sm && <div>Follow</div>}
@@ -72,14 +70,17 @@ const ProfileActions = () => {
           {hasToken && (
             <MeTokenActionButton
               style={{ marginLeft: "auto" }}
-              data-tooltip-id="profile-action-item"
-              data-tooltip-content="Send"
+              // data-tooltip-id="profile-action-item"
+              // data-tooltip-content="Send"
             >
               <Image src={dollarSign} alt="Dollar" />
               {sm && <div>Send</div>}
             </MeTokenActionButton>
           )}
-          <MeTokenActionButton data-tooltip-id="profile-action-item" data-tooltip-content="Message">
+          <MeTokenActionButton
+          // data-tooltip-id="profile-action-item"
+          // data-tooltip-content="Message"
+          >
             <Image src={mail} alt="Message" />
             {sm && <div>Message</div>}
           </MeTokenActionButton>

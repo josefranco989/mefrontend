@@ -11,17 +11,37 @@ import {
   DiscoverCardContentTop,
 } from "components/UI/Discover/DiscoverCardsContainers";
 // ... Components
-import { DiscoverCardBanner, DiscoverCardAvatar } from "components/UI/Discover/DiscoverCardBanner";
 import { DiscoverCardContentTopLeft } from "components/UI/Discover/DiscoverCardContentTopLeft";
-import { DiscoverCardContentTopRight } from "components/UI/Discover/DiscoverCardContentTopRight";
 import { DiscoverCardDescriptionText } from "components/UI/Discover/DiscoverCardDescriptionText";
 import { DiscoverCardCategoryChip } from "components/UI/Discover/DiscoverCardCategoryChip";
 // TestData
 import meTokens from "../components/discoverPageTokens.json";
 import MainLayout from "components/Layouts/MainLayout";
+// Utils
+import { ProfileLocation } from "Locations";
+import Router from "next/router";
+import { CARD_PROFILE_IMAGE_STYLES } from "components/UI/Discover/CardLayout/data";
+// No SSR Experiment
+import dynamic from "next/dynamic";
+
+// Dinamic Components (with no SSR)
+const DiscoverCardBanner = dynamic(() => import("../components/UI/Discover/DiscoverCardBanner"), {
+  ssr: false,
+});
+const Avatar = dynamic(() => import("../components/Avatar/index"), {
+  ssr: false,
+});
+const DiscoverCardContentTopRight = dynamic(
+  () => import("../components/UI/Discover/DiscoverCardContentTopRight"),
+  {
+    ssr: false,
+  },
+);
 
 const Discover = () => {
   console.log(meTokens);
+  // Missing: Logic for query.
+
   return (
     <>
       <MainLayout>
@@ -45,28 +65,58 @@ const Discover = () => {
 
             <section>
               <DiscoverCardsBox>
-                {meTokens.map((item, i) => (
-                  <article key={i}>
-                    <DiscoverCards>
-                      <DiscoverCardBanner cardBanner={item.cardBanner}>
-                        <DiscoverCardAvatar cardAvatar={item.cardAvatar} />
-                      </DiscoverCardBanner>
-                      <DiscoverCardContent>
-                        <DiscoverCardContentTop>
-                          <DiscoverCardContentTopLeft
-                            tokenCreator={item.tokenCreator}
-                            tokenSymbol={item.tokenSymbol}
+                {meTokens.map((token, index: number) => {
+                  const {
+                    id,
+                    ownerAddress,
+                    ownerName,
+                    description,
+                    tags,
+                    metoken,
+                    image,
+                    background,
+                  } = token;
+
+                  const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
+
+                  // console.log(token);
+
+                  return (
+                    <article key={index}>
+                      <DiscoverCards
+                        key={`${id}-${index}`}
+                        onClick={() => Router.push(ProfileLocation(ownerAddress))}
+                      >
+                        <DiscoverCardBanner background={background} index={index}>
+                          <Avatar
+                            address={ownerAddress}
+                            height={78}
+                            image={image?.original?.src || ""}
+                            style={CARD_PROFILE_IMAGE_STYLES}
+                            width={78}
                           />
-                          <DiscoverCardContentTopRight tokenTVL={item.tokenTVL} />
-                        </DiscoverCardContentTop>
+                        </DiscoverCardBanner>
 
-                        <DiscoverCardDescriptionText descriptionText={item.descriptionText} />
+                        <DiscoverCardContent>
+                          <DiscoverCardContentTop>
+                            <DiscoverCardContentTopLeft
+                              tokenCreator={ownerName}
+                              tokenSymbol={metoken.symbol}
+                            />
+                            <DiscoverCardContentTopRight
+                              // FIXME: Must use hook
+                              tokenTVL={metoken.tvl.current}
+                            />
+                          </DiscoverCardContentTop>
 
-                        <DiscoverCardCategoryChip categories={item.categories} />
-                      </DiscoverCardContent>
-                    </DiscoverCards>
-                  </article>
-                ))}
+                          <DiscoverCardDescriptionText descriptionText={description} />
+
+                          <DiscoverCardCategoryChip categories={truncatedTags} />
+                        </DiscoverCardContent>
+                      </DiscoverCards>
+                    </article>
+                  );
+                })}
               </DiscoverCardsBox>
             </section>
           </section>

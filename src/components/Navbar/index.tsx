@@ -61,9 +61,9 @@ function ResponsiveAppBar() {
           </Box>
 
           <Box sx={{ flexGrow: 0 }}>
-            <Tooltip title="Open settings">
-              <WalletButton />
-            </Tooltip>
+            {/* <Tooltip title="Open settings"> */}
+            <WalletButton />
+            {/* </Tooltip> */}
             <Menu
               sx={{ mt: "45px" }}
               id="menu-appbar"

@@ -1,5 +1,6 @@
 import { styled } from "@mui/material/styles";
 import { Typography } from "@mui/material";
+import { formatNumber } from "utils/utils";
 
 interface DiscoverCardContentTopRightProps {
   tokenTVL: string;
@@ -11,7 +12,7 @@ const DiscoverCardContentTopRightContainer = styled("div")(({ theme }) => ({
   flexDirection: "column",
 }));
 
-export const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTopRightProps) => {
+const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTopRightProps) => {
   return (
     <DiscoverCardContentTopRightContainer>
       <Typography
@@ -21,7 +22,7 @@ export const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTop
           gap: "4px",
         }}
       >
-        ${tokenTVL}
+        ${formatNumber(tokenTVL || 0)}
       </Typography>
       <Typography variant="xs" sx={{ marginTop: "8px" }}>
         TVL
@@ -29,3 +30,5 @@ export const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTop
     </DiscoverCardContentTopRightContainer>
   );
 };
+
+export default DiscoverCardContentTopRight;
