@@ -1,4 +1,3 @@
-import Head from "next/head";
 import { Typography } from "@mui/material";
 // DiscoverCards
 // ... Containers
@@ -23,14 +22,18 @@ import Router from "next/router";
 import { CARD_PROFILE_IMAGE_STYLES } from "components/UI/Discover/CardLayout/data";
 // No SSR Experiment
 import dynamic from "next/dynamic";
+import { fetchDiscoverMeTokens } from "hooks/useDiscoverMetokens";
+import { MeTokenCardNew } from "utils/types";
 
-// Dinamic Components (with no SSR)
+// Dynamic Components
 const DiscoverCardBanner = dynamic(() => import("../components/UI/Discover/DiscoverCardBanner"), {
   ssr: false,
 });
+
 const Avatar = dynamic(() => import("../components/Avatar/index"), {
   ssr: false,
 });
+
 const DiscoverCardContentTopRight = dynamic(
   () => import("../components/UI/Discover/DiscoverCardContentTopRight"),
   {
@@ -38,9 +41,10 @@ const DiscoverCardContentTopRight = dynamic(
   },
 );
 
-const Discover = () => {
-  console.log(meTokens);
-  // Missing: Logic for query.
+const Discover = (props: any) => {
+  const { tokens } = props;
+
+  console.log("Direct from view: ", tokens);
 
   return (
     <>
@@ -50,7 +54,9 @@ const Discover = () => {
             <header>
               <DiscoverBoxHeader>
                 <section>
-                  <Typography variant="text2">Discover tokenized builders & creators</Typography>
+                  <Typography variant="text2">
+                    {"Discover tokenized builders & creators"}
+                  </Typography>
                 </section>
                 <br />
                 <section>
@@ -65,7 +71,7 @@ const Discover = () => {
 
             <section>
               <DiscoverCardsBox>
-                {meTokens.map((token, index: number) => {
+                {tokens.map((token: MeTokenCardNew, index: number) => {
                   const {
                     id,
                     ownerAddress,
@@ -125,5 +131,24 @@ const Discover = () => {
     </>
   );
 };
+
+export async function getStaticProps() {
+  const first = 12;
+  const skip = 0;
+  const timeframe = "WEEK";
+
+  const metokens = await fetchDiscoverMeTokens({
+    first,
+    skip,
+    timeframe,
+  });
+
+  return {
+    props: {
+      tokens: metokens,
+    },
+    revalidate: 60,
+  };
+}
 
 export default Discover;

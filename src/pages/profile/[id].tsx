@@ -1,4 +1,3 @@
-// import react, {useState, useEffect} from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { styled } from "@mui/material/styles";
@@ -7,6 +6,9 @@ import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import TokenSwap from "components/TokenSwap";
 import { useMediaQuery } from "@mui/material";
 import ProfileSkeleton from "components/UI/Profile/ProfileSkeleton";
+// Test Data
+import selfIdProfile from "../../components/selfIdProfile.json";
+import metoken from "../../components/profileMeToken.json";
 
 const ProfilePageContainer = styled("div")(({ theme }) => ({
   alignItems: "flex-start",
@@ -69,7 +71,10 @@ const Profile = () => {
       {!isConnecting && !isLoadingProfile ? (
         <ProfilePageContainer>
           <ProfilePageContainerLeft>
-            <ProfileContainer />
+            {/* <ProfileContainer
+              token={metoken}
+              profile={selfIdProfile}
+            /> */}
             {!sm && (
               <ProfilePageTokenSwapContainer>
                 <TokenSwap />

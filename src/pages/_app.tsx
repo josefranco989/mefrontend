@@ -6,8 +6,6 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { CacheProvider, EmotionCache } from "@emotion/react";
 import theme from "../styles/theme/theme";
 import createEmotionCache from "../utils/createEmotionCache";
-import Sidebar from "components/Sidebar";
-import { Footer } from "components/Footer";
 
 // Client-side cache, shared for the whole session of the user in the browser.
 const clientSideEmotionCache = createEmotionCache();

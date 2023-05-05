@@ -1,7 +1,8 @@
 import IPFSGatewayTools from "@pinata/ipfs-gateway-tools/dist/browser";
 import { ADDRESS_ZERO, IPFS_GATEWAY } from "web3/constants";
 
-const gatewayTools = new IPFSGatewayTools();
+// FIXME: Deactivated hook for GQL Query (using TIMEFRAME_TO_SECONDS)
+// const gatewayTools = new IPFSGatewayTools();
 
 export const MILLISECONDS_MINUTE = 60 * 1000;
 export const MILLISECONDS_HOUR = MILLISECONDS_MINUTE * 60;

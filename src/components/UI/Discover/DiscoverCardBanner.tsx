@@ -10,8 +10,8 @@ import { CSSProperties, ReactNode } from "react";
 const BANNERS = [bannerOne, bannerTwo, bannerThree, bannerFour, bannerFive];
 
 interface DiscoverCardBannerProps {
-  background: {
-    original: {
+  background?: {
+    original?: {
       src: string;
       width?: number;
       height?: number;
