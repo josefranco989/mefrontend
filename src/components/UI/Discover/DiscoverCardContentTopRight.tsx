@@ -1,6 +1,6 @@
 import { styled } from "@mui/material/styles";
 import { Typography } from "@mui/material";
-import { formatNumber } from "utils/utils";
+import { formatNumber } from "utilities/helpers";
 
 interface DiscoverCardContentTopRightProps {
   tokenTVL: string;
