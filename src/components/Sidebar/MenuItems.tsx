@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Toolbar from "@mui/material/Toolbar";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
@@ -14,16 +15,20 @@ const MenuItems = () => {
     <div>
       <Toolbar />
       <List>
-        <ListItem key="discover" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"Discover"} />
-          </ListItemButton>
-        </ListItem>
+        <Link href="/discover">
+          <ListItem key="discover" disablePadding>
+            <ListItemButton>
+              <MeTokensListItemText primary={"Discover"} />
+            </ListItemButton>
+          </ListItem>
+        </Link>
+
         <ListItem key="my-me-token" disablePadding>
           <ListItemButton>
             <MeTokensListItemText primary={"My meToken"} />
           </ListItemButton>
         </ListItem>
+
         <ListItem key="portfolio" disablePadding>
           <ListItemButton>
             <MeTokensListItemText primary={"My Portfolio"} />
