@@ -49,7 +49,7 @@ export default function ShowWalletButton() {
       if (connector.id === "walletConnect") {
         handleClose();
       }
-      await connectWallet(connector, "5");
+      await connectWallet(connector, 5);
       handleClose();
     } catch (error: any) {
       console.log(error.message);

@@ -1,3 +1,4 @@
+import { Signer } from "ethers";
 import { IOrbisProfile, IService, PromiseFunction } from "utilities/types";
 import { KeyValuePair } from "utilities/types";
 
@@ -57,7 +58,7 @@ export type CeramicProfile = {
 };
 
 export interface IOrbisContext {
-  connect: (connector: any) => Promise<void>;
+  connect: (signer: Signer) => Promise<void>;
   disconnect: PromiseFunction;
   updateOrbisPorifle: (newProfile: IOrbisProfile) => Promise<boolean>;
   onFollow: (did: string) => Promise<boolean>;

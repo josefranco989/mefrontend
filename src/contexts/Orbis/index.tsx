@@ -10,8 +10,6 @@ import { ReactNode, createContext, useCallback, useContext, useEffect, useState 
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
 
 import { IOrbisContext, IOrbisFollowers, IOrbisFollowing } from "./types";
-import { Connector } from "wagmi";
-import { EthereumProvider } from "@walletconnect/ethereum-provider";
 
 export const OrbisContext = createContext<IOrbisContext>({
   connect: async () => undefined,
@@ -37,7 +35,7 @@ interface OrbisProfileProviderProps {
 }
 
 export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ children }) => {
-  const { address, isConnected: walletConnected, connectedConnector } = useWallet();
+  const { address, isConnected: walletConnected, signer } = useWallet();
   const [profile, setProfile] = useState<IOrbisProfile>();
   const [isUpdating, setIsUpdating] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
@@ -48,58 +46,42 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
   const [followings, setFollowings] = useState<IOrbisFollowing[]>([]);
   const [userDid, setUserDid] = useState<string>();
 
-  const getProvider = async (connector: Connector<any, any, any> | undefined) => {
-    if (!connector) return null;
-    if (connector?.id === "metaMask") return window.ethereum;
-    const provider = await EthereumProvider.init({
-      projectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_ID || "",
-      chains: [5],
-      showQrModal: true,
-    });
-    await provider.enable();
-    return provider;
-  };
-
-  const connect = useCallback(
-    async (connector: any) => {
-      try {
-        setIsConnecting(true);
-        const storedRes = await orbis.isConnected();
-        if (storedRes.status === 200) {
-          const profile = storedRes.details.profile as IOrbisProfile;
-          setProfile(profile);
-          setIsConnected(true);
-          return;
-        }
-        const _provider = await getProvider(connector);
-        const res = await orbis.connect_v2({
-          provider: _provider,
-        });
-        if (res.status !== 200) {
-          setErrors(_errors => ({
-            ..._errors,
-            connect: "Failed to connect to Orbis",
-          }));
-          setIsConnecting(false);
-          return;
-        }
-        const profile = res.details.profile as IOrbisProfile;
+  const connect = useCallback(async () => {
+    try {
+      setIsConnecting(true);
+      const storedRes = await orbis.isConnected();
+      if (storedRes.status === 200) {
+        const profile = storedRes.details.profile as IOrbisProfile;
         setProfile(profile);
         setIsConnected(true);
-      } catch (error) {
-        // eslint-disable-next-line
-        console.log(error);
+        return;
+      }
+      const res = await orbis.connect_v2({
+        provider: signer,
+      });
+      if (res.status !== 200) {
         setErrors(_errors => ({
           ..._errors,
-          connection: "Failed to connect to Orbis",
+          connect: "Failed to connect to Orbis",
         }));
-      } finally {
         setIsConnecting(false);
+        return;
       }
+      const profile = res.details.profile as IOrbisProfile;
+      setProfile(profile);
+      setIsConnected(true);
+    } catch (error) {
       // eslint-disable-next-line
-    },
-    [orbis, connectedConnector],
-  );
+      console.log(error);
+      setErrors(_errors => ({
+        ..._errors,
+        connection: "Failed to connect to Orbis",
+      }));
+    } finally {
+      setIsConnecting(false);
+    }
+    // eslint-disable-next-line
+  }, [orbis]);
 
   const disconnect = useCallback(async () => {
     if (!isConnected) return;
@@ -117,7 +99,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
 
   const updateOrbisPorifle = useCallback(
     async (newProfile: IOrbisProfile) => {
-      if (!address) return false;
+      if (!isConnected || !address) return false;
       try {
         setIsUpdating(true);
         const updateResponse = await orbis.updateProfile(newProfile);
@@ -156,6 +138,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
   // Gets did of the user being followed
   const onFollow = useCallback(
     async (did: string) => {
+      if (!isConnected) return false;
       const followResponse = await orbis.setFollow(did, true);
       const success = followResponse.status === 200;
       if (success) {
@@ -172,6 +155,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
   // Gets did of the user being unfollowed
   const onUnfollow = useCallback(
     async (did: string) => {
+      if (!isConnected) return false;
       const followResponse = await orbis.setFollow(did, false);
       const status = followResponse.status === 200;
       if (status) {

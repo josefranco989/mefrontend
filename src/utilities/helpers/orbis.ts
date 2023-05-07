@@ -6,6 +6,7 @@ import { Orbis } from "@orbisclub/orbis-sdk";
 // } from 'api/usersApi';
 import { IOrbisProfile } from "utilities/types/orbis";
 import { providers } from "ethers";
+import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
 
 const orbis = new Orbis();
 
@@ -37,6 +38,34 @@ export const getOrbisProfileByAddress = async (
   if (didResponse.status !== 200 || didResponse.data.length === 0) return undefined;
   const profile = didResponse.data[0].details.profile as IOrbisProfile;
   return profile;
+};
+
+export const getObrisFollowingByAddress = async (address: string) => {
+  const did = await getOrbisDidByAddress(address);
+  const { data, status } = await orbis.getProfileFollowing(did);
+  if (status === 200) return data as IOrbisFollowing[];
+  else return undefined;
+};
+
+export const getObrisFollowersByAddress = async (address: string) => {
+  const did = await getOrbisDidByAddress(address);
+  const { data, status } = await orbis.getProfileFollowers(did);
+  if (status === 200) return data as IOrbisFollowers[];
+  else return undefined;
+};
+
+export const getOrbisData = async (address: string) => {
+  const didResponse = await orbis.getDids(address);
+  if (didResponse.status !== 200 || didResponse.data.length === 0) return undefined;
+  const profile = didResponse.data[0].details.profile as IOrbisProfile;
+  const did = didResponse.data[0].did;
+  const { data: followings } = await orbis.getProfileFollowing(did);
+  const { data: followers } = await orbis.getProfileFollowers(did);
+  return {
+    profile,
+    followers: followers as IOrbisFollowers[],
+    followings: followings as IOrbisFollowing[],
+  };
 };
 
 export const connectOrbis = async (
