@@ -57,7 +57,7 @@ export type CeramicProfile = {
 };
 
 export interface IOrbisContext {
-  connect: PromiseFunction;
+  connect: (connector: any) => Promise<void>;
   disconnect: PromiseFunction;
   updateOrbisPorifle: (newProfile: IOrbisProfile) => Promise<boolean>;
   onFollow: (did: string) => Promise<boolean>;

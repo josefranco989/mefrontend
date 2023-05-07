@@ -1,11 +1,11 @@
 import axios from "axios";
 import { TokenService } from "./token";
 
-// const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
 // axios config
 export const axiosClient = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: API_URL,
   timeout: 30000,
 });
 

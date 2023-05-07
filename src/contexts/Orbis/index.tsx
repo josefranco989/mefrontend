@@ -10,6 +10,8 @@ import { ReactNode, createContext, useCallback, useContext, useEffect, useState 
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
 
 import { IOrbisContext, IOrbisFollowers, IOrbisFollowing } from "./types";
+import { Connector } from "wagmi";
+import { EthereumProvider } from "@walletconnect/ethereum-provider";
 
 export const OrbisContext = createContext<IOrbisContext>({
   connect: async () => undefined,
@@ -35,7 +37,7 @@ interface OrbisProfileProviderProps {
 }
 
 export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ children }) => {
-  const { address, provider, isConnected: walletConnected } = useWallet();
+  const { address, isConnected: walletConnected, connectedConnector } = useWallet();
   const [profile, setProfile] = useState<IOrbisProfile>();
   const [isUpdating, setIsUpdating] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
@@ -46,43 +48,58 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
   const [followings, setFollowings] = useState<IOrbisFollowing[]>([]);
   const [userDid, setUserDid] = useState<string>();
 
-  const connect = useCallback(async () => {
-    if (!provider) return;
-    try {
-      setIsConnecting(true);
-      const storedRes = await orbis.isConnected();
-      if (storedRes.status === 200) {
-        const profile = storedRes.details.profile as IOrbisProfile;
+  const getProvider = async (connector: Connector<any, any, any> | undefined) => {
+    if (!connector) return null;
+    if (connector?.id === "metaMask") return window.ethereum;
+    const provider = await EthereumProvider.init({
+      projectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_ID || "",
+      chains: [5],
+      showQrModal: true,
+    });
+    await provider.enable();
+    return provider;
+  };
+
+  const connect = useCallback(
+    async (connector: any) => {
+      try {
+        setIsConnecting(true);
+        const storedRes = await orbis.isConnected();
+        if (storedRes.status === 200) {
+          const profile = storedRes.details.profile as IOrbisProfile;
+          setProfile(profile);
+          setIsConnected(true);
+          return;
+        }
+        const _provider = await getProvider(connector);
+        const res = await orbis.connect_v2({
+          provider: _provider,
+        });
+        if (res.status !== 200) {
+          setErrors(_errors => ({
+            ..._errors,
+            connect: "Failed to connect to Orbis",
+          }));
+          setIsConnecting(false);
+          return;
+        }
+        const profile = res.details.profile as IOrbisProfile;
         setProfile(profile);
         setIsConnected(true);
-        return;
-      }
-      const res = await orbis.connect_v2({
-        provider: provider,
-      });
-      if (res.status !== 200) {
+      } catch (error) {
+        // eslint-disable-next-line
+        console.log(error);
         setErrors(_errors => ({
           ..._errors,
-          connect: "Failed to connect to Orbis",
+          connection: "Failed to connect to Orbis",
         }));
+      } finally {
         setIsConnecting(false);
-        return;
       }
-      const profile = res.details.profile as IOrbisProfile;
-      setProfile(profile);
-      setIsConnected(true);
-    } catch (error) {
       // eslint-disable-next-line
-      console.log(error);
-      setErrors(_errors => ({
-        ..._errors,
-        connection: "Failed to connect to Orbis",
-      }));
-    } finally {
-      setIsConnecting(false);
-    }
-    // eslint-disable-next-line
-  }, [orbis, provider]);
+    },
+    [orbis, connectedConnector],
+  );
 
   const disconnect = useCallback(async () => {
     if (!isConnected) return;
@@ -173,7 +190,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
     const load = async () => {
       // const status = await getMigrationStatus(address);
       // if (status) {
-      await connect();
+      // await connect();
       //   const did = await getOrbisDidByAddress(address);
       //   setUserDid(did);
       //   const { data: following, status: followingStatus } =

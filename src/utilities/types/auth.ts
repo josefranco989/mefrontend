@@ -51,3 +51,19 @@ export interface ILoginResponse {
   user: IUser;
   tokens: ITokens;
 }
+
+export interface ITypedData {
+  domain: {
+    chainId: string;
+    name: string;
+  };
+  types: {
+    "MeTokens Login Message": {
+      name: string;
+      type: string;
+    }[];
+  };
+  value: {
+    message: string;
+  };
+}

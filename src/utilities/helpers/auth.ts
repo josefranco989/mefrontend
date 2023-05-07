@@ -1,3 +1,3 @@
 export const constructRawMessage = (oneTimeKey: string) => {
-  return `Login message: ${oneTimeKey}`;
+  return `You are signing this message to login to meTokens. Here is a one-time key for your login -> ${oneTimeKey}`;
 };

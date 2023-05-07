@@ -1,5 +1,5 @@
 import { axiosClient } from "api";
-import { ILoginResponse } from "utilities/types/auth";
+import { ILoginResponse, ITypedData } from "utilities/types/auth";
 
 export const login = async (address: string, signedMessage: string) => {
   const response = await axiosClient.post<ILoginResponse>("/auth/login", {
@@ -9,7 +9,7 @@ export const login = async (address: string, signedMessage: string) => {
   return response.data;
 };
 
-export const getOneTimeKey = async (address: string) => {
-  const response = await axiosClient.get<string>(`/auth/user-key/${address}`);
+export const getTypedData = async (address: string) => {
+  const response = await axiosClient.get<ITypedData>(`/auth/user-key/${address}`);
   return response.data;
 };

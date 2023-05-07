@@ -6,6 +6,7 @@ import { CloseOutlined } from "@mui/icons-material";
 import { formatAddress } from "utilities/helpers";
 import { parseIpfsImage } from "utilities/helpers/web3";
 import { useOrbisContext } from "contexts/Orbis";
+import { useAuth } from "contexts/Auth";
 import * as Styled from "./styled";
 
 export default function ShowWalletButton() {
@@ -16,6 +17,7 @@ export default function ShowWalletButton() {
 
   const { address, isConnected, connecting, connectAsync, disconnectAsync, connectors, ensName } =
     useWallet();
+  const { connectWallet } = useAuth();
 
   const { profile } = useOrbisContext();
 
@@ -28,11 +30,10 @@ export default function ShowWalletButton() {
       const formattedAddress = formatAddress(address, ensName);
       setButtonText(formattedAddress);
       setAvatarImg(parseIpfsImage(profile?.pfp || ""));
-      // setAvatarImg("/images/others/profile_picture.png");
       return;
     }
     setButtonText("Connect Wallet");
-  }, [isConnected, connecting]);
+  }, [isConnected, connecting, profile]);
 
   const handleWalletButtonClick = () => {
     if (!isConnected) {
@@ -45,10 +46,10 @@ export default function ShowWalletButton() {
 
   const handleWalletConnect = async (connector: Connector) => {
     try {
-      const { chain } = await connectAsync({ connector });
-      if (chain.unsupported) {
-        disconnectAsync();
+      if (connector.id === "walletConnect") {
+        handleClose();
       }
+      await connectWallet(connector, "5");
       handleClose();
     } catch (error: any) {
       console.log(error.message);

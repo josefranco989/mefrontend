@@ -27,10 +27,11 @@
     "@types/node": "18.15.11",
     "@types/react": "18.0.31",
     "@types/react-dom": "18.0.11",
+    "@walletconnect/ethereum-provider": "^2.7.2",
+    "@web3modal/standalone": "^2.3.7",
     "connectkit": "^1.2.3",
     "eslint": "8.37.0",
     "eslint-config-next": "13.2.4",
-    "wagmi": "^0.12.12",
     "ethereum-blockies-base64": "^1.0.2",
     "ethers": "^5.4.4",
     "graphql": "^15.5.1",
@@ -44,7 +45,8 @@
     "react-tooltip": "^5.11.1",
     "typescript": "5.0.3",
     "urql": "^2.0.5",
-    "uuid": "^8.3.2"
+    "uuid": "^8.3.2",
+    "wagmi": "^0.12.12"
   },
   "devDependencies": {
     "@types/uuid": "^9.0.1",

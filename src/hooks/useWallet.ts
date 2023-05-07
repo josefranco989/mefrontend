@@ -7,6 +7,7 @@ import {
   useProvider,
   useSigner,
   useSignMessage,
+  useSignTypedData,
 } from "wagmi";
 
 export const useWallet = () => {
@@ -33,6 +34,8 @@ export const useWallet = () => {
     isLoading: signingMessage,
     signMessageAsync,
   } = useSignMessage();
+
+  const { signTypedDataAsync } = useSignTypedData();
 
   const provider = useProvider({
     chainId: 5,
@@ -69,5 +72,7 @@ export const useWallet = () => {
 
     // provider
     provider,
+
+    signTypedDataAsync,
   };
 };
