@@ -58,8 +58,9 @@ export const fetchDiscoverMeTokens = async ({
       return result;
     }, emptyFormattedTokens);
 
-    return formattedTokens;
+    return { formattedTokens, error: false };
   } catch (e) {
-    return;
+    console.log("errored on: ", e);
+    return { formattedTokens: [], error: true };
   }
 };

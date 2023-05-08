@@ -1,13 +1,14 @@
 import { styled } from "@mui/material/styles";
 import { parseIpfsImage } from "utils/utils";
-import bannerFive from "../../../images/banners/bannerFive.png";
-import bannerFour from "../../../images/banners/bannerFour.png";
-import bannerOne from "../../../images/banners/bannerOne.png";
-import bannerThree from "../../../images/banners/bannerThree.png";
-import bannerTwo from "../../../images/banners/bannerTwo.png";
 import { CSSProperties, ReactNode } from "react";
 
-const BANNERS = [bannerOne, bannerTwo, bannerThree, bannerFour, bannerFive];
+const BANNERS = [
+  "/images/banners/bannerOne.png",
+  "/images/banners/bannerTwo.png",
+  "/images/banners/bannerThree.png",
+  "/images/banners/bannerFour.png",
+  "/images/banners/bannerFive.png",
+];
 
 interface DiscoverCardBannerProps {
   background?: {

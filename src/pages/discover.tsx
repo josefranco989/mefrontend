@@ -41,10 +41,13 @@ const DiscoverCardContentTopRight = dynamic(
   },
 );
 
-const Discover = (props: any) => {
-  const { tokens } = props;
+interface DiscoverPageProps {
+  tokens: Array<MeTokenCardNew>;
+  error: boolean;
+}
 
-  console.log("Direct from view: ", tokens);
+const Discover = (props: DiscoverPageProps) => {
+  const { tokens, error } = props;
 
   return (
     <>
@@ -85,10 +88,8 @@ const Discover = (props: any) => {
 
                   const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
 
-                  // console.log(token);
-
                   return (
-                    <article key={index}>
+                    <article key={`${id}-${index}`}>
                       <DiscoverCards
                         key={`${id}-${index}`}
                         onClick={() => Router.push(ProfileLocation(ownerAddress))}
@@ -137,7 +138,7 @@ export async function getStaticProps() {
   const skip = 0;
   const timeframe = "WEEK";
 
-  const metokens = await fetchDiscoverMeTokens({
+  const { formattedTokens, error } = await fetchDiscoverMeTokens({
     first,
     skip,
     timeframe,
@@ -145,7 +146,8 @@ export async function getStaticProps() {
 
   return {
     props: {
-      tokens: metokens,
+      tokens: formattedTokens,
+      error: error,
     },
     revalidate: 60,
   };
