@@ -20,15 +20,16 @@ export const serverRequest = async (
   headers = {},
   useDefaultHeaders = true,
 ): Promise<Response> => {
-  url = `${process.env.REACT_APP_API_URL}/${url}`;
+  url = `${process.env.NEXT_PUBLIC_API_URL}/${url}`;
   if (useDefaultHeaders) {
     headers = { ...headers, ...defaultHeaders };
   }
 
-  const authToken = getTokenFromStore();
-  if (authToken) {
-    headers = { ...headers, Authorization: `Bearer ${authToken}` };
-  }
+  // FIXME: 1st, deactivate getTokenFromStore because we dont have anymore access to the browser window
+  // const authToken = getTokenFromStore();
+  // if (authToken) {
+  //   headers = { ...headers, Authorization: `Bearer ${authToken}` };
+  // }
 
   if (method !== RequestTypes.Get) {
     let request;

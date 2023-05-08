@@ -2,8 +2,8 @@ import { styled } from "@mui/material/styles";
 import { Typography } from "@mui/material";
 
 interface DiscoverCardContentTopLeftProps {
-  tokenCreator: string;
-  tokenSymbol: string;
+  tokenCreator?: string;
+  tokenSymbol?: string;
 }
 
 export const DiscoverCardContentTopLeft = ({

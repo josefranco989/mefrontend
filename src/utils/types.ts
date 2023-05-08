@@ -1,6 +1,6 @@
 export type MeTokenCardNew = {
   id: number;
-  cta: () => void;
+  // cta: () => void;
   metoken: {
     address: string;
     symbol: string | undefined;

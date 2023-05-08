@@ -14,8 +14,7 @@ export const DiscoverCards = styled(Card)<CardProps>(({ theme }) => ({
   border: `1px solid ${theme.palette.glass300}`,
   borderRadius: "8px",
   cursor: "pointer",
-  height: "340px",
-  minWidth: "360px",
+  height: "384px",
   maxWidth: "500px",
   transition: ".3s box-shadow, width",
   "&:hover": {
@@ -27,6 +26,9 @@ export const DiscoverCardsBox = styled(Box)<BoxProps>(({ theme }) => ({
   display: "grid",
   gridTemplateColumns: "repeat(auto-fit, minmax(275px, 1fr))",
   gridGap: "1rem",
+  [`media(min-width: 839px)`]: {
+    justifyContent: "flex-start",
+  },
 }));
 
 export const DiscoverCardContent = styled("div")(({ theme }) => ({

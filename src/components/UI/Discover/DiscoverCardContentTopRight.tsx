@@ -3,7 +3,7 @@ import { Typography } from "@mui/material";
 import { formatNumber } from "utilities/helpers";
 
 interface DiscoverCardContentTopRightProps {
-  tokenTVL: string;
+  tokenTVL?: string;
 }
 
 const DiscoverCardContentTopRightContainer = styled("div")(({ theme }) => ({

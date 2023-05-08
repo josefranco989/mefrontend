@@ -1,0 +1,47 @@
+{
+  "address": "0xa708237fbbA82C801b93505FA942b77cF9AFFD07",
+  "balance": {
+    "type": "BigNumber",
+    "hex": "0x00"
+  },
+  "balanceLocked": {
+    "type": "BigNumber",
+    "hex": "0x00"
+  },
+  "balancePooled": {
+    "type": "BigNumber",
+    "hex": "0x7e04e5460ca25d5a8f"
+  },
+  "baseY": {
+    "type": "BigNumber",
+    "hex": "0x0de0b6b3a7640000"
+  },
+  "hubId": 1,
+  "name": "Sayer",
+  "owner": "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
+  "refundRatio": {
+    "type": "BigNumber",
+    "hex": "0x0c3500"
+  },
+  "reserveWeight": {
+    "type": "BigNumber",
+    "hex": "0x07a120"
+  },
+  "sellableHoldingsUSD": {
+    "type": "BigNumber",
+    "hex": "0x00"
+  },
+  "spendableHoldingsUSD": {
+    "type": "BigNumber",
+    "hex": "0x00"
+  },
+  "supply": {
+    "type": "BigNumber",
+    "hex": "0x03b24425e40a6815ed"
+  },
+  "symbol": "SAYR",
+  "tvl": {
+    "type": "BigNumber",
+    "hex": "0x7e04e5460ca25d5a8f"
+  }
+}

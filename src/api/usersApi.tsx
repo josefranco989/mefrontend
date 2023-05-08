@@ -17,6 +17,9 @@ export const fetchUsers = async (
     "tags",
     "attributes",
   ];
+
+  console.log("Fetching users from api...");
+
   const fieldsString = fields.join(",");
   const urlQuery = `orderBy=${orderBy}&orderDirection=${orderDirection}&first=${first}&skip=${skip}&fields=${fieldsString}`;
   const response = await serverRequest(`users/list?${urlQuery}`, RequestTypes.Get);
