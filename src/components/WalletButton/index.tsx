@@ -1,27 +1,104 @@
-import { Typography } from "@mui/material";
-import Button, { ButtonProps } from "@mui/material/Button";
-import { styled } from "@mui/material/styles";
-
-const WalletButton = styled(Button)<ButtonProps>(({ theme }) => ({
-  background: theme.palette.glass100,
-  color: theme.palette.glass400,
-  borderColor: theme.palette.glass300,
-  height: 48,
-  borderRadius: "100px",
-  textTransform: "lowercase",
-}));
-
-const Image = styled("img")({
-  height: 32,
-  width: 32,
-  marginRight: 14,
-});
+import { useEffect, useState } from "react";
+import { Connector } from "wagmi";
+import { useWallet } from "hooks/useWallet";
+import { Fade, IconButton, Modal, Typography } from "@mui/material";
+import { CloseOutlined } from "@mui/icons-material";
+import { formatAddress } from "utilities/helpers";
+import { parseIpfsImage } from "utilities/helpers/web3";
+import { useOrbisContext } from "contexts/Orbis";
+import { useAuth } from "contexts/Auth";
+import * as Styled from "./styled";
 
 export default function ShowWalletButton() {
+  const [open, setOpen] = useState(false);
+  const [buttonText, setButtonText] = useState("Connecting...");
+  const [avatarImg, setAvatarImg] = useState("");
+  const handleClose = () => setOpen(false);
+
+  const { address, isConnected, connecting, connectAsync, disconnectAsync, connectors, ensName } =
+    useWallet();
+  const { connectWallet } = useAuth();
+
+  const { profile } = useOrbisContext();
+
+  useEffect(() => {
+    if (connecting) {
+      setButtonText("Connecting...");
+      return;
+    }
+    if (isConnected) {
+      const formattedAddress = formatAddress(address, ensName);
+      setButtonText(formattedAddress);
+      setAvatarImg(parseIpfsImage(profile?.pfp || ""));
+      return;
+    }
+    setButtonText("Connect Wallet");
+  }, [isConnected, connecting, profile]);
+
+  const handleWalletButtonClick = () => {
+    if (!isConnected) {
+      setOpen(true);
+      return;
+    }
+    disconnectAsync();
+    setAvatarImg("");
+  };
+
+  const handleWalletConnect = async (connector: Connector) => {
+    try {
+      if (connector.id === "walletConnect") {
+        handleClose();
+      }
+      await connectWallet(connector, 5);
+      handleClose();
+    } catch (error: any) {
+      console.log(error.message);
+    }
+  };
+
   return (
-    <WalletButton variant="outlined">
-      <Image src="/images/others/profile_picture.png" />
-      <Typography variant="sm">0x1234...a05t</Typography>
-    </WalletButton>
+    <>
+      <Styled.WalletButton variant="outlined" onClick={handleWalletButtonClick}>
+        {avatarImg !== "" && <Styled.Avatar src={avatarImg} />}
+        <Typography sx={{ textTransform: "none" }} variant="sm">
+          {buttonText}
+        </Typography>
+      </Styled.WalletButton>
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-title"
+        aria-describedby="modal-description"
+        closeAfterTransition
+        sx={{ backdropFilter: "blur(1px)" }}
+      >
+        <Fade in={open} timeout={100}>
+          <Styled.ConnectorModalBox>
+            <Styled.Header>
+              <Typography variant="text5" color="glass0">
+                Choose Wallet
+              </Typography>
+              <IconButton sx={{ color: "glass0" }} onClick={handleClose}>
+                <CloseOutlined />
+              </IconButton>
+            </Styled.Header>
+            {connectors.map(connector => {
+              return (
+                <Styled.ConnectButton
+                  variant="contained"
+                  onClick={() => handleWalletConnect(connector)}
+                  key={connector.id}
+                >
+                  {connector.name}
+                  <Styled.Avatar
+                    src={`/images/logos/${connector.name.toLowerCase()}_logo.svg`}
+                  ></Styled.Avatar>
+                </Styled.ConnectButton>
+              );
+            })}
+          </Styled.ConnectorModalBox>
+        </Fade>
+      </Modal>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { Typography, styled } from "@mui/material";
-import { formatNumber } from "utils/utils";
+import { formatNumber } from "utilities/helpers";
 
 type TokenInputProps = {
   address: string;

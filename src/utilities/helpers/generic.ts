@@ -1,8 +1,40 @@
-import IPFSGatewayTools from "@pinata/ipfs-gateway-tools/dist/browser";
-import { ADDRESS_ZERO, IPFS_GATEWAY } from "web3/constants";
+// Shortens the checksummed version of the input address to have 0x + 4 characters at start and end
+export function formatAddress(
+  address: string | null | undefined,
+  ensName: string | null | undefined,
+  chars = 4,
+): string {
+  if (ensName) return ensName;
+  else if (address)
+    return `${address.substring(0, chars + 2).toLowerCase()}...${address.substring(42 - chars)}`;
+  else return "";
+}
 
-// FIXME: Deactivated hook for GQL Query (using TIMEFRAME_TO_SECONDS)
-// const gatewayTools = new IPFSGatewayTools();
+export function setLocalStorageItem<T>(key: string, value: T) {
+  typeof window !== "undefined" && localStorage.setItem(key, JSON.stringify(value));
+}
+
+export function getLocalStorageItem<T>(key: string): T | undefined {
+  const valueString = typeof window !== "undefined" ? localStorage.getItem(key) : "";
+  return valueString ? JSON.parse(valueString) : undefined;
+}
+
+export function setSessionStorageItem<T>(key: string, value: T) {
+  typeof window !== "undefined" && sessionStorage.setItem(key, JSON.stringify(value));
+}
+
+export function getSessionStorageItem<T>(key: string): T | undefined {
+  const valueString = typeof window !== "undefined" ? sessionStorage.getItem(key) : "";
+  return valueString ? JSON.parse(valueString) : undefined;
+}
+
+export function removeLocalStorageItem(key: string) {
+  if (typeof window !== "undefined") localStorage.removeItem(key);
+}
+
+export function clearLocalStorage() {
+  if (typeof window !== "undefined") localStorage.clear();
+}
 
 export const MILLISECONDS_MINUTE = 60 * 1000;
 export const MILLISECONDS_HOUR = MILLISECONDS_MINUTE * 60;
@@ -51,10 +83,4 @@ export const formatNumber = (num: number | string, decimals?: number): string =>
     minimumFractionDigits: decimals ?? 2,
     maximumFractionDigits: decimals ?? 2,
   });
-};
-
-export const parseIpfsImage = (src: string): string => {
-  if (!src) return "";
-  // return gatewayTools.convertToDesiredGateway(src, IPFS_GATEWAY);
-  return src.replace("ipfs://", "https://metokens.mypinata.cloud/ipfs/");
 };

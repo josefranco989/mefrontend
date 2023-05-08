@@ -1,7 +1,7 @@
 import { styled } from "@mui/material/styles";
 import makeBlockie from "ethereum-blockies-base64";
 import { CSSProperties, ReactNode } from "react";
-import parseIpfsImage from "utils/parseIpfsImage";
+import { parseIpfsImage } from "utilities/helpers";
 import { ADDRESS_ZERO } from "web3/constants";
 
 interface IAvatar {

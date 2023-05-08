@@ -1,5 +1,10 @@
 import { styled } from "@mui/material/styles";
-import { parseIpfsImage } from "utils/utils";
+import { parseIpfsImage } from "utilities/helpers";
+import bannerFive from "../../../images/banners/bannerFive.png";
+import bannerFour from "../../../images/banners/bannerFour.png";
+import bannerOne from "../../../images/banners/bannerOne.png";
+import bannerThree from "../../../images/banners/bannerThree.png";
+import bannerTwo from "../../../images/banners/bannerTwo.png";
 import { CSSProperties, ReactNode } from "react";
 
 const BANNERS = [
