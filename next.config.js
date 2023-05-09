@@ -10,6 +10,16 @@ const nextConfig = {
       "/": { page: "/" },
     };
   },
+  // Redirects without render prev. page:
+  async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/discover",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
