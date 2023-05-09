@@ -1,4 +1,4 @@
-import { getTokenFromStore } from "../web3/auth";
+import axios from "axios";
 
 export const RequestTypes = {
   Patch: "PATCH",
@@ -13,6 +13,16 @@ const defaultHeaders = {
   "Content-Type": "application/json",
 };
 
+type User = {
+  id: number;
+  email: string;
+  first_name: string;
+};
+
+type GetUsersResponse = {
+  response: User[];
+};
+
 export const serverRequest = async (
   url: string,
   method = RequestTypes.Get,
@@ -25,11 +35,7 @@ export const serverRequest = async (
     headers = { ...headers, ...defaultHeaders };
   }
 
-  // FIXME: 1st, deactivate getTokenFromStore because we dont have anymore access to the browser window
-  // const authToken = getTokenFromStore();
-  // if (authToken) {
-  //   headers = { ...headers, Authorization: `Bearer ${authToken}` };
-  // }
+  console.log("Inside serverRequest hook");
 
   if (method !== RequestTypes.Get) {
     let request;
