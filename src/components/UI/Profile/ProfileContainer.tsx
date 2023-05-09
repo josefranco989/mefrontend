@@ -5,7 +5,22 @@ import { Typography, TypographyProps, useMediaQuery } from "@mui/material";
 import ProfileBio from "./ProfileBio";
 import { breakpoints } from "styles/theme";
 import ProfileActions from "./ProfileActions";
-// import { ReactComponent as OpenInNew } from '../images/openInNew.svg';
+// Types
+import { SelfIdProfile } from "utils/selfId";
+import { CeramicProfile } from "contexts/Ceramic/types";
+import { MeToken } from "web3/types";
+
+interface ProfileHeaderProps {
+  profile: SelfIdProfile | CeramicProfile | undefined | null;
+  // refresh: () => void;
+  // socialLinks: Record<'github' | 'twitter', string | null>;
+  // showHolders: () => void;
+  // showHoldings: () => void;
+  token: MeToken | null;
+  // id: string;
+  // threshold?: string;
+  // updateMeTokenState: () => Promise<void>;
+}
 
 const ProfileBanner = styled("div")(({ theme }) => ({
   backgroundColor: theme.palette.glass900,
@@ -75,7 +90,7 @@ const TokenSymbol = styled(Typography)<TypographyProps>(({ theme }) => ({
   },
 }));
 
-const ProfileContainer = () => {
+const ProfileContainer = ({ profile, token }: ProfileHeaderProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   console.log(sm);
