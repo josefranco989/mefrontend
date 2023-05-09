@@ -1,5 +1,4 @@
 import { Typography } from "@mui/material";
-import { styled } from "@mui/material/styles";
 // DiscoverCards
 // ... Containers
 import {
@@ -9,64 +8,149 @@ import {
   DiscoverCardsBox,
   DiscoverCardContent,
   DiscoverCardContentTop,
-} from "components/UI/DiscoverCardsContainers";
+} from "components/UI/Discover/DiscoverCardsContainers";
 // ... Components
-import { DiscoverCardBanner, DiscoverCardAvatar } from "components/UI/Discover/DiscoverCardBanner";
 import { DiscoverCardContentTopLeft } from "components/UI/Discover/DiscoverCardContentTopLeft";
-import { DiscoverCardContentTopRight } from "components/UI/Discover/DiscoverCardContentTopRight";
 import { DiscoverCardDescriptionText } from "components/UI/Discover/DiscoverCardDescriptionText";
 import { DiscoverCardCategoryChip } from "components/UI/Discover/DiscoverCardCategoryChip";
 // TestData
 import meTokens from "../components/discoverPageTokens.json";
+import MainLayout from "components/Layouts/MainLayout";
+// Utils
+import { ProfileLocation } from "Locations";
+import Router from "next/router";
+import { CARD_PROFILE_IMAGE_STYLES } from "components/UI/Discover/CardLayout/data";
+// No SSR Experiment
+import dynamic from "next/dynamic";
+import { fetchDiscoverMeTokens } from "hooks/useDiscoverMetokens";
+import { MeTokenCardNew } from "utils/types";
 
-export default function Discover() {
-  console.log(meTokens);
-  return (
-    <DiscoverBox>
-      <section>
-        <header>
-          <DiscoverBoxHeader>
-            <section>
-              <Typography variant="text2">Discover tokenized builders & creators</Typography>
-            </section>
-            <br />
-            <section>
-              <Typography variant="sm" sx={{ fontSize: "1em" }}>
-                Browse a list of builders & creators who have issued their own personal token.
-                Personal tokens can be used to pay builders & creators for their work, or to gain
-                special access to their inbox and calendar.
-              </Typography>
-            </section>
-          </DiscoverBoxHeader>
-        </header>
+// Dynamic Components
+const DiscoverCardBanner = dynamic(() => import("../components/UI/Discover/DiscoverCardBanner"), {
+  ssr: false,
+});
 
-        <section>
-          <DiscoverCardsBox>
-            {meTokens.map((item, i) => (
-              <article key={i}>
-                <DiscoverCards>
-                  <DiscoverCardBanner cardBanner={item.cardBanner}>
-                    <DiscoverCardAvatar cardAvatar={item.cardAvatar} />
-                  </DiscoverCardBanner>
-                  <DiscoverCardContent>
-                    <DiscoverCardContentTop>
-                      <DiscoverCardContentTopLeft
-                        tokenCreator={item.tokenCreator}
-                        tokenSymbol={item.tokenSymbol}
-                      />
-                      <DiscoverCardContentTopRight tokenTVL={item.tokenTVL} />
-                    </DiscoverCardContentTop>
+const Avatar = dynamic(() => import("../components/Avatar/index"), {
+  ssr: false,
+});
 
-                    <DiscoverCardDescriptionText descriptionText={item.descriptionText} />
+const DiscoverCardContentTopRight = dynamic(
+  () => import("../components/UI/Discover/DiscoverCardContentTopRight"),
+  {
+    ssr: false,
+  },
+);
 
-                    <DiscoverCardCategoryChip categories={item.categories} />
-                  </DiscoverCardContent>
-                </DiscoverCards>
-              </article>
-            ))}
-          </DiscoverCardsBox>
-        </section>
-      </section>
-    </DiscoverBox>
-  );
+interface DiscoverPageProps {
+  tokens: Array<MeTokenCardNew>;
+  error: boolean;
 }
+
+const Discover = (props: DiscoverPageProps) => {
+  const { tokens, error } = props;
+
+  return (
+    <>
+      <MainLayout>
+        <DiscoverBox>
+          <section>
+            <header>
+              <DiscoverBoxHeader>
+                <section>
+                  <Typography variant="text2">
+                    {"Discover tokenized builders & creators"}
+                  </Typography>
+                </section>
+                <br />
+                <section>
+                  <Typography variant="sm" sx={{ fontSize: "1em" }}>
+                    Browse a list of builders & creators who have issued their own personal token.
+                    Personal tokens can be used to pay builders & creators for their work, or to
+                    gain special access to their inbox and calendar.
+                  </Typography>
+                </section>
+              </DiscoverBoxHeader>
+            </header>
+
+            <section>
+              <DiscoverCardsBox>
+                {tokens.map((token: MeTokenCardNew, index: number) => {
+                  const {
+                    id,
+                    ownerAddress,
+                    ownerName,
+                    description,
+                    tags,
+                    metoken,
+                    image,
+                    background,
+                  } = token;
+
+                  const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
+
+                  return (
+                    <article key={`${id}-${index}`}>
+                      <DiscoverCards
+                        key={`${id}-${index}`}
+                        onClick={() => Router.push(ProfileLocation(ownerAddress))}
+                      >
+                        <DiscoverCardBanner background={background} index={index}>
+                          <Avatar
+                            address={ownerAddress}
+                            height={78}
+                            image={image?.original?.src || ""}
+                            style={CARD_PROFILE_IMAGE_STYLES}
+                            width={78}
+                          />
+                        </DiscoverCardBanner>
+
+                        <DiscoverCardContent>
+                          <DiscoverCardContentTop>
+                            <DiscoverCardContentTopLeft
+                              tokenCreator={ownerName}
+                              tokenSymbol={metoken.symbol}
+                            />
+                            <DiscoverCardContentTopRight
+                              // FIXME: Must use hook
+                              tokenTVL={metoken.tvl.current}
+                            />
+                          </DiscoverCardContentTop>
+
+                          <DiscoverCardDescriptionText descriptionText={description} />
+
+                          <DiscoverCardCategoryChip categories={truncatedTags} />
+                        </DiscoverCardContent>
+                      </DiscoverCards>
+                    </article>
+                  );
+                })}
+              </DiscoverCardsBox>
+            </section>
+          </section>
+        </DiscoverBox>
+      </MainLayout>
+    </>
+  );
+};
+
+export async function getStaticProps() {
+  const first = 12;
+  const skip = 0;
+  const timeframe = "WEEK";
+
+  const { formattedTokens, error } = await fetchDiscoverMeTokens({
+    first,
+    skip,
+    timeframe,
+  });
+
+  return {
+    props: {
+      tokens: formattedTokens,
+      error: error,
+    },
+    revalidate: 60,
+  };
+}
+
+export default Discover;

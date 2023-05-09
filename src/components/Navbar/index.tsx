@@ -45,7 +45,7 @@ function ResponsiveAppBar() {
   };
 
   return (
-    <MeTokensNavbar position="static" elevation={0} sx={{ zIndex: 999 }}>
+    <MeTokensNavbar position="fixed" elevation={0} sx={{ zIndex: 999 }}>
       <MeTokensNavbarContainer maxWidth="xl">
         <Toolbar disableGutters sx={{ borderBottom: 1 }}>
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "flex" } }}>
@@ -61,9 +61,9 @@ function ResponsiveAppBar() {
           </Box>
 
           <Box sx={{ flexGrow: 0 }}>
-            <Tooltip title="Open settings">
-              <WalletButton />
-            </Tooltip>
+            {/* <Tooltip title="Open settings"> */}
+            <WalletButton />
+            {/* </Tooltip> */}
             <Menu
               sx={{ mt: "45px" }}
               id="menu-appbar"

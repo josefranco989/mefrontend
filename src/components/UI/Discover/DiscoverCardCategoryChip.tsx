@@ -22,9 +22,9 @@ const DiscoverCardCategoryText = styled(Typography)<TypographyProps>(({ theme })
 export const DiscoverCardCategoryChip = ({ categories }: DiscoverCardCategoryTextProps) => {
   return (
     <DiscoverCardCategoriesContainer>
-      {categories.map((item, i) => (
+      {categories.map((category: string, i: number) => (
         <DiscoverCardCategoryText key={i} variant="xs">
-          {item}
+          {category}
         </DiscoverCardCategoryText>
       ))}
     </DiscoverCardCategoriesContainer>

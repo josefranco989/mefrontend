@@ -1,0 +1,69 @@
+export enum IRole {
+  ADMIN,
+  USER,
+  GUEST,
+}
+
+export interface IMetokenConfig {
+  address: string;
+  name: string;
+  symbol: string;
+}
+
+export interface IPublicProfile {
+  id: string;
+  userId: string;
+  address: string;
+  ens: string;
+  username: string;
+  description: string;
+  pfp: string;
+  cover: string;
+  services: any[];
+  metoken: IMetokenConfig;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface IUser {
+  id: string;
+  role: IRole;
+  address: string;
+  email: string;
+  isPriorityUser: boolean;
+  priorityRank: number;
+  messageThreshold: number;
+  gateToken: string;
+  notifications: string[];
+  oneTimeKey: string;
+  attrinutes: JSON;
+  createdAt: string;
+  updatedAt: string;
+  publicProfile: IPublicProfile;
+}
+
+export interface ITokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface ILoginResponse {
+  user: IUser;
+  tokens: ITokens;
+}
+
+export interface ITypedData {
+  domain: {
+    chainId: string;
+    name: string;
+  };
+  types: {
+    "MeTokens Login Message": {
+      name: string;
+      type: string;
+    }[];
+  };
+  value: {
+    message: string;
+  };
+}
