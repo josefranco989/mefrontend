@@ -134,7 +134,8 @@ const Discover = (props: DiscoverPageProps) => {
 };
 
 export async function getStaticProps() {
-  const first = 12;
+  // FIXME: Adjust 'first' to the qty of metokens to display in Discover Page
+  const first = 50;
   const skip = 0;
   const timeframe = "WEEK";
 

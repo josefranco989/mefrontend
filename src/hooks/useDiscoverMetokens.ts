@@ -1,8 +1,5 @@
 import { fetchUsers } from "api/usersApi";
 import { getMetokens } from "graphql/getMetokens";
-import { ProfileLocation } from "Locations";
-import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
 // import { useHistory } from 'react-router';
 import { MeTokenCardNew } from "utils/types";
 // import { calculatePercentageChange } from 'utils/utils';
@@ -34,7 +31,9 @@ export const fetchDiscoverMeTokens = async ({
       const { name, address, description, tags, image, background } = token;
       const subgraphToken = subgraphTokenMap.get(address || "");
       if (subgraphToken) {
+        // FIXME: Solve TVL Hook
         const tvlChange = 0;
+        // const tvlChange = calculateTVLChange(subgraphToken);
         const viewMeToken: MeTokenCardNew = {
           id: index + 1,
           // cta: () => router.push(ProfileLocation(address || '')),

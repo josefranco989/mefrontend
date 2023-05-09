@@ -1,7 +1,5 @@
 import { styled } from "@mui/material";
 // import TokenInput from "components/Input/TokenInput";
-import switchIcon from "images/switch.svg";
-import Image from "next/image";
 // No SSR
 import dynamic from "next/dynamic";
 
@@ -37,7 +35,7 @@ const SwitchContainer = styled("div")(({ theme }) => ({
   width: "40px",
 }));
 
-const Switch = styled(Image)(({ theme }) => ({
+const Switch = styled("img")(({ theme }) => ({
   height: "20px",
   width: "20px",
   userSelect: "none",
@@ -48,7 +46,7 @@ const TokenSwap = () => {
     <TokenSwapContainer>
       <InputSection>
         <SwitchContainer>
-          <Switch src={switchIcon} alt="Switch Button" />
+          <Switch src={"/images/buttons/switch.svg"} alt="Switch Button" />
         </SwitchContainer>
 
         <TokenInput
