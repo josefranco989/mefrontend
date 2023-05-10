@@ -1,72 +1,74 @@
 // TODO: All token amounts should be BigNumber or string, not number
 
-// import { fillMissingCandles } from 'components/Charts/helpers';
-// import { getMeTokenHistory } from 'graphql/getMetokenHistory';
+import { fillMissingCandles } from "components/Charts/helpers";
+import { getMeTokenHistory } from "graphql/getMetokenHistory";
 import { useCallback, useEffect, useState } from "react";
-// import { calculatePercentageChange } from 'utils/utils';
+import { calculatePercentageChange } from "utils/utils";
 import { TIMEFRAME_TO_SECONDS } from "utils/utils";
 import type { MeToken } from "web3/types";
 
-const { REACT_APP_CHAIN_ID } = process.env;
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
-export const useTokenHistory = (
-  refresh = 0,
-  limit = 1000,
-  timeframe: string,
-  metoken?: MeToken | null,
-): {
+type FetchTokenHistoryResponse =
+  | {
+      data: {
+        candles: any;
+        latestState: {
+          currentRate: { change: number; current: any };
+          sellRate: { change: number; current: any };
+          tvl: { change: number; current: any };
+        };
+      };
+      error: boolean;
+    }
+  | { data: { candles: never[]; latestState: never[] }; error: boolean }
+  | undefined;
+
+export const fetchTokenHistory = async ({
+  refresh,
+  limit,
+  timeframe,
+  metoken,
+}: {
+  refresh: number;
+  limit: number;
+  timeframe: string;
+  metoken: MeToken | null;
+}) => {
+  console.log("Inside fetchTokenHistory HOOK:");
   // TODO: Add type
-  data: any;
-  fetching: boolean;
-  error: Error | null;
-} => {
-  // TODO: Add type
 
-  const [data, setData] = useState<any>({});
-  const [fetching, setFetching] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  try {
+    console.log("Inside try:");
 
-  // const fetchData = useCallback(async () => {
-  //   if (!REACT_APP_CHAIN_ID || !metoken) return;
-  //   try {
-  //     setFetching(true);
-  //     const {
-  //       // currencyPriceCandles,
-  //       token: { after, before, latestState },
-  //     } = await getMeTokenHistory(
-  //       +REACT_APP_CHAIN_ID,
-  //       1000,
-  //       metoken.address,
-  //       timeframe,
-  //     );
-  //     if (before[0]?.last?.tvl || after[0]?.last?.tvl) {
-  //       const { hourly, startTime } = handleTimeframe(after, before, timeframe);
-  //       const filledPriceCandles = fillMissingCandles(
-  //         // currencyPriceCandles,
-  //         startTime,
-  //         hourly,
-  //       );
-  //       if (!filledPriceCandles.length) return;
-  //       const candles = createCandles(after.concat(before), filledPriceCandles);
-  //       const formattedState = formatLatestState(latestState, candles[0]);
-  //       setData({ candles, latestState: formattedState });
-  //     }
-  //   } catch (fetchError) {
-  //     setData({});
-  //     setError(fetchError as Error);
-  //     // eslint-disable-next-line no-console
-  //     console.log('ERROR: ', fetchError);
-  //   } finally {
-  //     setFetching(false);
-  //   }
-  // }, [metoken, timeframe]);
+    if (!metoken) return { data: {}, error: false };
 
-  // useEffect(() => {
-  //   if (!metoken) return;
-  //   fetchData();
-  // }, [fetchData, metoken, refresh, timeframe]);
+    const {
+      token: { after, before, latestState },
+    } = await getMeTokenHistory(+chainId, 1000, metoken.address, timeframe);
 
-  return { data, fetching, error };
+    if (before[0]?.last?.tvl || after[0]?.last?.tvl) {
+      const { hourly, startTime } = handleTimeframe(after, before, timeframe);
+      const filledPriceCandles = fillMissingCandles(
+        // currencyPriceCandles,
+        startTime,
+        hourly,
+      );
+
+      if (!metoken) return { data: {}, error: false };
+
+      const candles = createCandles(after.concat(before), filledPriceCandles);
+      const formattedState = formatLatestState(latestState, candles[0]);
+      return {
+        data: { candles, latestState: formattedState },
+        error: false,
+      };
+    }
+    return { data: {}, error: false };
+  } catch (e) {
+    console.log("Error :( ", e);
+    return { data: {}, error: true };
+  }
 };
 
 // TODO: Add type
@@ -96,34 +98,28 @@ const createCandles = (states: any, currencyPrices: any): any => {
 };
 
 // TODO: Add type
-// const formatLatestState = (latestState: any, earliestState: any) => {
-//   const currentRateChange = calculatePercentageChange(
-//     latestState.currentRate,
-//     earliestState?.currentRate,
-//   );
-//   const sellRateChange = calculatePercentageChange(
-//     latestState.sellRate,
-//     earliestState?.sellRate,
-//   );
-//   const tvlChange = calculatePercentageChange(
-//     latestState.tvl,
-//     earliestState?.tvl,
-//   );
-//   return {
-//     currentRate: {
-//       change: currentRateChange,
-//       current: latestState.currentRate,
-//     },
-//     sellRate: {
-//       change: sellRateChange,
-//       current: latestState.sellRate,
-//     },
-//     tvl: {
-//       change: tvlChange,
-//       current: latestState.tvl,
-//     },
-//   };
-// };
+const formatLatestState = (latestState: any, earliestState: any) => {
+  const currentRateChange = calculatePercentageChange(
+    latestState.currentRate,
+    earliestState?.currentRate,
+  );
+  const sellRateChange = calculatePercentageChange(latestState.sellRate, earliestState?.sellRate);
+  const tvlChange = calculatePercentageChange(latestState.tvl, earliestState?.tvl);
+  return {
+    currentRate: {
+      change: currentRateChange,
+      current: latestState.currentRate,
+    },
+    sellRate: {
+      change: sellRateChange,
+      current: latestState.sellRate,
+    },
+    tvl: {
+      change: tvlChange,
+      current: latestState.tvl,
+    },
+  };
+};
 
 // TODO: Add type
 const handleTimeframe = (after: any, before: any, timeframe: string): any => {

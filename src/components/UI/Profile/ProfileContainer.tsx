@@ -11,7 +11,7 @@ import { CeramicProfile } from "contexts/Ceramic/types";
 import { MeToken } from "web3/types";
 
 interface ProfileHeaderProps {
-  profile: SelfIdProfile | CeramicProfile | undefined | null;
+  profile?: SelfIdProfile | CeramicProfile | undefined | null;
   // refresh: () => void;
   // socialLinks: Record<'github' | 'twitter', string | null>;
   // showHolders: () => void;

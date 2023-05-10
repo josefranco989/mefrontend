@@ -1,14 +1,5 @@
 import { BigNumber } from "ethers";
 
-const {
-  REACT_APP_DAI_CONTRACT,
-  REACT_APP_MAINNET_RPC: MAINNET_RPC,
-  REACT_APP_PINATA_GATEWAY,
-  REACT_APP_GOERLI_RPC: GOERLI_RPC,
-  REACT_APP_SUBGRAPH_URL,
-  REACT_APP_CHAIN_ID,
-} = process.env;
-
 type CurrencyInfo = {
   [chainId: number]: {
     name: string;
@@ -87,4 +78,4 @@ export const VAULT_COLLATERAL_TOKENS = [
   { address: process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO, symbol: "DAI" },
 ];
 
-export const IPFS_GATEWAY = REACT_APP_PINATA_GATEWAY || "https://ipfs.io";
+export const IPFS_GATEWAY = process.env.NEXT_PUBLIC_PINATA_GATEWAY || "https://ipfs.io";

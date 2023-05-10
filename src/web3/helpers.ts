@@ -5,14 +5,9 @@ import { isAddress } from "ethers/lib/utils";
 import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "./constants";
 // import { calculateMeTokensMinted } from './metoken';
 
-const {
-  REACT_APP_DAI_CONTRACT,
-  REACT_APP_VAULT_CONTRACT,
-  REACT_APP_DIAMOND_CONTRACT,
-  REACT_APP_CHAIN_ID,
-} = process.env;
-
-const infuraProvider = new providers.JsonRpcProvider(RPC_URLS[Number(REACT_APP_CHAIN_ID)]);
+const infuraProvider = new providers.JsonRpcProvider(
+  RPC_URLS[Number(process.env.NEXT_PUBLIC_CHAIN_ID)],
+);
 
 /**
  * Checks if passed identity is ens name or address,

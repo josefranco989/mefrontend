@@ -35,18 +35,15 @@ export const getMetoken = async (owner: string, holder?: string): Promise<MeToke
 
   const ownerAddress = await getResolvedAddress(owner);
   const metokenAddress = await registryContract.getOwnerMeToken(ownerAddress);
-  console.log("LINE 58");
   if (metokenAddress === ADDRESS_ZERO) return null;
   const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
   const hubId = Number(metokenDetails[1]);
-  console.log("HOOK metokenDetails: ", metokenDetails);
   const hubDetails = await getHubDetails(provider);
   const tokenContract = new Contract(metokenAddress, tokenAbi, provider);
   const name = await tokenContract.name();
   const symbol = await tokenContract.symbol();
   const balancePooled = BigNumber.from(metokenDetails[2]);
   const balanceLocked = BigNumber.from(metokenDetails[3]);
-  console.log("HOOK name: ", name, symbol);
 
   // FIXME: To check if holder
   const balance = holder ? await getBalance(provider, metokenAddress, holder) : "0";
@@ -72,8 +69,6 @@ export const getMetoken = async (owner: string, holder?: string): Promise<MeToke
   // );
   // TODO: Account for collateral USD value when collateral is not a stable coin
   // TODO: Figure out why we need to round to two decimal spots for metoken supply
-
-  console.log("HOOK curveDetails: ", curveDetails);
 
   const sellableHoldingsUSD = !BigNumber.from(supply).isZero()
     ? BigNumber.from(
