@@ -1,0 +1,38 @@
+import { styled } from "@mui/material";
+import { breakpoints } from "styles/theme";
+
+export const ProfileWrapper = styled("div")(({ theme }) => ({}));
+
+export const ProfileHeading = styled("div")(({ theme }) => ({
+  ...theme.typography.text3,
+}));
+
+export const ProfileDescription = styled("div")(({ theme }) => ({
+  ...theme.typography.sm,
+  color: theme.palette.glass400,
+  marginTop: "16px",
+}));
+
+export const Separator = styled("div")(({ theme }) => ({
+  border: "none",
+  backgroundColor: theme.palette.glass300,
+  width: "100%",
+  marginTop: "24px",
+  height: "1px",
+}));
+
+export const InputContainer = styled("div")(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  marginTop: "24px",
+  gap: "16px",
+}));
+
+export const ButtonWrapper = styled("div")(({ theme }) => ({
+  display: "flex",
+  justifyContent: "flex-end",
+
+  "& button": {
+    borderRadius: "40px",
+  },
+}));
