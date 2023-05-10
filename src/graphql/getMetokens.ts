@@ -152,8 +152,6 @@ export const getMetokens = async (
   timeframe: string,
   users?: string[],
 ) => {
-  console.log("Inside GQL Hook: getMeTokens()");
-
   const startTime = TIMEFRAME_TO_SECONDS[timeframe];
   const { data, error } = await CLIENTS[chainId]
     .query<

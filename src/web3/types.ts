@@ -9,22 +9,22 @@ export interface HubDetails {
 
 export interface MeToken {
   address: string;
-  balance: BigNumber | any;
-  balanceLocked: BigNumber | any;
-  balancePooled: BigNumber | any;
-  baseY: BigNumber | any;
+  balance: BigNumber;
+  balanceLocked: BigNumber;
+  balancePooled: BigNumber;
+  baseY: BigNumber;
   // TODO Review, this is not needed, remove in the next release if it is true.
   // collateralRate: BigNumber;
   hubId: number;
   name: string;
-  refundRatio: BigNumber | any;
-  reserveWeight: BigNumber | any;
+  refundRatio: BigNumber;
+  reserveWeight: BigNumber;
   owner: string;
-  sellableHoldingsUSD: BigNumber | any;
-  spendableHoldingsUSD: BigNumber | any;
-  supply: BigNumber | any;
+  sellableHoldingsUSD: BigNumber;
+  spendableHoldingsUSD: BigNumber;
+  supply: BigNumber;
   symbol: string;
-  tvl: BigNumber | any;
+  tvl: BigNumber;
 }
 
 // TODO: combine MeToken types at some point

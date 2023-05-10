@@ -150,7 +150,7 @@ export async function getStaticProps() {
       tokens: formattedTokens,
       error: error,
     },
-    revalidate: 60,
+    // revalidate: 60,
   };
 }
 

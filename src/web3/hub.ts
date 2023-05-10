@@ -5,18 +5,20 @@ import { getCurveDetails } from "./curve";
 import { HUB_INFO_PARAMS } from "./data";
 import { HubDetails } from "./types";
 
-const { REACT_APP_DIAMOND_CONTRACT } = process.env;
-
 export const getHubDetails = async (provider: providers.Provider): Promise<HubDetails | null> => {
-  if (!REACT_APP_DIAMOND_CONTRACT) return null;
+  if (!process.env.NEXT_PUBLIC_DIAMOND_CONTRACT) return null;
   const abi = new utils.Interface([
     "function count() external view returns (uint256)",
     `function getHubInfo(uint256) external view returns (${HUB_INFO_PARAMS.toString()})`,
   ]);
-  const hubContract = new Contract(REACT_APP_DIAMOND_CONTRACT, abi, provider);
+  const hubContract = new Contract(process.env.NEXT_PUBLIC_DIAMOND_CONTRACT, abi, provider);
   const id = Number(await hubContract.count());
   const hubDetails = await hubContract.getHubInfo(id);
-  const curveDetails = await getCurveDetails(provider, REACT_APP_DIAMOND_CONTRACT, id);
+  const curveDetails = await getCurveDetails(
+    provider,
+    process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
+    id,
+  );
   if (!curveDetails) return null;
 
   return {
