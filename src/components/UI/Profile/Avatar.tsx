@@ -1,11 +1,14 @@
 import { styled } from "@mui/material";
+import makeBlockie from "ethereum-blockies-base64";
+import { parseIpfsImage } from "utilities/helpers";
+import { ADDRESS_ZERO } from "web3/constants";
 
 interface ProfileAvatarProps {
   cardAvatar?: string;
 }
 
 interface IAvatar {
-  // address?: string;
+  address?: string;
   // children?: ReactNode;
   // height: number;
   image?: string;
@@ -29,8 +32,12 @@ const ProfileAvatarContainer = styled("div")<ProfileAvatarProps>(({ theme, cardA
   border: `2px solid ${theme.palette.glass0}`,
 }));
 
-const ProfileAvatar = ({ image }: IAvatar) => {
-  return <ProfileAvatarContainer cardAvatar={image} />;
+const ProfileAvatar = ({ image, address }: IAvatar) => {
+  return (
+    <ProfileAvatarContainer
+      cardAvatar={image ? parseIpfsImage(image) : makeBlockie(address || ADDRESS_ZERO)}
+    />
+  );
 };
 
 export default ProfileAvatar;

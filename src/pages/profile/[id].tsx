@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { breakpoints } from "styles/theme";
@@ -11,13 +10,10 @@ import {
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import TokenSwap from "components/TokenSwap";
 import { useMediaQuery } from "@mui/material";
-import ProfileSkeleton from "components/UI/Profile/ProfileSkeleton";
 // Test Data
-import selfIdProfile from "../../components/selfIdProfile.json";
-import metoken from "../../components/profileMeToken.json";
-import { useAuth } from "contexts/Auth";
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
+import { fetchSelfIdProfile } from "hooks/useSelfIdProfile";
 
 type FetchTokenHistoryResponse =
   | {
@@ -42,47 +38,35 @@ type FetchTokenHistoryResponse =
 
 const Profile = (props: any) => {
   const router = useRouter();
-  const { id } = router.query;
 
-  const { meToken, data } = props;
+  const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
 
-  console.log("PROFILE DATA: ", meToken);
-  console.log("CANDLES DATA: ", data);
-
-  const isConnecting = false;
-  const isLoadingProfile = false;
+  const { meToken, data, selfIdProfile } = props;
 
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  console.log(">> Profile from: ", id);
+  if (!id) return;
 
   return (
     <MainLayout>
-      {!isConnecting && !isLoadingProfile ? (
-        <ProfilePageContainer>
-          <ProfilePageContainerLeft>
-            {/* <ProfileContainer
-              token={metoken}
-            // profile={selfIdProfile}
-            /> */}
-            {!sm && (
-              <ProfilePageTokenSwapContainer>
-                <TokenSwap />
-              </ProfilePageTokenSwapContainer>
-            )}
-          </ProfilePageContainerLeft>
+      <ProfilePageContainer>
+        <ProfilePageContainerLeft>
+          <ProfileContainer token={meToken} profile={selfIdProfile} id={id} />
+          {!sm && (
+            <ProfilePageTokenSwapContainer>
+              <TokenSwap />
+            </ProfilePageTokenSwapContainer>
+          )}
+        </ProfilePageContainerLeft>
 
-          <ProfilePageContainerRight>
-            {sm && (
-              <ProfilePageTokenSwapContainer>
-                <TokenSwap />
-              </ProfilePageTokenSwapContainer>
-            )}
-          </ProfilePageContainerRight>
-        </ProfilePageContainer>
-      ) : (
-        <ProfileSkeleton />
-      )}
+        <ProfilePageContainerRight>
+          {sm && (
+            <ProfilePageTokenSwapContainer>
+              <TokenSwap />
+            </ProfilePageTokenSwapContainer>
+          )}
+        </ProfilePageContainerRight>
+      </ProfilePageContainer>
     </MainLayout>
   );
 };
@@ -107,8 +91,14 @@ export async function getServerSideProps(context: any) {
     timeframe,
     metoken: parsedMeToken,
   });
-
   const parsedData = JSON.parse(JSON.stringify(data));
+
+  const refreshCount = 0;
+
+  const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
+  const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
+
+  console.log("FROM VIEW: ", selfIdProfile);
 
   return {
     props: {
@@ -117,6 +107,7 @@ export async function getServerSideProps(context: any) {
       meToken: parsedMeToken,
       data: parsedData,
       error: error,
+      selfIdProfile: parsedSelfIdProfile.selfIdProfile,
     },
   };
 }

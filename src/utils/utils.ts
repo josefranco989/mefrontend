@@ -45,3 +45,9 @@ export const TIMEFRAME_TO_SECONDS: { [key: string]: number } = {
   // TODO: Figure out urql pagination technique to include all. Make all same as year for now
   ALL: Math.round((Date.now() - MILLISECONDS_YEAR) / 1000),
 };
+
+export const getShortenedAddress = (address: string, len = 6): string => {
+  const shortenedAddress =
+    address.substring(0, len + 2) + "..." + address.substring(address.length - len - 1);
+  return shortenedAddress;
+};

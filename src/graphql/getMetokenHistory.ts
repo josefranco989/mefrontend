@@ -122,7 +122,6 @@ export const getMeTokenHistory = async (
   };
 }> => {
   metoken = metoken.toLowerCase();
-  console.log("Inside GQL Query ", metoken);
   const startTime = TIMEFRAME_TO_SECONDS[timeframe].toString();
   const { data, error } = await CLIENTS[chainId]
     .query<
@@ -134,7 +133,6 @@ export const getMeTokenHistory = async (
       startTime,
     })
     .toPromise();
-  console.log("FINISHED QUERY: ", data, error);
   if (!data) {
     if (error) {
       throw error;

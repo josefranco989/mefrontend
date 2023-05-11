@@ -37,13 +37,13 @@ const ProfileSettings = () => {
           // setSrc={setAvatar}
         />
 
-        <NewInput label="Username" placeholder="Vitalik Butin" />
+        <NewInput label="Username" placeholder="Vitalik Butin" value={""} />
 
-        <NewInput label="Bio" placeholder="Wiz kid & crypto fanatic" textArea />
+        <NewInput label="Bio" placeholder="Wiz kid & crypto fanatic" textArea value={""} />
 
-        <NewInput label="Github" placeholder="v.buterin" />
+        <NewInput label="Github" placeholder="v.buterin" value={""} />
 
-        <NewInput label="Twitter" placeholder="@v.buterin" />
+        <NewInput label="Twitter" placeholder="@v.buterin" value={""} />
 
         <Separator />
 

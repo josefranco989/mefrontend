@@ -5,10 +5,15 @@ import { Typography, TypographyProps, useMediaQuery } from "@mui/material";
 import ProfileBio from "./ProfileBio";
 import { breakpoints } from "styles/theme";
 import ProfileActions from "./ProfileActions";
+import { getShortenedAddress } from "utils/utils";
 // Types
 import { SelfIdProfile } from "utils/selfId";
 import { CeramicProfile } from "contexts/Ceramic/types";
 import { MeToken } from "web3/types";
+//
+import { parseIpfsImage } from "utilities/helpers";
+import { PROFILE_BANNERS } from "utilities/constants/banners";
+import { ADDRESS_ZERO } from "web3/constants";
 
 interface ProfileHeaderProps {
   profile?: SelfIdProfile | CeramicProfile | undefined | null;
@@ -17,7 +22,7 @@ interface ProfileHeaderProps {
   // showHolders: () => void;
   // showHoldings: () => void;
   token: MeToken | null;
-  // id: string;
+  id: string;
   // threshold?: string;
   // updateMeTokenState: () => Promise<void>;
 }
@@ -90,10 +95,13 @@ const TokenSymbol = styled(Typography)<TypographyProps>(({ theme }) => ({
   },
 }));
 
-const ProfileContainer = ({ profile, token }: ProfileHeaderProps) => {
+const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   console.log(sm);
+
+  console.log("FROM PROFILE CONTAINER: ", token);
+  console.log("FROM PROFILE CONTAINER: ", profile);
 
   return (
     <>
@@ -102,36 +110,29 @@ const ProfileContainer = ({ profile, token }: ProfileHeaderProps) => {
           <div style={{ position: "relative" }}>
             <ProfileBanner
               style={{
-                backgroundImage:
-                  "url(https://metokens.mypinata.cloud/ipfs/bafybeibl3hfnt3uszbnfp647ac7wj723mjwxhvvtvo6awp6h7iyccnxnay/banner/unnamed.png)",
+                backgroundImage: profile?.background?.original?.src
+                  ? `url(${parseIpfsImage(profile?.background?.original?.src)})`
+                  : `url(${PROFILE_BANNERS.bannerOne})`,
               }}
-            ></ProfileBanner>
+            />
 
             <AvatarContainer>
-              <ProfileAvatar
-                image={
-                  "https://metokens.mypinata.cloud/ipfs/bafybeibl3hfnt3uszbnfp647ac7wj723mjwxhvvtvo6awp6h7iyccnxnay/profile/_LVX6HU9_400x400.png"
-                }
-              />
+              <ProfileAvatar address={id || ADDRESS_ZERO} image={profile?.image?.original?.src} />
             </AvatarContainer>
           </div>
 
           <ProfileInfoContainer>
             <ProfileNameAndTokenContainer>
               <Typography variant="text2" color="glass800">
-                {"CBobRobison"}
+                {/* {"CBobRobison"} */}
+                {/* {profile?.name} */}
+                {profile?.name || getShortenedAddress(id, 4)}
               </Typography>
               <TokenSymbol variant="base" color="glass600">
-                {"$CBOB"}
+                ${token?.symbol}
               </TokenSymbol>
             </ProfileNameAndTokenContainer>
-            {sm && (
-              <ProfileBio
-                bio={
-                  "Founder of meTokens. Former Hoard, Golem Foundation, OMG Network. Speaker & Contributor at ETHGlobal, NFT.NYC, Enterprise Ethereum Alliance, Ethereum Community Fund, DevCon, and more."
-                }
-              />
-            )}
+            {sm && <ProfileBio bio={profile?.description} />}
             <ProfileActionsAndSocialsContainer>
               <ProfileActions />
             </ProfileActionsAndSocialsContainer>
