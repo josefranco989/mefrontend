@@ -75,16 +75,8 @@ const Discover = (props: DiscoverPageProps) => {
             <section>
               <DiscoverCardsBox>
                 {tokens.map((token: MeTokenCardNew, index: number) => {
-                  const {
-                    id,
-                    ownerAddress,
-                    ownerName,
-                    description,
-                    tags,
-                    metoken,
-                    image,
-                    background,
-                  } = token;
+                  const { id, ownerAddress, ownerName, description, tags, metoken, pfp, cover } =
+                    token;
 
                   const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
 
@@ -94,11 +86,11 @@ const Discover = (props: DiscoverPageProps) => {
                         key={`${id}-${index}`}
                         onClick={() => Router.push(ProfileLocation(ownerAddress))}
                       >
-                        <DiscoverCardBanner background={background} index={index}>
+                        <DiscoverCardBanner cover={cover} index={index}>
                           <Avatar
                             address={ownerAddress}
                             height={78}
-                            image={image?.original?.src || ""}
+                            image={pfp}
                             style={CARD_PROFILE_IMAGE_STYLES}
                             width={78}
                           />
@@ -135,7 +127,7 @@ const Discover = (props: DiscoverPageProps) => {
 
 export async function getStaticProps() {
   // FIXME: Adjust 'first' to the qty of metokens to display in Discover Page
-  const first = 50;
+  const first = 200;
   const skip = 0;
   const timeframe = "WEEK";
 

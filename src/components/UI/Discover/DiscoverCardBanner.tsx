@@ -16,14 +16,7 @@ const BANNERS = [
 ];
 
 interface DiscoverCardBannerProps {
-  background?: {
-    original?: {
-      src: string;
-      width?: number;
-      height?: number;
-      mimeType?: string;
-    };
-  } | null;
+  cover: string;
   index: number;
   children: ReactNode;
 }
@@ -37,14 +30,12 @@ const DiscoverCardBannerContainer = styled("div")(({ theme }) => ({
   width: "100%",
 }));
 
-const DiscoverCardBanner = ({ background, index, children }: DiscoverCardBannerProps) => {
+const DiscoverCardBanner = ({ cover, index, children }: DiscoverCardBannerProps) => {
   return (
     <DiscoverCardBannerContainer
       style={{
         backgroundImage:
-          background?.original?.src && background?.original?.src !== ""
-            ? `url(${parseIpfsImage(background.original.src)})`
-            : `url(${BANNERS[index % 5]})`,
+          cover !== "" ? `url(${parseIpfsImage(cover)})` : `url(${BANNERS[index % 5]})`,
       }}
     >
       {children}

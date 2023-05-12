@@ -6,19 +6,49 @@ import {
   LabelContainer,
   LabelInnerContainer,
   Upload,
+  Avatar,
+  Banner,
 } from "./styles";
+import { parseIpfsImage } from "utilities/helpers";
+import { handleImageUpload } from "utilities/helpers/upload";
 
 interface PictureInputProps {
   id?: string;
   label: string;
   src: string;
-  setSrc?: React.Dispatch<React.SetStateAction<string>>;
+  setSrc: React.Dispatch<React.SetStateAction<string>>;
   type: "avatar" | "cover";
   error?: string;
 }
 
+const uploadImagePath = "/images/icons/input/upload.svg";
+
 const PictureInput = ({ id, label, src, setSrc, type, error }: PictureInputProps) => {
   const [loading, setLoading] = useState(false);
+
+  const onImgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+    setLoading(true);
+    try {
+      // const file = e.target.files[0] as File;
+      // TODO Dont need this in new schema, remove after some time
+      //   const { height, width } = await getFileDimensions(file);
+      //   setBackgroundHeight(height);
+      //   setBackgroundWidth(width);
+      const res = await handleImageUpload(e);
+      //   setBackgroundType(file.type);
+      //   setUploadedSrc(res || '');
+      const parsedImg = parseIpfsImage(res || "");
+      // setUploadedSrc(parsedImg);
+      console.log(parsedImg);
+      setSrc(parsedImg);
+    } catch (error) {
+      // eslint-disable-next-line
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div>
@@ -30,17 +60,13 @@ const PictureInput = ({ id, label, src, setSrc, type, error }: PictureInputProps
         </LabelContainer>
       )}
 
-      <input
-        id={type}
-        style={{ display: "none" }}
-        onChange={() => console.log("Uploading...")}
-        type={"file"}
-      />
+      <input id={type} style={{ display: "none" }} onChange={onImgUpload} type={"file"} />
 
       {type === "avatar" && (
         <label htmlFor={type}>
           <AvatarContainer>
-            <Upload alt="Upload" src={"/images/icons/input/upload.svg"} className={`upload`} />
+            {src !== "" && <Avatar alt="Avatar" src={src} />}
+            <Upload alt="Upload" src={uploadImagePath} className="upload" />
           </AvatarContainer>
         </label>
       )}
@@ -48,7 +74,8 @@ const PictureInput = ({ id, label, src, setSrc, type, error }: PictureInputProps
       {type === "cover" && (
         <label htmlFor={type}>
           <BannerContainer>
-            <Upload alt="Upload" src={"/images/icons/input/upload.svg"} className={`upload`} />
+            {src !== "" && <Banner alt="Banner" src={src} />}
+            <Upload alt="Upload" src={uploadImagePath} className="upload" />
           </BannerContainer>
         </label>
       )}

@@ -1,4 +1,4 @@
-import { fetchUsers } from "api/usersApi";
+import { fetchUsers } from "api/users";
 import { getMetokens } from "graphql/getMetokens";
 // import { useHistory } from 'react-router';
 import { MeTokenCardNew } from "utils/types";
@@ -17,8 +17,8 @@ export const fetchDiscoverMeTokens = async ({
   timeframe: string;
 }) => {
   try {
-    const tokens = await fetchUsers(first, skip);
-    const ownerAddresses = tokens.map(token => token.address || "");
+    const users = await fetchUsers(first, skip);
+    const ownerAddresses = users.map(user => user.address || "");
 
     const subgraphTokens = await getMetokens(+chainId, 1000, timeframe, ownerAddresses);
 
@@ -27,8 +27,9 @@ export const fetchDiscoverMeTokens = async ({
     );
     const emptyFormattedTokens: Array<MeTokenCardNew> = [];
 
-    const formattedTokens = tokens.reduce((result, token, index) => {
-      const { name, address, description, tags, image, background } = token;
+    const formattedTokens = users.reduce((result, token, index) => {
+      const { address, publicProfile } = token;
+      const { username, description, pfp, cover } = publicProfile;
       const subgraphToken = subgraphTokenMap.get(address || "");
       if (subgraphToken) {
         // FIXME: Solve TVL Hook
@@ -37,12 +38,12 @@ export const fetchDiscoverMeTokens = async ({
         const viewMeToken: MeTokenCardNew = {
           id: index + 1,
           // cta: () => router.push(ProfileLocation(address || '')),
-          ownerName: name || "",
+          ownerName: username || "",
           ownerAddress: address || "",
           description: description || "",
-          tags: tags || [],
-          image,
-          background,
+          tags: [],
+          pfp,
+          cover,
           metoken: {
             address: subgraphToken?.id || "",
             symbol: subgraphToken?.symbol || "",

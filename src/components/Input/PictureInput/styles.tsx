@@ -48,6 +48,10 @@ export const AvatarContainer = styled("div")(({ theme }) => ({
   },
 }));
 
+export const Avatar = styled("img")(({ theme }) => ({}));
+
+export const Banner = styled("img")(({ theme }) => ({}));
+
 export const Upload = styled("img")(({ theme }) => ({
   background: "rgba(255, 255, 255, 0.7)",
   borderRadius: "50%",
