@@ -19,7 +19,7 @@ type InputProps = {
   id?: string;
   inputStyle?: CSSProperties;
   label?: string;
-  name: string;
+  name?: string;
   value: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onKeyPress?: (

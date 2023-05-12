@@ -1,3 +1,4 @@
+import { useState } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { breakpoints } from "styles/theme";
@@ -6,14 +7,17 @@ import {
   ProfilePageContainerLeft,
   ProfilePageContainerRight,
   ProfilePageTokenSwapContainer,
+  ChartSection,
 } from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import TokenSwap from "components/TokenSwap";
-import { useMediaQuery } from "@mui/material";
+import { Divider, useMediaQuery } from "@mui/material";
 // Test Data
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
 import { fetchSelfIdProfile } from "hooks/useSelfIdProfile";
+// import StepLineChart from "components/Charts";
+import dynamic from "next/dynamic";
 
 type FetchTokenHistoryResponse =
   | {
@@ -36,8 +40,16 @@ type FetchTokenHistoryResponse =
       error?: boolean;
     };
 
+const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
+  ssr: false,
+});
+
+const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
+
 const Profile = (props: any) => {
   const router = useRouter();
+
+  const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
 
   const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
 
@@ -57,6 +69,34 @@ const Profile = (props: any) => {
               <TokenSwap />
             </ProfilePageTokenSwapContainer>
           )}
+
+          <Divider style={{ marginBlock: "40px" }} />
+
+          <ChartSection>
+            <StepLineChart
+              data={data.candles}
+              height={250}
+              xKey="date"
+              yKey="tvl"
+              setTimeframe={setTimeframe}
+              timeframe={timeframe}
+              timeframes={TIMEFRAMES}
+              dataTypes={[
+                {
+                  change: data.latestState?.tvl?.change,
+                  label: "Total Value Locked (TVL)",
+                  tooltip: "The total amount of collateral backing the meToken",
+                  value: Number("100"),
+                },
+                {
+                  change: data.latestState?.currentRate?.change,
+                  label: "Token Price",
+                  tooltip: "The current price of a meToken",
+                  value: 100,
+                },
+              ]}
+            />
+          </ChartSection>
         </ProfilePageContainerLeft>
 
         <ProfilePageContainerRight>
@@ -97,8 +137,6 @@ export async function getServerSideProps(context: any) {
 
   const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
   const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
-
-  console.log("FROM VIEW: ", selfIdProfile);
 
   return {
     props: {
