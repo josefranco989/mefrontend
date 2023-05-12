@@ -5,7 +5,6 @@ import { Fade, IconButton, Modal, Typography } from "@mui/material";
 import { CloseOutlined } from "@mui/icons-material";
 import { formatAddress } from "utilities/helpers";
 import { parseIpfsImage } from "utilities/helpers/web3";
-import { useOrbisContext } from "contexts/Orbis";
 import { useAuth } from "contexts/Auth";
 import * as Styled from "./styled";
 
@@ -19,7 +18,7 @@ export default function ShowWalletButton() {
     useWallet();
   const { connectWallet } = useAuth();
 
-  const { profile } = useOrbisContext();
+  const { orbisProfile: profile } = useAuth();
 
   useEffect(() => {
     if (connecting) {
@@ -33,7 +32,7 @@ export default function ShowWalletButton() {
       return;
     }
     setButtonText("Connect Wallet");
-  }, [isConnected, connecting, profile]);
+  }, [isConnected, connecting, profile, address, ensName]);
 
   const handleWalletButtonClick = () => {
     if (!isConnected) {

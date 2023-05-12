@@ -19,6 +19,8 @@ type InputProps = {
   id?: string;
   inputStyle?: CSSProperties;
   label?: string;
+  name: string;
+  value: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onKeyPress?: (
     e: React.KeyboardEvent<HTMLInputElement> | React.KeyboardEvent<HTMLTextAreaElement>,
@@ -35,7 +37,6 @@ type InputProps = {
   rightComponent?: () => JSX.Element;
   textArea?: boolean;
   type?: "text" | "number" | "password" | "email" | "tel" | "textarea";
-  value: string | number;
 };
 
 const NewInput = ({
@@ -47,6 +48,7 @@ const NewInput = ({
   id,
   inputStyle,
   label,
+  name,
   onChange,
   onKeyPress,
   onMax,
@@ -75,10 +77,10 @@ const NewInput = ({
 
       {!textArea ? (
         <InputWrapper>
-          <Input placeholder={placeholder} type={type ?? "text"} />
+          <Input placeholder={placeholder} type={"text"} name={name} value={value} />
         </InputWrapper>
       ) : (
-        <TextArea placeholder={placeholder} />
+        <TextArea placeholder={placeholder} name={name} value={value} />
       )}
     </Container>
   );
