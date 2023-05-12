@@ -8,6 +8,8 @@ import {
 } from "components/UI/Settings/styles";
 import SecondarySidebar from "components/UI/Settings/SecondarySidebar/SecondarySidebar";
 import ProfileSettings from "components/UI/Settings/ProfileSettings";
+import { useAuth } from "contexts/Auth";
+import { useSearchParams } from "next/navigation";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -17,7 +19,26 @@ const stepTabMap = new Map<string, number>([
 ]);
 
 const Settings = () => {
-  const [step, setStep] = useState<number>(1);
+  const { hasMigrated, loading } = useAuth();
+  // const { search } = useLocation();
+  const searchParams = useSearchParams();
+  const landingTab = searchParams.get("tab");
+
+  const getTabStep = () => {
+    if (!landingTab) return 1;
+    const tabStep = stepTabMap.get(landingTab);
+    return tabStep || 1;
+  };
+
+  const [step, setStep] = useState<number>(getTabStep);
+
+  if (!hasMigrated && !loading) {
+    return (
+      <MainLayout>
+        <Content>Has not migrated</Content>
+      </MainLayout>
+    );
+  }
 
   return (
     <MainLayout>

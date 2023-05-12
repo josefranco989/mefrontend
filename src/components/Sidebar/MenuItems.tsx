@@ -39,11 +39,15 @@ const MenuItems = () => {
             <MeTokensListItemText primary={"DAO"} />
           </ListItemButton>
         </ListItem>
-        <ListItem key="settings" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"Settings"} />
-          </ListItemButton>
-        </ListItem>
+
+        <Link href="/settings">
+          <ListItem key="settings" disablePadding>
+            <ListItemButton>
+              <MeTokensListItemText primary={"Settings"} />
+            </ListItemButton>
+          </ListItem>
+        </Link>
+
         <ListItem key="docs" disablePadding>
           <ListItemButton>
             <MeTokensListItemText primary={"Docs"} />

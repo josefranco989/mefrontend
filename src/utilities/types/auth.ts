@@ -36,7 +36,7 @@ export interface IUser {
   gateToken: string;
   notifications: string[];
   oneTimeKey: string;
-  attrinutes: JSON;
+  attributes: Record<string, string | number | boolean>;
   createdAt: string;
   updatedAt: string;
   publicProfile: IPublicProfile;

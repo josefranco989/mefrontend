@@ -12,9 +12,11 @@ type InputProps = {
   label?: string;
   textArea?: boolean;
   placeholder?: string;
+  name: string;
+  value: string | number;
 };
 
-const NewInput = ({ label, textArea, placeholder }: InputProps) => {
+const NewInput = ({ label, textArea, placeholder, name, value }: InputProps) => {
   return (
     <Container>
       {label && (
@@ -27,10 +29,10 @@ const NewInput = ({ label, textArea, placeholder }: InputProps) => {
 
       {!textArea ? (
         <InputWrapper>
-          <Input placeholder={placeholder} type={"text"} />
+          <Input placeholder={placeholder} type={"text"} name={name} value={value} />
         </InputWrapper>
       ) : (
-        <TextArea placeholder={placeholder} />
+        <TextArea placeholder={placeholder} name={name} value={value} />
       )}
     </Container>
   );

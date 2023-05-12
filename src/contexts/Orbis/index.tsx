@@ -149,7 +149,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       }
       return success;
     },
-    [userDid],
+    [userDid, isConnected],
   );
 
   // Gets did of the user being unfollowed
@@ -166,7 +166,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       }
       return status;
     },
-    [userDid],
+    [userDid, isConnected],
   );
 
   useEffect(() => {

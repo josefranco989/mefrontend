@@ -13,22 +13,8 @@ export type MeTokenCardNew = {
   ownerAddress: string;
   description: string;
   tags: string[];
-  background?: {
-    original?: {
-      height: number;
-      width: number;
-      src: string;
-      mimeType: string;
-    };
-  };
-  image?: {
-    original?: {
-      height: number;
-      width: number;
-      src: string;
-      mimeType: string;
-    };
-  };
+  pfp: string;
+  cover: string;
 };
 
 export type SimpleFunction = () => void;
