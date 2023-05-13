@@ -18,27 +18,8 @@ import { getMetoken } from "web3/metoken";
 import { fetchSelfIdProfile } from "hooks/useSelfIdProfile";
 // import StepLineChart from "components/Charts";
 import dynamic from "next/dynamic";
-
-type FetchTokenHistoryResponse =
-  | {
-      data: {
-        candles?: any[];
-        latestState?: {
-          currentRate?: { change: number; current: any };
-          sellRate?: { change: number; current: any };
-          tvl?: { change: number; current: any };
-        };
-      };
-      error: boolean;
-    }
-  | {
-      data: { candles?: any; latestState?: any };
-      error: boolean;
-    }
-  | {
-      data?: any;
-      error?: boolean;
-    };
+import ServicesComponent from "components/UI/Profile/ServicesSection";
+import { fetchOrbisProfile } from "hooks/useOrbisProfile";
 
 const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
   ssr: false,
@@ -48,14 +29,12 @@ const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
 
 const Profile = (props: any) => {
   const router = useRouter();
+  const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+  const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
 
   const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
 
-  const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
-
-  const { meToken, data, selfIdProfile } = props;
-
-  const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+  const { meToken, data, selfIdProfile, orbisProfile } = props;
 
   if (!id) return;
 
@@ -70,7 +49,11 @@ const Profile = (props: any) => {
             </ProfilePageTokenSwapContainer>
           )}
 
-          <Divider style={{ marginBlock: "40px" }} />
+          <Divider style={{ marginBlock: "52px 40px" }} />
+
+          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={orbisProfile} />
+
+          <Divider style={{ marginBlock: "52px 40px" }} />
 
           <ChartSection>
             <StepLineChart
@@ -138,6 +121,10 @@ export async function getServerSideProps(context: any) {
   const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
   const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
 
+  const orbisProfile = await fetchOrbisProfile(id);
+  const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
+  console.log("ORBISPROFILE: ", orbisProfile);
+
   return {
     props: {
       // FIXME: Serializing props
@@ -146,6 +133,7 @@ export async function getServerSideProps(context: any) {
       data: parsedData,
       error: error,
       selfIdProfile: parsedSelfIdProfile.selfIdProfile,
+      orbisProfile: parsedOrbisProfile,
     },
   };
 }
