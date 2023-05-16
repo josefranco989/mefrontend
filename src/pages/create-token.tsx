@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "components/Button";
 import NewInput from "components/Input/NewInput";
 import MainLayout from "components/Layouts/MainLayout";
@@ -17,6 +18,15 @@ import {
 
 const CreateToken = () => {
   const isConnected = true;
+
+  const [depositAmount, setDepositAmount] = useState("");
+  const [email, setEmail] = useState("");
+  const [tokenName, setTokenName] = useState("");
+  const [tokenSymbol, setTokenSymbol] = useState("");
+  const [username, setUsername] = useState("");
+  const [devconCode, setDevconCode] = useState("");
+  const [balance, setBalance] = useState(0);
+  const [creating, setCreating] = useState(false);
 
   return (
     <MainLayout>
