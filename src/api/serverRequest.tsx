@@ -1,3 +1,6 @@
+import { axiosClient } from "api";
+import axios from "axios";
+
 export const RequestTypes = {
   Patch: "PATCH",
   Put: "PUT",
@@ -18,7 +21,7 @@ export const serverRequest = async (
   headers = {},
   useDefaultHeaders = true,
 ): Promise<Response> => {
-  url = `${process.env.REACT_APP_API_URL}/${url}`;
+  url = `${process.env.NEXT_PUBLIC_API_URL}/${url}`;
   if (useDefaultHeaders) {
     headers = { ...headers, ...defaultHeaders };
   }

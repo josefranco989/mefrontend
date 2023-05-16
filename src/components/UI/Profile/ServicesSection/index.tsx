@@ -11,7 +11,6 @@ interface ServiceComponentProps {
 }
 
 const ServicesComponent = ({ metoken, orbisProfile }: ServiceComponentProps) => {
-  console.log("ORBISPROFILE: ", orbisProfile);
   const renderServices = orbisProfile?.services && orbisProfile?.services.length > 0;
 
   return (

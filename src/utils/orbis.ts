@@ -1,5 +1,5 @@
 import { Orbis } from "@orbisclub/orbis-sdk";
-import { copyCeramicProfileData, getUserAttribute, setUserAttribute } from "api/usersApi";
+import { copyCeramicProfileData, setUserAttribute, getUserAttribute } from "api/usersApi";
 import { CeramicProfile } from "contexts/Ceramic/types";
 import { providers } from "ethers";
 

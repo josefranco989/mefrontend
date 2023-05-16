@@ -6,6 +6,7 @@ import {
   InputWrapper,
   Input,
   TextArea,
+  SubText,
 } from "./styles";
 
 import React, { CSSProperties } from "react";
@@ -66,7 +67,7 @@ const NewInput = ({
   rightComponent,
 }: InputProps) => {
   return (
-    <Container>
+    <Container style={{ ...style }}>
       {label && (
         <LabelContainer>
           <LabelInnerContainer>
@@ -77,11 +78,22 @@ const NewInput = ({
 
       {!textArea ? (
         <InputWrapper>
-          <Input placeholder={placeholder} type={"text"} name={name} value={value} />
+          <Input
+            disabled={disabled}
+            style={{ ...inputStyle, cursor: disabled ? "not-allowed" : "text" }}
+            id={id}
+            name={id}
+            placeholder={placeholder}
+            onChange={e => onChange && onChange(e)}
+            onKeyDown={e => onKeyPress && onKeyPress(e)}
+            type={type ?? "text"}
+            value={value}
+          />
         </InputWrapper>
       ) : (
         <TextArea placeholder={placeholder} name={name} value={value} />
       )}
+      {subText && <SubText>{subText}</SubText>}
     </Container>
   );
 };

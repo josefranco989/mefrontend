@@ -22,8 +22,6 @@ export const fetchSelfIdProfile = async (
   address: string,
   refresh = 0,
 ): Promise<useSelfIdProfileDetails | null | undefined> => {
-  console.log(">>>> SELFID HOOK:");
-
   if (!address) return { selfIdProfile: null };
 
   try {
@@ -31,7 +29,6 @@ export const fetchSelfIdProfile = async (
     // TODO: Add getMigrationStatus to utils > Orbis
     const status = await getMigrationStatus(address);
 
-    console.log("STATUS: >>> ", status);
     let profile: SelfIdProfile | CeramicProfile | undefined | null;
 
     // TODO: handleGetProfile uses cache.

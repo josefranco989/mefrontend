@@ -4,6 +4,7 @@ import { KeyValuePair } from "utils/types";
 // import { RequestTypes, serverRequest } from "./serverRequest";
 import { RequestTypes, serverRequest } from "./serverRequest";
 import { CeramicProfile } from "contexts/Ceramic/types";
+import { axiosClient } from "api";
 
 type GetUsersResponse = {
   users: SelfIdProfile[];
@@ -48,6 +49,7 @@ export const setUserAttribute = async (
 };
 
 export const getUserAttribute = async (address: string, attrName: string): Promise<Response> => {
+  console.log("getUserAttribute HOOK >>>");
   const urlQuery = `attributeName=${attrName}`;
   return serverRequest(`users/get-attribute/${address}?${urlQuery}`, RequestTypes.Get);
 };

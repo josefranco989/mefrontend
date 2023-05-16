@@ -98,11 +98,6 @@ const TokenSymbol = styled(Typography)<TypographyProps>(({ theme }) => ({
 const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  console.log(sm);
-
-  console.log("FROM PROFILE CONTAINER: ", token);
-  console.log("FROM PROFILE CONTAINER: ", profile);
-
   return (
     <>
       <div>

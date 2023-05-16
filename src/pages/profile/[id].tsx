@@ -95,8 +95,6 @@ const Profile = (props: any) => {
 };
 
 export async function getServerSideProps(context: any) {
-  console.log("Rendering inside getServerSideProps");
-
   // Fetch User ID from browser
   const { id } = context.query;
 
@@ -123,7 +121,6 @@ export async function getServerSideProps(context: any) {
 
   const orbisProfile = await fetchOrbisProfile(id);
   const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
-  console.log("ORBISPROFILE: ", orbisProfile);
 
   return {
     props: {

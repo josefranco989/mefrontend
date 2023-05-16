@@ -67,3 +67,9 @@ export const TextArea = styled("textarea")(({ theme }) => ({
     outline: "none",
   },
 }));
+
+export const SubText = styled("div")(({ theme }) => ({
+  ...theme.typography.xs,
+  color: theme.palette.glass600,
+  marginTop: "8px",
+}));
