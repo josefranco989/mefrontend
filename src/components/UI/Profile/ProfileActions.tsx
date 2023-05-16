@@ -37,11 +37,6 @@ const ProfileActions = () => {
   const isFollowing = true;
   const hasToken = true;
 
-  // useEffect(() => {
-  //   console.log("Mounted Check for Tooltip..");
-  //   setIsMounted(true);
-  // }, []);
-
   const sm = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   return (

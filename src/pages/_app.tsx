@@ -29,13 +29,13 @@ const { provider, webSocketProvider } = configureChains(
 const client = createClient({
   autoConnect: true,
   connectors: [
-    // new WalletConnectConnector({
-    //   chains: [goerli],
-    //   options: {
-    //     projectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_ID || "",
-    //     showQrModal: true,
-    //   },
-    // }),
+    new WalletConnectConnector({
+      chains: [goerli],
+      options: {
+        projectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_ID || "",
+        showQrModal: true,
+      },
+    }),
     new MetaMaskConnector({
       chains: [goerli],
       options: {

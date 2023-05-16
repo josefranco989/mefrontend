@@ -12,10 +12,8 @@ export const axiosClient = axios.create({
 axiosClient.interceptors.request.use(
   function (config) {
     // Do something before request is sent
-    // const token = TokenService.getLocalAccessToken();
-    // config.headers.Authorization = "Bearer " + token;
-    config.headers.Accept = "application/json";
-    config.headers["Content-Type"] = "application/json";
+    const token = TokenService.getLocalAccessToken();
+    config.headers.Authorization = "Bearer " + token;
     return config;
   },
   function (error) {
