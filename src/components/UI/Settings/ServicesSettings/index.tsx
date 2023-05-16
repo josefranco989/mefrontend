@@ -1,6 +1,7 @@
 import { Separator, ServicesDescription, ServicesHeading, ServicesWrapper } from "./styles";
 import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
+import ServiceForm from "./ServiceForm";
 
 const ServicesSettings = () => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
@@ -14,6 +15,7 @@ const ServicesSettings = () => {
         }
       </ServicesDescription>
       <Separator />
+      <ServiceForm />
     </ServicesWrapper>
   );
 };

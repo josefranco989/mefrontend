@@ -8,6 +8,7 @@ import {
 } from "components/UI/Settings/styles";
 import SecondarySidebar from "components/UI/Settings/SecondarySidebar/SecondarySidebar";
 import ProfileSettings from "components/UI/Settings/ProfileSettings";
+import ServicesSettings from "components/UI/Settings/ServicesSettings";
 import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
 
@@ -46,7 +47,10 @@ const Settings = () => {
         <Heading>Settings</Heading>
         <ComponentSection>
           <SecondarySidebar step={step} setStep={setStep} />
-          <ComponentWrapper>{step === 1 && <ProfileSettings />}</ComponentWrapper>
+          <ComponentWrapper>
+            {step === 1 && <ProfileSettings />}
+            {step === 2 && <ServicesSettings />}
+          </ComponentWrapper>
         </ComponentSection>
       </Content>
     </MainLayout>

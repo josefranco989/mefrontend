@@ -1,4 +1,5 @@
 import { axiosClient } from "api";
+import axios from "axios";
 import { IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
 
@@ -14,5 +15,11 @@ export const uploadImage = async (files: FileList | File[]) => {
     formData.append("file", file, files[i].name);
   });
   const response = await axiosClient.post<IPFSFile>("/user/upload", formData);
+  return response.data;
+};
+
+export const getUserAttribute = async (address: string, attrName: string): Promise<Response> => {
+  const urlQuery = `attributeName=${attrName}`;
+  const response = await axiosClient.get(`/users/get-attribute/${address}?${urlQuery}`);
   return response.data;
 };

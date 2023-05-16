@@ -7,24 +7,25 @@ export interface HubDetails {
   reserveWeight: BigNumber;
 }
 
+// FIXME: Fix that BigNumber | any
 export interface MeToken {
   address: string;
-  balance: BigNumber;
-  balanceLocked: BigNumber;
-  balancePooled: BigNumber;
-  baseY: BigNumber;
+  balance: BigNumber | any;
+  balanceLocked: BigNumber | any;
+  balancePooled: BigNumber | any;
+  baseY: BigNumber | any;
   // TODO Review, this is not needed, remove in the next release if it is true.
   // collateralRate: BigNumber;
   hubId: number;
   name: string;
-  refundRatio: BigNumber;
-  reserveWeight: BigNumber;
+  refundRatio: BigNumber | any;
+  reserveWeight: BigNumber | any;
   owner: string;
-  sellableHoldingsUSD: BigNumber;
-  spendableHoldingsUSD: BigNumber;
-  supply: BigNumber;
+  sellableHoldingsUSD: BigNumber | any;
+  spendableHoldingsUSD: BigNumber | any;
+  supply: BigNumber | any;
   symbol: string;
-  tvl: BigNumber;
+  tvl: BigNumber | any;
 }
 
 // TODO: combine MeToken types at some point

@@ -47,3 +47,15 @@ export const ProfilePageTokenSwapContainer = styled("div")(({ theme }) => ({
     width: "373px",
   },
 }));
+
+export const Divider = styled("div")(({ theme }) => ({
+  background: theme.palette.glass300,
+  height: "1px",
+}));
+
+export const ChartSection = styled("div")(({ theme }) => ({
+  paddingInline: "16px",
+  [`@media(min-width: ${breakpoints.sm}px)`]: {
+    paddingInline: "0px",
+  },
+}));
