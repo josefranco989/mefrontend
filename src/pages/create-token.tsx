@@ -16,7 +16,7 @@ import {
   Section,
 } from "components/UI/CreateToken/styles";
 import { useAuth } from "contexts/Auth";
-import { formatNumber, getRandomIpfsBanner } from "utils/utils";
+import { formatCurrency, formatNumber, getRandomAvatar, getRandomIpfsBanner } from "utils/utils";
 import { utils } from "ethers";
 import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
@@ -28,18 +28,19 @@ import { createMetoken, getMetoken } from "web3/metoken";
 import { useOrbisContext } from "contexts/Orbis";
 import { toast } from "react-toastify";
 import { getTransactionUrl } from "web3/helpers";
+import { getBalance } from "web3/balance";
 
 const CreateToken = (props: any) => {
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
   const { orbisProfile } = useAuth();
   // FIXME
-  const { isConnecting, connect } = useOrbisContext();
+  const { isConnected, isConnecting, connect, updateOrbisPorifle } = useOrbisContext();
   // const { isConnecting, connect, updateCeramicPorifle } = useCeramicContext();
 
   const { address, provider, ensName, signer } = useWallet();
 
   // Check if user is connected
-  const isConnected = orbisProfile != undefined ? true : false;
+  // const isConnected = orbisProfile != undefined ? true : false;
 
   console.log("OrbisProfile: ", orbisProfile);
   console.log(address, provider, signer);
@@ -69,8 +70,9 @@ const CreateToken = (props: any) => {
       if (hubDetails) setHub(hubDetails);
       console.log("HUB", hubDetails);
       // TODO: Add functionality for token dropdown menu
-      // const res = await getBalance(provider, process.env.NEXT_PUBLIC_DAI_CONTRACT, address);
-      // setBalance(Number(formatCurrency(res, tokenSymbol)));
+      const res = await getBalance(provider, process.env.NEXT_PUBLIC_DAI_CONTRACT, address);
+      console.log("DAI BALANCE: ", res);
+      setBalance(Number(formatCurrency(res, tokenSymbol)));
     })();
     // eslint-disable-next-line
   }, [address, provider]);
@@ -152,12 +154,33 @@ const CreateToken = (props: any) => {
     };
 
     const randomBanner = getRandomIpfsBanner();
-    // const randomAvatar = await getRandomAvatar(address);
+    const randomAvatar = await getRandomAvatar(address);
 
-    // setCreating(true);
-    // setShowModal(true);
-    // setModalMessage('Creating your meToken profile');
+    // if (depositAmount !== '' && depositAmount !== '0') {
+    //   setModalMessage('Approving DAI');
+    //   try {
+    //     const hasApproved = await hasApprovedDaiAllowance(provider, address);
+    //     if (!hasApproved) {
+    //       const tx = await onApprove(
+    //         provider,
+    //         REACT_APP_DAI_CONTRACT,
+    //         REACT_APP_VAULT_CONTRACT,
+    //       );
+    //       await tx.wait();
+    //     }
+    //   } catch (error) {
+    //     // eslint-disable-next-line no-console
+    //     console.log('Error: ', error);
+    //     toast.error('Error occurred when approving DAI.');
+    //     setCreating(false);
+    //     setShowModal(false);
+    //     setModalMessage('');
+    //     setTransactionUrl('');
+    //     return;
+    //   }
+    // }
 
+    setModalMessage("Creating your meToken");
     const cleansedDepositAmount = depositAmount === "" ? "0" : depositAmount;
 
     try {
