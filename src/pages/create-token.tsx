@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Button from "components/Button";
-import NewInput from "components/Input/NewInput";
+import CustomInput from "components/Input/CustomInput";
 import MainLayout from "components/Layouts/MainLayout";
 import {
   Banner,
@@ -58,9 +58,9 @@ const CreateToken = () => {
                 </InfoParagraph>
               </Info>
               <Inputs>
-                <NewInput
+                <CustomInput
                   // disabled={creating}
-                  id={"username"}
+                  name={"username"}
                   label={"Username"}
                   // onChange={hanldeInputChange}
                   style={{ width: "100%" }}
@@ -68,9 +68,9 @@ const CreateToken = () => {
                   // value={username}
                   value={""}
                 />
-                <NewInput
+                <CustomInput
                   // disabled={creating}
-                  id={"email"}
+                  name={"email"}
                   label={"Email"}
                   // onChange={hanldeInputChange}
                   optional
@@ -80,9 +80,9 @@ const CreateToken = () => {
                   // value={email}
                   value={""}
                 />
-                <NewInput
+                <CustomInput
                   // disabled={creating}
-                  id={"metoken-name"}
+                  name={"metoken-name"}
                   label={"meToken name"}
                   // onChange={hanldeInputChange}
                   style={{ marginTop: "24px", width: "100%" }}
@@ -90,9 +90,9 @@ const CreateToken = () => {
                   // value={tokenName}
                   value={""}
                 />
-                <NewInput
+                <CustomInput
                   // disabled={creating}
-                  id={"metoken-symbol"}
+                  name={"metoken-symbol"}
                   label={"meToken symbol"}
                   // onChange={hanldeInputChange}
                   prependedLabel="$"
@@ -117,10 +117,10 @@ const CreateToken = () => {
                 </InfoParagraph>
               </Info>
               <Inputs>
-                <NewInput
+                <CustomInput
                   // balance={formatNumber(balance)}
                   // disabled={creating}
-                  id={"amount"}
+                  name={"amount"}
                   label={"Amount"}
                   // onChange={hanldeInputChange}
                   // onMax={() => setDepositAmount(balance.toString())}
@@ -145,9 +145,9 @@ const CreateToken = () => {
                 </InfoParagraph>
               </Info>
               <Inputs>
-                <NewInput
+                <CustomInput
                   // disabled={creating}
-                  id={"devcon-code"}
+                  name={"devcon-code"}
                   label={"Code"}
                   // onChange={hanldeInputChange}
                   optional

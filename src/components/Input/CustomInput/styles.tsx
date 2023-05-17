@@ -1,5 +1,4 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
 export const Container = styled("div")(({ theme }) => ({
   display: "flex",
@@ -42,6 +41,7 @@ export const Input = styled("input")(({ theme }) => ({
   ...theme.typography.base,
   background: "transparent",
   border: "none",
+  outline: "none",
   color: theme.palette.glass800,
   paddingLeft: 0,
   width: "100%",
@@ -68,8 +68,37 @@ export const TextArea = styled("textarea")(({ theme }) => ({
   },
 }));
 
-export const SubText = styled("div")(({ theme }) => ({
+export const ExtraInfoText = styled("p")(({ theme }) => ({
   ...theme.typography.xs,
   color: theme.palette.glass600,
   marginTop: "8px",
+}));
+
+export const PrependLabel = styled("p")(({ theme }) => ({
+  ...theme.typography.xs,
+  color: theme.palette.glass900,
+  marginRight: "-8px",
+}));
+
+export const SymbolText = styled("p")(({ theme }) => ({
+  ...theme.typography.base,
+  color: theme.palette.glass500,
+  marginTop: "12px",
+}));
+
+export const ErrorText = styled("p")(({ theme }) => ({
+  ...theme.typography.sm,
+  color: theme.palette.red400,
+}));
+
+export const SymbolContainer = styled("p")(({ theme }) => ({
+  ...theme.typography.sm,
+  color: theme.palette.glass600,
+  alignItems: "center",
+  background: theme.palette.glass0,
+  border: `${theme.palette.glass300} solid 1px`,
+  borderRadius: "100px",
+  display: "flex",
+  gap: "6px",
+  padding: "10px",
 }));
