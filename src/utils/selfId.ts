@@ -46,3 +46,18 @@ export type SelfIdProfile = {
   };
   url?: string;
 };
+
+// export const handleGetProfile = async (
+//   address: string,
+// ): Promise<SelfIdProfile | null> => {
+//   ensureCacheExists();
+//   const cachedProfile = getCachedProfile(address);
+//   if (cachedProfile) {
+//     return cachedProfile;
+//   }
+//   const newProfile = await fetchProfile(address);
+//   if (newProfile) {
+//     cacheProfile(newProfile, address);
+//   }
+//   return newProfile;
+// };

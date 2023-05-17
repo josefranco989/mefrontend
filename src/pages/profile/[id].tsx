@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { breakpoints } from "styles/theme";
@@ -7,89 +7,94 @@ import {
   ProfilePageContainerLeft,
   ProfilePageContainerRight,
   ProfilePageTokenSwapContainer,
+  ChartSection,
 } from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import TokenSwap from "components/TokenSwap";
-import { useMediaQuery } from "@mui/material";
-import ProfileSkeleton from "components/UI/Profile/ProfileSkeleton";
+import { Divider, useMediaQuery } from "@mui/material";
 // Test Data
-import selfIdProfile from "../../components/selfIdProfile.json";
-import metoken from "../../components/profileMeToken.json";
-import { useAuth } from "contexts/Auth";
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
+import { fetchSelfIdProfile } from "hooks/useSelfIdProfile";
+// import StepLineChart from "components/Charts";
+import dynamic from "next/dynamic";
+import ServicesComponent from "components/UI/Profile/ServicesSection";
+import { fetchOrbisProfile } from "hooks/useOrbisProfile";
 
-type FetchTokenHistoryResponse =
-  | {
-      data: {
-        candles?: any[];
-        latestState?: {
-          currentRate?: { change: number; current: any };
-          sellRate?: { change: number; current: any };
-          tvl?: { change: number; current: any };
-        };
-      };
-      error: boolean;
-    }
-  | {
-      data: { candles?: any; latestState?: any };
-      error: boolean;
-    }
-  | {
-      data?: any;
-      error?: boolean;
-    };
+const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
+  ssr: false,
+});
+
+const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
 
 const Profile = (props: any) => {
   const router = useRouter();
-  const { id } = router.query;
-
-  const { meToken, data } = props;
-
-  console.log("PROFILE DATA: ", meToken);
-  console.log("CANDLES DATA: ", data);
-
-  const isConnecting = false;
-  const isLoadingProfile = false;
-
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+  const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
 
-  console.log(">> Profile from: ", id);
+  const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
+
+  const { meToken, data, selfIdProfile, orbisProfile } = props;
+
+  if (!id) return;
 
   return (
     <MainLayout>
-      {!isConnecting && !isLoadingProfile ? (
-        <ProfilePageContainer>
-          <ProfilePageContainerLeft>
-            {/* <ProfileContainer
-              token={metoken}
-            // profile={selfIdProfile}
-            /> */}
-            {!sm && (
-              <ProfilePageTokenSwapContainer>
-                <TokenSwap />
-              </ProfilePageTokenSwapContainer>
-            )}
-          </ProfilePageContainerLeft>
+      <ProfilePageContainer>
+        <ProfilePageContainerLeft>
+          <ProfileContainer token={meToken} profile={selfIdProfile} id={id} />
+          {!sm && (
+            <ProfilePageTokenSwapContainer>
+              <TokenSwap />
+            </ProfilePageTokenSwapContainer>
+          )}
 
-          <ProfilePageContainerRight>
-            {sm && (
-              <ProfilePageTokenSwapContainer>
-                <TokenSwap />
-              </ProfilePageTokenSwapContainer>
-            )}
-          </ProfilePageContainerRight>
-        </ProfilePageContainer>
-      ) : (
-        <ProfileSkeleton />
-      )}
+          <Divider style={{ marginBlock: "52px 40px" }} />
+
+          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={orbisProfile} />
+
+          <Divider style={{ marginBlock: "52px 40px" }} />
+
+          <ChartSection>
+            <StepLineChart
+              data={data.candles}
+              height={250}
+              xKey="date"
+              yKey="tvl"
+              setTimeframe={setTimeframe}
+              timeframe={timeframe}
+              timeframes={TIMEFRAMES}
+              dataTypes={[
+                {
+                  change: data.latestState?.tvl?.change,
+                  label: "Total Value Locked (TVL)",
+                  tooltip: "The total amount of collateral backing the meToken",
+                  value: Number("100"),
+                },
+                {
+                  change: data.latestState?.currentRate?.change,
+                  label: "Token Price",
+                  tooltip: "The current price of a meToken",
+                  value: 100,
+                },
+              ]}
+            />
+          </ChartSection>
+        </ProfilePageContainerLeft>
+
+        <ProfilePageContainerRight>
+          {sm && (
+            <ProfilePageTokenSwapContainer>
+              <TokenSwap />
+            </ProfilePageTokenSwapContainer>
+          )}
+        </ProfilePageContainerRight>
+      </ProfilePageContainer>
     </MainLayout>
   );
 };
 
 export async function getServerSideProps(context: any) {
-  console.log("Rendering inside getServerSideProps");
-
   // Fetch User ID from browser
   const { id } = context.query;
 
@@ -107,8 +112,15 @@ export async function getServerSideProps(context: any) {
     timeframe,
     metoken: parsedMeToken,
   });
-
   const parsedData = JSON.parse(JSON.stringify(data));
+
+  const refreshCount = 0;
+
+  const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
+  const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
+
+  const orbisProfile = await fetchOrbisProfile(id);
+  const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
 
   return {
     props: {
@@ -117,6 +129,8 @@ export async function getServerSideProps(context: any) {
       meToken: parsedMeToken,
       data: parsedData,
       error: error,
+      selfIdProfile: parsedSelfIdProfile.selfIdProfile,
+      orbisProfile: parsedOrbisProfile,
     },
   };
 }

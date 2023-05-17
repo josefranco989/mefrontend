@@ -2,6 +2,7 @@ import Button from "components/Button";
 import { formatNumber } from "utilities/helpers";
 import dai from "@public/images/logos/dai.png";
 import * as Styled from "./styles";
+import { CSSProperties } from "react";
 
 type InputProps = {
   label?: string;
@@ -11,6 +12,7 @@ type InputProps = {
   name: string;
   value: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  optional?: boolean;
   optionalText?: string;
   error?: string;
   collateralApproximation?: number;
@@ -19,6 +21,9 @@ type InputProps = {
   onMax?: () => void;
   balance?: string;
   rightComponent?: () => JSX.Element;
+  style?: CSSProperties;
+  subText?: string;
+  prependedLabel?: string;
 };
 
 const CustomInput = ({
@@ -29,6 +34,7 @@ const CustomInput = ({
   type,
   value,
   onChange,
+  optional = false,
   optionalText = "Optional",
   error = "",
   collateralApproximation,
@@ -37,13 +43,15 @@ const CustomInput = ({
   balance,
   rows,
   rightComponent,
+  style = {},
+  subText,
+  prependedLabel,
 }: InputProps) => {
-  const hasOptionText = optionalText !== "Optional";
   const hasError = error !== "";
   const hasCollateralApproximation = collateralApproximation !== undefined;
 
   return (
-    <Styled.Container>
+    <Styled.Container style={style}>
       {label && (
         <Styled.LabelContainer>
           <Styled.LabelInnerContainer>
@@ -56,10 +64,11 @@ const CustomInput = ({
           Approx {formatNumber(collateralApproximation)} {symbol ? symbol : "DAI"}
         </Styled.ExtraInfoText>
       )}
-      {hasOptionText && !hasError && <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>}
+      {optional && !hasError && <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>}
       {hasError && <Styled.ErrorText>{error}</Styled.ErrorText>}
       {!textArea ? (
         <Styled.InputWrapper>
+          {prependedLabel && <Styled.PrependLabel>{prependedLabel}</Styled.PrependLabel>}
           <Styled.Input
             id={name}
             name={name}
@@ -90,6 +99,7 @@ const CustomInput = ({
           rows={rows}
         />
       )}
+      {subText && <Styled.ExtraInfoText>{subText}</Styled.ExtraInfoText>}
     </Styled.Container>
   );
 };

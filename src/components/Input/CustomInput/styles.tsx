@@ -1,5 +1,4 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
 export const Container = styled("div")(({ theme }) => ({
   display: "flex",
@@ -73,6 +72,12 @@ export const ExtraInfoText = styled("p")(({ theme }) => ({
   ...theme.typography.xs,
   color: theme.palette.glass600,
   marginTop: "8px",
+}));
+
+export const PrependLabel = styled("p")(({ theme }) => ({
+  ...theme.typography.xs,
+  color: theme.palette.glass900,
+  marginRight: "-8px",
 }));
 
 export const SymbolText = styled("p")(({ theme }) => ({

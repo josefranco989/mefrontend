@@ -35,12 +35,9 @@ export const fetchTokenHistory = async ({
   timeframe: string;
   metoken: MeToken | null;
 }) => {
-  console.log("Inside fetchTokenHistory HOOK:");
   // TODO: Add type
 
   try {
-    console.log("Inside try:");
-
     if (!metoken) return { data: {}, error: false };
 
     const {
