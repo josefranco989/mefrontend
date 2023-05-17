@@ -30,7 +30,7 @@ export const Flex = styled("div")(({ theme }) => ({
   justifyContent: "flex-end",
 }));
 
-export const Form = styled("form")(({ theme }) => ({
+export const Form = styled("div")(({ theme }) => ({
   marginTop: "32px",
 }));
 

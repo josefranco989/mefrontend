@@ -5,12 +5,15 @@ import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import { styled } from "@mui/material/styles";
 import ListItemText, { ListItemTextProps } from "@mui/material/ListItemText";
+import { useAuth } from "contexts/Auth";
 
 const MeTokensListItemText = styled(ListItemText)<ListItemTextProps>(({ theme }) => ({
   fontFamily: theme.typography.fontFamily,
 }));
 
 const MenuItems = () => {
+  const { orbisProfile } = useAuth();
+
   return (
     <div>
       <Toolbar />
@@ -23,11 +26,23 @@ const MenuItems = () => {
           </ListItem>
         </Link>
 
-        <ListItem key="my-me-token" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"My meToken"} />
-          </ListItemButton>
-        </ListItem>
+        {orbisProfile?.metoken ? (
+          <Link href="/profile">
+            <ListItem key="my-me-token" disablePadding>
+              <ListItemButton>
+                <MeTokensListItemText primary={"My meToken"} />
+              </ListItemButton>
+            </ListItem>
+          </Link>
+        ) : (
+          <Link href="/create-token">
+            <ListItem key="create-me-token" disablePadding>
+              <ListItemButton>
+                <MeTokensListItemText primary={"Create"} />
+              </ListItemButton>
+            </ListItem>
+          </Link>
+        )}
 
         <ListItem key="portfolio" disablePadding>
           <ListItemButton>

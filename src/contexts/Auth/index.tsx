@@ -72,6 +72,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
       setPublicProfile(user.publicProfile);
+      console.log("before");
       const data = await getOrbisData(address);
 
       const { hasMigrated: _hasMigrated } = user.attributes;
@@ -84,6 +85,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       }
       setLoading(false);
     } catch (error) {
+      console.log("There was an error: ", error);
       disconnectWallet();
       setLoading(false);
     }

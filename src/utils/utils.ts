@@ -1,4 +1,7 @@
 import moment from "moment";
+import { IPFS_BANNERS } from "./data";
+import makeBlockie from "ethereum-blockies-base64";
+import { ADDRESS_ZERO } from "web3/constants";
 
 export const MILLISECONDS_MINUTE = 60 * 1000;
 export const MILLISECONDS_HOUR = MILLISECONDS_MINUTE * 60;
@@ -93,4 +96,53 @@ export const formatTickDate = (val: Date, timeframe: string): string => {
     moment(val).format("MM/YY");
   }
   return "";
+};
+
+export const base64ToFile = (file: {
+  content: string;
+  file_name: string;
+  mime_type: string;
+}): File => {
+  let { content, file_name, mime_type } = file;
+  content = content || "random.png";
+  file_name = file_name || "random.png";
+  mime_type = mime_type || "image.png";
+  const bstr = atob(content);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+
+  return new File([u8arr], file_name, { type: mime_type });
+};
+
+export const getFileDimensions = async (file: File): Promise<{ height: number; width: number }> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    //Read the contents of Image File.
+    reader.readAsDataURL(file);
+    reader.onload = function (e) {
+      //Initiate the JavaScript Image object.
+      const image = new Image();
+
+      //Set the Base64 string return from FileReader as source.
+      image.src = e?.target?.result?.toString() || "";
+
+      image.onload = function () {
+        resolve({ height: image.height, width: image.width });
+      };
+    };
+  });
+};
+
+export const getRandomIpfsBanner = (): {
+  height: number;
+  width: number;
+  mimeType: string;
+  src: string;
+} => {
+  const random_index = Math.floor(Math.random() * 5);
+  return IPFS_BANNERS[random_index];
 };

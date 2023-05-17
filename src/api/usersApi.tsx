@@ -10,6 +10,37 @@ type GetUsersResponse = {
   users: SelfIdProfile[];
 };
 
+export const initializeProfile = async (payload: {
+  address: string;
+  email?: string;
+  ens?: string | null | undefined;
+  description?: string;
+  name: string;
+  metoken?: {
+    address: string | undefined;
+    name: string;
+    symbol: string;
+  };
+  image?: {
+    original: {
+      src: string;
+      mimeType: string;
+      height: number;
+      width: number;
+    };
+  };
+  background?: {
+    original: {
+      src: string;
+      mimeType: string;
+      height: number;
+      width: number;
+    };
+  };
+}): Promise<Response> => {
+  return serverRequest("user/profile/initialize", RequestTypes.Post, payload);
+};
+
 export const fetchUsers = async (
   first: number,
   skip: number,

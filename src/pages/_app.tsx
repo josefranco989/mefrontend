@@ -13,6 +13,7 @@ import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
 import { infuraProvider } from "wagmi/providers/infura";
 import { OrbisProfileProvider } from "contexts/Orbis";
 import { AuthProvider } from "contexts/Auth";
+import { getDefaultProvider } from "ethers";
 
 // Client-side cache, shared for the whole session of the user in the browser.
 const clientSideEmotionCache = createEmotionCache();

@@ -79,7 +79,11 @@ export const Button: FC<IButton> = props => {
     rounded = false,
   } = props;
 
-  return <ButtonContainer>{children}</ButtonContainer>;
+  return (
+    <ButtonContainer onClick={onClick} disabled={disabled} style={{ ...style }}>
+      {children}
+    </ButtonContainer>
+  );
 };
 
 export default Button;

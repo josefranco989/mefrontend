@@ -21,7 +21,7 @@ export const serverRequest = async (
   headers = {},
   useDefaultHeaders = true,
 ): Promise<Response> => {
-  url = `${process.env.NEXT_PUBLIC_API_URL}/${url}`;
+  url = `${process.env.NEXT_PUBLIC_API_URL}${url}`;
   if (useDefaultHeaders) {
     headers = { ...headers, ...defaultHeaders };
   }

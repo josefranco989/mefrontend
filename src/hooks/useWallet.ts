@@ -27,7 +27,11 @@ export const useWallet = () => {
       console.log("Settled", { data, error });
     },
   });
-  const { data: signer } = useSigner();
+
+  const { data: signer } = useSigner({
+    chainId: 5,
+  });
+
   const {
     signMessage,
     data: signature,
