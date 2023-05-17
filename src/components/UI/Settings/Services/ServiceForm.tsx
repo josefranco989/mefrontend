@@ -9,9 +9,8 @@ import { ADDRESS_ZERO } from "web3/constants";
 import { IServiceFormProps } from "./types";
 import { useAuth } from "contexts/Auth";
 import * as Styled from "./styles";
-import { providers, utils } from "ethers";
-import { useContractRead } from "wagmi";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import { useRegistryContract } from "hooks/contracts/useRegistryContract";
 
 export const ServiceForm: FC<IServiceFormProps> = ({
   serviceInput,
@@ -30,8 +29,9 @@ export const ServiceForm: FC<IServiceFormProps> = ({
 }) => {
   const { orbisProfile } = useAuth();
   const metoken = orbisProfile?.metoken;
-  const { address, signer: provider } = useWallet();
+  const { address, provider } = useWallet();
   const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
+  const { getOwnerMeToken } = useRegistryContract();
   // const { infuraProvider: provider } = useInfuraProvider();
   const [collateralAmount, setCollateralAmount] = useState("");
   const [openForm, setOpenForm] = useState<boolean>(!hasServices || !!serviceToUpdate);
@@ -57,13 +57,20 @@ export const ServiceForm: FC<IServiceFormProps> = ({
     if (!DIAMOND_CONTRACT || !metoken || !provider) return;
     try {
       (async () => {
+        // await getMetoken(provider, "0x791deaa46a54ab16939b889c74e4cccbb4ab095d");
+        const __metoken = await getOwnerMeToken("0x791deaa46a54ab16939b889c74e4cccbb4ab095d");
+        console.log({ __metoken });
         const res =
           tokenOption.value === "DAI"
             ? await calculateMeTokensMinted(
+                // provider,
+                // DIAMOND_CONTRACT,
                 metoken.address,
                 parseCurrencyAsBigNumber(serviceInput.cost, "DAI"),
               )
             : await calculateAssetsReturned(
+                // provider,
+                // DIAMOND_CONTRACT,
                 metoken.address,
                 parseCurrencyAsBigNumber(serviceInput.cost, metoken.symbol),
                 address || ADDRESS_ZERO,

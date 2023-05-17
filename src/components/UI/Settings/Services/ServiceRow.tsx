@@ -26,25 +26,25 @@ export const ServiceRow: FC<IServiceRowProps> = ({
 
   useEffect(() => {
     if (!DIAMOND_CONTRACT || !metoken || !provider) return;
-    (async () => {
-      const res =
-        token === "DAI"
-          ? await calculateMeTokensMinted(
-              provider,
-              DIAMOND_CONTRACT,
-              metoken.address,
-              parseCurrencyAsBigNumber(cost, "DAI"),
-            )
-          : await calculateAssetsReturned(
-              provider,
-              DIAMOND_CONTRACT,
-              metoken.address,
-              parseCurrencyAsBigNumber(cost, metoken.symbol),
-              address || ADDRESS_ZERO,
-            );
-      const formattedCurrency = formatCurrency(res.toString(), token);
-      setCollateralAmount(formattedCurrency);
-    })();
+    // (async () => {
+    //   const res =
+    //     token === "DAI"
+    //       ? await calculateMeTokensMinted(
+    //           provider,
+    //           DIAMOND_CONTRACT,
+    //           metoken.address,
+    //           parseCurrencyAsBigNumber(cost, "DAI"),
+    //         )
+    //       : await calculateAssetsReturned(
+    //           provider,
+    //           DIAMOND_CONTRACT,
+    //           metoken.address,
+    //           parseCurrencyAsBigNumber(cost, metoken.symbol),
+    //           address || ADDRESS_ZERO,
+    //         );
+    //   const formattedCurrency = formatCurrency(res.toString(), token);
+    //   setCollateralAmount(formattedCurrency);
+    // })();
   }, [metoken, provider, cost, token, address]);
 
   console.log(caret);

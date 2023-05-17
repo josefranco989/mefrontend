@@ -1,5 +1,8 @@
 import { BigNumber, Contract, Signer, providers, utils } from "ethers";
 import { IPFS_GATEWAY } from "utilities/constants/web3";
+import { RPC_URLS } from "web3/constants";
+
+const DIAMOND_CONTRACT = process.env.NEXT_PUBLIC_DIAMOND_CONTRACT;
 
 export const parseIpfsImage = (src: string): string => {
   if (!src) return "";
@@ -11,32 +14,45 @@ export const parseIpfsImage = (src: string): string => {
 };
 
 export const calculateMeTokensMinted = async (
-  providerOrSigner: providers.Provider | Signer,
-  contractAddress: string,
   meTokenAddress: string,
   amountDeposited: BigNumber,
 ): Promise<BigNumber> => {
-  if (!(contractAddress && meTokenAddress)) return BigNumber.from("0");
+  if (!meTokenAddress || !DIAMOND_CONTRACT) return BigNumber.from("0");
+  const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
   const abi = new utils.Interface([
     "function calculateMeTokensMinted(address, uint256) external view returns (uint256)",
+    "function getOwnerMeToken(address) external view returns(address)",
   ]);
-  const foundry = new Contract(contractAddress, abi, providerOrSigner);
-  return await foundry.calculateMeTokensMinted(meTokenAddress, amountDeposited);
+
+  const foundry = new Contract(DIAMOND_CONTRACT, abi, provider);
+  const metokenAddress = await foundry.getOwnerMeToken(
+    "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
+  );
+  console.log({ metokenAddress });
+  console.log({ meTokenAddress, amountDeposited });
+  return await foundry.calculateMeTokensMinted(metokenAddress, amountDeposited);
 };
 
 export const calculateAssetsReturned = async (
-  providerOrSigner: providers.Provider | Signer,
-  contractAddress: string,
   meTokenAddress: string,
   amountBurned: BigNumber,
   senderAddress: string,
 ): Promise<BigNumber> => {
-  if (!(contractAddress && meTokenAddress && senderAddress)) return BigNumber.from("0");
+  if (!(DIAMOND_CONTRACT && meTokenAddress && senderAddress)) return BigNumber.from("0");
+  if (!meTokenAddress || !DIAMOND_CONTRACT) return BigNumber.from("0");
+  const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
   const abi = new utils.Interface([
     "function calculateAssetsReturned(address, uint256, address) external view returns (uint256)",
+    "function getOwnerMeToken(address) external view returns(address)",
   ]);
-  const foundry = new Contract(contractAddress, abi, providerOrSigner);
-  return await foundry.calculateAssetsReturned(meTokenAddress, amountBurned, senderAddress);
+
+  const foundry = new Contract(DIAMOND_CONTRACT, abi, provider);
+  const metokenAddress = await foundry.getOwnerMeToken(
+    "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
+  );
+  console.log({ metokenAddress });
+  console.log({ meTokenAddress, amountBurned });
+  return await foundry.calculateAssetsReturned(metokenAddress, amountBurned, senderAddress);
 };
 
 export const formatCurrency = (value: string, currency: string): string => {
@@ -88,4 +104,107 @@ const replaceAtIndex = (originalString: string, index: number, newValue: string)
   return (
     originalString.substr(0, index) + newValue + originalString.substr(index + newValue.length)
   );
+};
+
+export const METOKEN_INFO_RETURN = [
+  "address",
+  "uint256",
+  "uint256",
+  "uint256",
+  "uint256",
+  "uint256",
+  "uint256",
+  "address",
+];
+
+export const getMetoken = async (
+  provider1: providers.Provider,
+  owner: string,
+  holder?: string,
+): Promise<any> => {
+  if (!DIAMOND_CONTRACT) return null;
+  const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
+
+  const registryAbi = new utils.Interface([
+    "function foundry() public view returns(address)",
+    "function getOwnerMeToken(address) external view returns(address)",
+    `function getMeTokenInfo(address) external view returns(${METOKEN_INFO_RETURN.toString()})`,
+  ]);
+  const tokenAbi = new utils.Interface([
+    "function name() public view returns(string memory)",
+    "function symbol() public view returns(string memory)",
+    "function totalSupply() public view returns(uint256)",
+  ]);
+  const registryContract = new Contract(DIAMOND_CONTRACT, registryAbi, provider);
+
+  // const ownerAddress = await getResolvedAddress(owner);
+  const metokenAddress = await registryContract.getOwnerMeToken(owner);
+  console.log({ metokenAddress });
+  // if (metokenAddress === ADDRESS_ZERO) return null;
+  // const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
+  // const hubId = Number(metokenDetails[1]);
+  // const hubDetails = await getHubDetails(provider);
+  // const tokenContract = new Contract(metokenAddress, tokenAbi, provider);
+  // const name = await tokenContract.name();
+  // const symbol = await tokenContract.symbol();
+  // const balancePooled = BigNumber.from(metokenDetails[2]);
+  // const balanceLocked = BigNumber.from(metokenDetails[3]);
+  // const balance = holder ? await getBalance(provider, metokenAddress, holder) : "0";
+  // const supply = await tokenContract.totalSupply();
+  // const curveDetails = await getCurveDetails(provider, REACT_APP_DIAMOND_CONTRACT, hubId);
+  // if (!curveDetails) return null;
+  // const baseY = BigNumber.from(curveDetails[0]);
+  // const reserveWeight = BigNumber.from(curveDetails[2]);
+  // const collateralRate = calculateCollateral(
+  //   balancePooled,
+  //   BigNumber.from('1'),
+  //   baseY,
+  //   utils.parseEther('1'),
+  //   reserveWeight,
+  //   BigNumber.from(supply),
+  // );
+  // TODO: Account for collateral USD value when collateral is not a stable coin
+  // TODO: Figure out why we need to round to two decimal spots for metoken supply
+  // const sellableHoldingsUSD = !BigNumber.from(supply).isZero()
+  //   ? BigNumber.from(
+  //       await calculateBurnedReturnByOwner(
+  //         provider,
+  //         metokenAddress,
+  //         BigNumber.from(balance),
+  //         REACT_APP_DIAMOND_CONTRACT,
+  //         holder || owner,
+  //       ),
+  //     )
+  //   : BigNumber.from("0");
+  // const spendableHoldingsUSD = !BigNumber.from(supply).isZero()
+  //   ? BigNumber.from(
+  //       await calculateBurnedReturnByOwner(
+  //         provider,
+  //         metokenAddress,
+  //         BigNumber.from(balance),
+  //         REACT_APP_DIAMOND_CONTRACT,
+  //         owner,
+  //       ),
+  //     )
+  //   : BigNumber.from("0");
+  // const tvl = balanceLocked.add(balancePooled);
+  // const metoken: MeToken = {
+  //   address: metokenAddress,
+  //   balance: BigNumber.from(balance),
+  //   balanceLocked,
+  //   balancePooled,
+  //   baseY,
+  //   // collateralRate,
+  //   hubId,
+  //   name,
+  //   owner,
+  //   refundRatio: hubDetails?.refundRatio || BigNumber.from("0"),
+  //   reserveWeight,
+  //   sellableHoldingsUSD,
+  //   spendableHoldingsUSD,
+  //   supply,
+  //   symbol,
+  //   tvl,
+  // };
+  // return metoken;
 };
