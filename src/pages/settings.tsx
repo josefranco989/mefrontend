@@ -8,9 +8,9 @@ import {
 } from "components/UI/Settings/styles";
 import SecondarySidebar from "components/UI/Settings/SecondarySidebar/SecondarySidebar";
 import ProfileSettings from "components/UI/Settings/ProfileSettings";
-import ServicesSettings from "components/UI/Settings/ServicesSettings";
 import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
+import ServicesSettings from "components/UI/Settings/ServicesSettings";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],

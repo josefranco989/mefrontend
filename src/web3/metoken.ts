@@ -93,6 +93,9 @@ export const getMetoken = async (owner: string, holder?: string): Promise<MeToke
   const metokenAddress = await registryContract.getOwnerMeToken(ownerAddress);
   if (metokenAddress === ADDRESS_ZERO) return null;
   const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
+
+  console.log({ metokenAddress, metokenDetails });
+
   const hubId = Number(metokenDetails[1]);
   const hubDetails = await getHubDetails(provider);
   const tokenContract = new Contract(metokenAddress, tokenAbi, provider);

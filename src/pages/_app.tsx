@@ -24,7 +24,7 @@ export interface MyAppProps extends AppProps {
 
 const { provider, webSocketProvider } = configureChains(
   [goerli],
-  [infuraProvider({ apiKey: process.env.NEXT_PUBLIC_INFURA_PROJECT_SECRET || "" })],
+  [infuraProvider({ apiKey: "e9678852e711447bf1056456946a8652" || "" })],
 );
 
 const client = createClient({

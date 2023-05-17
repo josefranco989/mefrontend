@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
 import Button from "components/Button";
-import NewInput from "components/Input/NewInput";
+import CustomInput from "components/Input/CustomInput";
 import MainLayout from "components/Layouts/MainLayout";
 import {
   Banner,
@@ -293,18 +293,18 @@ const CreateToken = (props: any) => {
                 </InfoParagraph>
               </Info>
               <Inputs>
-                <NewInput
-                  disabled={creating}
-                  id={"username"}
+                <CustomInput
+                  // disabled={creating}
+                  name={"username"}
                   label={"Username"}
                   onChange={handleInputChange}
                   style={{ width: "100%" }}
                   subText={"This is your Ceramic username"}
                   value={username}
                 />
-                <NewInput
-                  disabled={creating}
-                  id={"email"}
+                <CustomInput
+                  // disabled={creating}
+                  name={"email"}
                   label={"Email"}
                   onChange={handleInputChange}
                   optional
@@ -313,18 +313,18 @@ const CreateToken = (props: any) => {
                   type={"email"}
                   value={email}
                 />
-                <NewInput
-                  disabled={creating}
-                  id={"metoken-name"}
+                <CustomInput
+                  // disabled={creating}
+                  name={"metoken-name"}
                   label={"meToken name"}
                   onChange={handleInputChange}
                   style={{ marginTop: "24px", width: "100%" }}
                   subText={"For example, “Joe Smith’s meToken”"}
                   value={tokenName}
                 />
-                <NewInput
-                  disabled={creating}
-                  id={"metoken-symbol"}
+                <CustomInput
+                  // disabled={creating}
+                  name={"metoken-symbol"}
                   label={"meToken symbol"}
                   onChange={handleInputChange}
                   prependedLabel="$"
@@ -348,10 +348,10 @@ const CreateToken = (props: any) => {
                 </InfoParagraph>
               </Info>
               <Inputs>
-                <NewInput
-                  balance={formatNumber(balance)}
-                  disabled={creating}
-                  id={"amount"}
+                <CustomInput
+                  // balance={formatNumber(balance)}
+                  // disabled={creating}
+                  name={"amount"}
                   label={"Amount"}
                   onChange={handleInputChange}
                   onMax={() => setDepositAmount(balance.toString())}
@@ -375,9 +375,9 @@ const CreateToken = (props: any) => {
                 </InfoParagraph>
               </Info>
               <Inputs>
-                <NewInput
-                  disabled={creating}
-                  id={"devcon-code"}
+                <CustomInput
+                  // disabled={creating}
+                  name={"devcon-code"}
                   label={"Code"}
                   onChange={handleInputChange}
                   optional

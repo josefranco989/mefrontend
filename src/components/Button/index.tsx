@@ -1,69 +1,6 @@
-import { styled } from "@mui/material";
-import { IButton } from "./types";
 import { FC } from "react";
-
-export const ButtonContainer = styled("button")(({ theme }) => ({
-  fontWeight: "500",
-  fontSize: "16px",
-  padding: "12px 24px",
-  lineHeight: "18px",
-  border: `1px solid ${theme.palette.glass900}`,
-  borderRadius: "8px",
-  textAlign: "center",
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  cursor: "pointer",
-  whiteSpace: "nowrap",
-  transition: "all 0.4s",
-  backgroundColor: theme.palette.glass900,
-  color: theme.palette.glass0,
-
-  "&.small": {
-    fontSize: "12px",
-    padding: "8px",
-  },
-
-  "&.rounded": {
-    borderRadius: "40px",
-  },
-
-  "&.primary": {
-    background: theme.palette.glass900,
-    color: "#fff",
-
-    "&:hover": {
-      filter: "brightness(80%)",
-    },
-
-    "&.loading": {
-      backgroundColor: theme.palette.glass500,
-      border: `1px solid ${theme.palette.glass500}`,
-      cursor: "progress",
-    },
-  },
-
-  "&.secondary": {
-    background: "#fff",
-    color: "#05070B",
-
-    "&:hover": {
-      filter: "brightness(95%)",
-    },
-
-    "&.loading": {
-      backgroundColor: theme.palette.glass300,
-      border: `1px solid ${theme.palette.glass300}`,
-      cursor: "progress",
-    },
-  },
-
-  "&:disabled": {
-    backgroundColor: theme.palette.glass400,
-    border: `1px solid ${theme.palette.glass400}`,
-    cursor: "not-allowed",
-  },
-}));
+import { ButtonContainer } from "./styles";
+import { IButton } from "./types";
 
 export const Button: FC<IButton> = props => {
   const {
@@ -78,10 +15,21 @@ export const Button: FC<IButton> = props => {
     size = "large",
     rounded = false,
   } = props;
+  const clickHandler = () => {
+    if (onClick && !loading && !disabled) onClick();
+  };
+  const btnVariant = variant || "primary";
 
   return (
-    <ButtonContainer onClick={onClick} disabled={disabled} style={{ ...style }}>
+    <ButtonContainer
+      style={style}
+      className={`${loading ? "loading" : ""} ${rounded ? "rounded" : ""} ${btnVariant} ${size}`}
+      disabled={disabled}
+      onClick={clickHandler}
+    >
+      {iconLeft && <img src={iconLeft} alt="left-icon" />}
       {children}
+      {iconLeft && <img src={iconRight} alt="right-icon" />}
     </ButtonContainer>
   );
 };
