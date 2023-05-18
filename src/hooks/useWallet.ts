@@ -23,9 +23,6 @@ export const useWallet = () => {
   const { data: ensName } = useEnsName({
     address,
     chainId: 5,
-    onSettled(data, error) {
-      console.log("Settled", { data, error });
-    },
   });
   const { data: signer } = useSigner({ chainId: 5 });
   const {

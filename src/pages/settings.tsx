@@ -11,6 +11,7 @@ import ProfileSettings from "components/UI/Settings/ProfileSettings";
 import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
 import ServicesSettings from "components/UI/Settings/ServicesSettings";
+import { withAuth } from "hoc";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -57,4 +58,4 @@ const Settings = () => {
   );
 };
 
-export default Settings;
+export default withAuth(Settings);
