@@ -7,7 +7,7 @@ export const StyledLink = styled(Link)(({ theme }) => ({
 }));
 
 export const StyledNavItemName = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   margin: 0,
   padding: 0,

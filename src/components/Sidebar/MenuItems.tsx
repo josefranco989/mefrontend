@@ -38,7 +38,9 @@ const MenuItems = () => {
               <ListItem key={navItem.name} disablePadding>
                 <ListItemButton>
                   <Styled.StyledNavItemName
-                    sx={active ? { ...theme.typography.text6, color: theme.palette.glass900 } : {}}
+                    sx={
+                      active ? { ...theme.typography.ui_text6, color: theme.palette.glass900 } : {}
+                    }
                   >
                     {navItem.name}
                   </Styled.StyledNavItemName>
