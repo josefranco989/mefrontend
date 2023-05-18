@@ -4,11 +4,11 @@ import { breakpoints } from "styles/theme";
 export const ServicesWrapper = styled("div")(({ theme }) => ({}));
 
 export const ServicesHeading = styled("div")(({ theme }) => ({
-  ...theme.typography.text3,
+  ...theme.typography.ui_text3,
 }));
 
 export const ServicesDescription = styled("div")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   marginTop: "16px",
   lineHeight: "140%",

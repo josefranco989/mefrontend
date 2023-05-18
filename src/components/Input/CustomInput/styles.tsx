@@ -19,7 +19,7 @@ export const LabelInnerContainer = styled("div")(({ theme }) => ({
 }));
 
 export const Label = styled("label")(({ theme }) => ({
-  ...theme.typography.text6,
+  ...theme.typography.ui_text6,
   alignItems: "center",
   color: theme.palette.glass800,
   display: "flex",
@@ -38,7 +38,7 @@ export const InputWrapper = styled("div")(({ theme }) => ({
 }));
 
 export const Input = styled("input")(({ theme }) => ({
-  ...theme.typography.base,
+  ...theme.typography.ui_base,
   background: "transparent",
   border: "none",
   outline: "none",
@@ -51,7 +51,7 @@ export const Input = styled("input")(({ theme }) => ({
 }));
 
 export const TextArea = styled("textarea")(({ theme }) => ({
-  ...theme.typography.base,
+  ...theme.typography.ui_base,
   background: theme.palette.glass100,
   border: `1px solid ${theme.palette.glass300}`,
   borderRadius: "8px",
@@ -69,30 +69,30 @@ export const TextArea = styled("textarea")(({ theme }) => ({
 }));
 
 export const ExtraInfoText = styled("p")(({ theme }) => ({
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   color: theme.palette.glass600,
   marginTop: "8px",
 }));
 
 export const PrependLabel = styled("p")(({ theme }) => ({
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   color: theme.palette.glass900,
   marginRight: "-8px",
 }));
 
 export const SymbolText = styled("p")(({ theme }) => ({
-  ...theme.typography.base,
+  ...theme.typography.ui_base,
   color: theme.palette.glass500,
   marginTop: "12px",
 }));
 
 export const ErrorText = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.red400,
 }));
 
 export const SymbolContainer = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass600,
   alignItems: "center",
   background: theme.palette.glass0,

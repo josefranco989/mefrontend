@@ -6,7 +6,7 @@ export const ServicesWrapper = styled("div")(({ theme }) => ({}));
 export const ServicesHeading = styled("div")(({ theme }) => ({}));
 
 export const ServicesDescription = styled("div")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   marginTop: "16px",
 }));
@@ -69,12 +69,12 @@ export const RowLeft = styled("div")(({ theme }) => ({
 }));
 
 export const LeftName = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass900,
 }));
 
 export const LeftRemaining = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
 }));
 
@@ -96,12 +96,12 @@ export const RightCost = styled("div")(({ theme }) => ({
 }));
 
 export const CostMetoken = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass900,
 }));
 
 export const CostUsd = styled("p")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
 }));
 
@@ -111,7 +111,7 @@ export const RightMore = styled("button")(({ theme }) => ({
   margin: "0",
   border: "none",
   cursor: "pointer",
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   color: theme.palette.glass600,
   display: "flex",
   justifyContent: "space-between",
@@ -132,6 +132,6 @@ export const RowDetails = styled("div")(({ theme }) => ({
 }));
 
 export const RowDescription = styled("div")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass600,
 }));

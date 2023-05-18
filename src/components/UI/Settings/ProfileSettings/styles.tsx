@@ -4,11 +4,11 @@ import { breakpoints } from "styles/theme";
 export const ProfileWrapper = styled("div")(({ theme }) => ({}));
 
 export const ProfileHeading = styled("div")(({ theme }) => ({
-  ...theme.typography.text3,
+  ...theme.typography.ui_text3,
 }));
 
 export const ProfileDescription = styled("div")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   marginTop: "16px",
 }));

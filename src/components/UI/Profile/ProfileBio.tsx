@@ -14,7 +14,7 @@ const ProfileBioContainer = styled("div")(({ theme }) => ({
 const ProfileBio = ({ bio }: { bio: string | undefined }) => {
   return (
     <ProfileBioContainer>
-      <Typography variant="base" color="glass600">
+      <Typography variant="ui_base" color="glass600">
         {bio}
       </Typography>
     </ProfileBioContainer>

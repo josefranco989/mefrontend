@@ -26,7 +26,7 @@ const TokenInputContainer = styled("div")(({ theme }) => ({
 }));
 
 const Input = styled("input")(({ theme }) => ({
-  ...theme.typography.base,
+  ...theme.typography.ui_base,
   border: "none",
   color: theme.palette.glass900,
   outline: "none",
@@ -36,13 +36,13 @@ const Input = styled("input")(({ theme }) => ({
 }));
 
 const Balance = styled("div")(({ theme }) => ({
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   color: theme.palette.glass600,
   marginTop: "4px",
 }));
 
 const TokenSection = styled("div")(({ theme }) => ({
-  ...theme.typography.text6,
+  ...theme.typography.ui_text6,
   alignItems: "center",
   color: theme.palette.glass900,
   display: "flex",

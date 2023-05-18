@@ -13,7 +13,7 @@ export const DiscoverCardContentTopLeft = ({
   return (
     <div>
       <Typography
-        variant="text5"
+        variant="ui_text5"
         color="glass800"
         sx={{
           display: "flex",
@@ -22,7 +22,7 @@ export const DiscoverCardContentTopLeft = ({
       >
         {tokenCreator}
       </Typography>
-      <Typography variant="xs" color="glass600" sx={{ marginTop: "8px" }}>
+      <Typography variant="ui_xs" color="glass600" sx={{ marginTop: "8px" }}>
         ${tokenSymbol}
       </Typography>
     </div>

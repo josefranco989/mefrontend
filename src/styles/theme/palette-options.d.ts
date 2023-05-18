@@ -98,47 +98,50 @@ declare module "@mui/material/styles" {
   interface TypographyVariants {
     // Define additional font styles and properties
     fontStyle: string;
-    text1: React.CSSProperties;
-    text2: React.CSSProperties;
-    text3: React.CSSProperties;
-    text4: React.CSSProperties;
-    text5: React.CSSProperties;
-    text6: React.CSSProperties;
-    base: React.CSSProperties;
-    sm: React.CSSProperties;
-    xs: React.CSSProperties;
-    text1Paragraph: React.CSSProperties;
-    text2Paragraph: React.CSSProperties;
-    text3Paragraph: React.CSSProperties;
-    text4Paragraph: React.CSSProperties;
-    text5Paragraph: React.CSSProperties;
-    text6Paragraph: React.CSSProperties;
-    baseParagraph: React.CSSProperties;
-    smParagraph: React.CSSProperties;
-    xsParagraph: React.CSSProperties;
+    ui_text1: React.CSSProperties;
+    ui_text2: React.CSSProperties;
+    ui_text3: React.CSSProperties;
+    ui_text4: React.CSSProperties;
+    ui_text5: React.CSSProperties;
+    ui_text6: React.CSSProperties;
+    ui_base: React.CSSProperties;
+    ui_sm: React.CSSProperties;
+    ui_xs: React.CSSProperties;
+    // Paragraph
+    p_text1: React.CSSProperties;
+    p_text2: React.CSSProperties;
+    p_text3: React.CSSProperties;
+    p_text4: React.CSSProperties;
+    p_text5: React.CSSProperties;
+    p_text6: React.CSSProperties;
+    p_base: React.CSSProperties;
+    p_sm: React.CSSProperties;
+    p_xs: React.CSSProperties;
   }
 
   // Allow configuration using `createTheme`
   interface TypographyVariantsOptions {
+    // UI
     fontStyle?: string;
-    text1?: React.CSSProperties;
-    text2?: React.CSSProperties;
-    text3?: React.CSSProperties;
-    text4?: React.CSSProperties;
-    text5?: React.CSSProperties;
-    text6?: React.CSSProperties;
-    base?: React.CSSProperties;
-    sm?: React.CSSProperties;
-    xs?: React.CSSProperties;
-    text1Paragraph?: React.CSSProperties;
-    text2Paragraph?: React.CSSProperties;
-    text3Paragraph?: React.CSSProperties;
-    text4Paragraph?: React.CSSProperties;
-    text5Paragraph?: React.CSSProperties;
-    text6Paragraph?: React.CSSProperties;
-    baseParagraph?: React.CSSProperties;
-    smParagraph?: React.CSSProperties;
-    xsParagraph?: React.CSSProperties;
+    ui_text1?: React.CSSProperties;
+    ui_text2?: React.CSSProperties;
+    ui_text3?: React.CSSProperties;
+    ui_text4?: React.CSSProperties;
+    ui_text5?: React.CSSProperties;
+    ui_text6?: React.CSSProperties;
+    ui_base?: React.CSSProperties;
+    ui_sm?: React.CSSProperties;
+    ui_xs?: React.CSSProperties;
+    // Paragraph
+    p_text1?: React.CSSProperties;
+    p_text2?: React.CSSProperties;
+    p_text3?: React.CSSProperties;
+    p_text4?: React.CSSProperties;
+    p_text5?: React.CSSProperties;
+    p_text6?: React.CSSProperties;
+    p_base?: React.CSSProperties;
+    p_sm?: React.CSSProperties;
+    p_xs?: React.CSSProperties;
   }
 }
 
@@ -148,23 +151,23 @@ declare module "@mui/material/Typography" {
   interface TypographyPropsVariantOverrides {
     // Allow the new variants defined in the TypographyVariants interface
     fontStyle: true;
-    text1: true;
-    text2: true;
-    text3: true;
-    text4: true;
-    text5: true;
-    text6: true;
-    base: true;
-    sm: true;
-    xs: true;
-    text1Paragraph: true;
-    text2Paragraph: true;
-    text3Paragraph: true;
-    text4Paragraph: true;
-    text5Paragraph: true;
-    text6Paragraph: true;
-    baseParagraph: true;
-    smParagraph: true;
-    xsParagraph: true;
+    ui_text1: true;
+    ui_text2: true;
+    ui_text3: true;
+    ui_text4: true;
+    ui_text5: true;
+    ui_text6: true;
+    ui_base: true;
+    ui_sm: true;
+    ui_xs: true;
+    p_text1: true;
+    p_text2: true;
+    p_text3: true;
+    p_text4: true;
+    p_text5: true;
+    p_text6: true;
+    p_base: true;
+    p_sm: true;
+    p_xs: true;
   }
 }

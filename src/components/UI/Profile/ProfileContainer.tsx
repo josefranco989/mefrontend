@@ -118,12 +118,12 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
 
           <ProfileInfoContainer>
             <ProfileNameAndTokenContainer>
-              <Typography variant="text2" color="glass800">
+              <Typography variant="ui_text2" color="glass800">
                 {/* {"CBobRobison"} */}
                 {/* {profile?.name} */}
                 {profile?.name || getShortenedAddress(id, 4)}
               </Typography>
-              <TokenSymbol variant="base" color="glass600">
+              <TokenSymbol variant="ui_base" color="glass600">
                 ${token?.symbol}
               </TokenSymbol>
             </ProfileNameAndTokenContainer>

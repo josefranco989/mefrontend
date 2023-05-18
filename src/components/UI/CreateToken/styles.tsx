@@ -35,11 +35,11 @@ export const Form = styled("div")(({ theme }) => ({
 }));
 
 export const Heading = styled("div")(({ theme }) => ({
-  ...theme.typography.text3,
+  ...theme.typography.ui_text3,
   color: "#000",
   marginBottom: "32px",
   [`@media (min-width: ${breakpoints.sm}px)`]: {
-    ...theme.typography.text2,
+    ...theme.typography.ui_text2,
   },
 }));
 
@@ -53,13 +53,13 @@ export const Info = styled("div")(({ theme }) => ({
 }));
 
 export const InfoHeading = styled("div")(({ theme }) => ({
-  ...theme.typography.text3,
+  ...theme.typography.ui_text3,
   color: theme.palette.glass900,
   marginBottom: "16px",
 }));
 
 export const InfoParagraph = styled("div")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
 }));
 

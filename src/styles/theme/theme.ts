@@ -119,110 +119,110 @@ const theme = createTheme({
   typography: {
     fontFamily: manrope.style.fontFamily,
     // Default UI typography
-    text1: {
+    ui_text1: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "64px",
       fontWeight: 500,
     },
-    text2: {
+    ui_text2: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "40px",
       fontWeight: 500,
     },
-    text3: {
+    ui_text3: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "24px",
       fontWeight: 500,
     },
-    text4: {
+    ui_text4: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "20px",
       fontWeight: 600,
     },
-    text5: {
+    ui_text5: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "16px",
       fontWeight: 600,
     },
-    text6: {
+    ui_text6: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "14px",
       fontWeight: 600,
     },
-    base: {
+    ui_base: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "16px",
       fontWeight: 400,
     },
-    sm: {
+    ui_sm: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "14px",
       fontWeight: 400,
     },
-    xs: {
+    ui_xs: {
       fontStyle: "normal",
       lineHeight: "100%",
       fontSize: "12px",
       fontWeight: 400,
     },
     // From here, paragraph typography
-    text1Paragraph: {
+    p_text1: {
       fontStyle: "normal",
       fontSize: "64px",
       fontWeight: 500,
       lineHeight: "140%",
     },
-    text2Paragraph: {
+    p_text2: {
       fontStyle: "normal",
       fontSize: "40px",
       fontWeight: 500,
       lineHeight: "140%",
     },
-    text3Paragraph: {
+    p_text3: {
       fontStyle: "normal",
       fontSize: "24px",
       fontWeight: 500,
       lineHeight: "140%",
     },
-    text4Paragraph: {
+    p_text4: {
       fontStyle: "normal",
       fontSize: "20px",
       fontWeight: 600,
       lineHeight: "140%",
     },
-    text5Paragraph: {
+    p_text5: {
       fontStyle: "normal",
       fontSize: "16px",
       fontWeight: 600,
       lineHeight: "20px",
     },
-    text6Paragraph: {
+    p_text6: {
       fontStyle: "normal",
       fontSize: "14px",
       fontWeight: 600,
       lineHeight: "140%",
     },
-    baseParagraph: {
+    p_base: {
       fontStyle: "normal",
       fontSize: "16px",
       fontWeight: 400,
       lineHeight: "24px",
     },
-    smParagraph: {
+    p_sm: {
       fontStyle: "normal",
       fontSize: "14px",
       fontWeight: 400,
       lineHeight: "140%",
     },
-    xsParagraph: {
+    p_xs: {
       fontStyle: "normal",
       fontSize: "12px",
       fontWeight: 400,
