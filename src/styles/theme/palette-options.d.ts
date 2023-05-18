@@ -107,6 +107,15 @@ declare module "@mui/material/styles" {
     base: React.CSSProperties;
     sm: React.CSSProperties;
     xs: React.CSSProperties;
+    text1Paragraph: React.CSSProperties;
+    text2Paragraph: React.CSSProperties;
+    text3Paragraph: React.CSSProperties;
+    text4Paragraph: React.CSSProperties;
+    text5Paragraph: React.CSSProperties;
+    text6Paragraph: React.CSSProperties;
+    baseParagraph: React.CSSProperties;
+    smParagraph: React.CSSProperties;
+    xsParagraph: React.CSSProperties;
   }
 
   // Allow configuration using `createTheme`
@@ -121,6 +130,15 @@ declare module "@mui/material/styles" {
     base?: React.CSSProperties;
     sm?: React.CSSProperties;
     xs?: React.CSSProperties;
+    text1Paragraph?: React.CSSProperties;
+    text2Paragraph?: React.CSSProperties;
+    text3Paragraph?: React.CSSProperties;
+    text4Paragraph?: React.CSSProperties;
+    text5Paragraph?: React.CSSProperties;
+    text6Paragraph?: React.CSSProperties;
+    baseParagraph?: React.CSSProperties;
+    smParagraph?: React.CSSProperties;
+    xsParagraph?: React.CSSProperties;
   }
 }
 
@@ -139,5 +157,14 @@ declare module "@mui/material/Typography" {
     base: true;
     sm: true;
     xs: true;
+    text1Paragraph: true;
+    text2Paragraph: true;
+    text3Paragraph: true;
+    text4Paragraph: true;
+    text5Paragraph: true;
+    text6Paragraph: true;
+    baseParagraph: true;
+    smParagraph: true;
+    xsParagraph: true;
   }
 }

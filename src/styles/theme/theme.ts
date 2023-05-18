@@ -118,6 +118,7 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: manrope.style.fontFamily,
+    // Default UI typography
     text1: {
       fontStyle: "normal",
       lineHeight: "100%",
@@ -171,6 +172,61 @@ const theme = createTheme({
       lineHeight: "100%",
       fontSize: "12px",
       fontWeight: 400,
+    },
+    // From here, paragraph typography
+    text1Paragraph: {
+      fontStyle: "normal",
+      fontSize: "64px",
+      fontWeight: 500,
+      lineHeight: "140%",
+    },
+    text2Paragraph: {
+      fontStyle: "normal",
+      fontSize: "40px",
+      fontWeight: 500,
+      lineHeight: "140%",
+    },
+    text3Paragraph: {
+      fontStyle: "normal",
+      fontSize: "24px",
+      fontWeight: 500,
+      lineHeight: "140%",
+    },
+    text4Paragraph: {
+      fontStyle: "normal",
+      fontSize: "20px",
+      fontWeight: 600,
+      lineHeight: "140%",
+    },
+    text5Paragraph: {
+      fontStyle: "normal",
+      fontSize: "16px",
+      fontWeight: 600,
+      lineHeight: "20px",
+    },
+    text6Paragraph: {
+      fontStyle: "normal",
+      fontSize: "14px",
+      fontWeight: 600,
+      lineHeight: "140%",
+    },
+    baseParagraph: {
+      fontStyle: "normal",
+      fontSize: "16px",
+      fontWeight: 400,
+      lineHeight: "24px",
+    },
+    smParagraph: {
+      fontStyle: "normal",
+      fontSize: "14px",
+      fontWeight: 400,
+      lineHeight: "140%",
+    },
+    xsParagraph: {
+      fontStyle: "normal",
+      fontSize: "12px",
+      fontWeight: 400,
+      lineHeight: "140%",
     },
   },
 });
