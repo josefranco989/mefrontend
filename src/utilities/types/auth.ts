@@ -67,3 +67,11 @@ export interface ITypedData {
     message: string;
   };
 }
+
+export interface INavItem {
+  name: string;
+  location: string;
+  withAuth?: boolean;
+  withMeToken?: boolean;
+  hasNotification?: boolean;
+}

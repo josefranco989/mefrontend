@@ -1,58 +1,52 @@
-import Link from "next/link";
+import { useMemo } from "react";
+import { useRouter } from "next/router";
 import Toolbar from "@mui/material/Toolbar";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
-import { styled } from "@mui/material/styles";
-import ListItemText, { ListItemTextProps } from "@mui/material/ListItemText";
-
-const MeTokensListItemText = styled(ListItemText)<ListItemTextProps>(({ theme }) => ({
-  fontFamily: theme.typography.fontFamily,
-}));
+import { NAV_ITEMS } from "./constants";
+import { useAuth } from "contexts/Auth";
+import theme from "styles/theme/theme";
+import { INavItem } from "utilities/types";
+import * as Styled from "./styles";
 
 const MenuItems = () => {
+  const { orbisProfile, isConnected } = useAuth();
+  const metoken = orbisProfile?.metoken;
+  const address = orbisProfile?.address;
+
+  const router = useRouter();
+
+  const navItems = useMemo(() => {
+    const filterNavItems = (item: INavItem) => {
+      if (item.withAuth && !isConnected) return false;
+      else if (item.withMeToken && !metoken) return false;
+      else return true;
+    };
+    const newNavItems = NAV_ITEMS(address).filter(item => filterNavItems(item));
+    return newNavItems;
+  }, [address, isConnected, metoken]);
+
   return (
     <div>
       <Toolbar />
       <List>
-        <Link href="/discover">
-          <ListItem key="discover" disablePadding>
-            <ListItemButton>
-              <MeTokensListItemText primary={"Discover"} />
-            </ListItemButton>
-          </ListItem>
-        </Link>
-
-        <ListItem key="my-me-token" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"My meToken"} />
-          </ListItemButton>
-        </ListItem>
-
-        <ListItem key="portfolio" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"My Portfolio"} />
-          </ListItemButton>
-        </ListItem>
-        <ListItem key="dao" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"DAO"} />
-          </ListItemButton>
-        </ListItem>
-
-        <Link href="/settings">
-          <ListItem key="settings" disablePadding>
-            <ListItemButton>
-              <MeTokensListItemText primary={"Settings"} />
-            </ListItemButton>
-          </ListItem>
-        </Link>
-
-        <ListItem key="docs" disablePadding>
-          <ListItemButton>
-            <MeTokensListItemText primary={"Docs"} />
-          </ListItemButton>
-        </ListItem>
+        {navItems.map(navItem => {
+          const active = router.pathname === navItem.location;
+          return (
+            <Styled.StyledLink key={navItem.name} href={navItem.location}>
+              <ListItem key={navItem.name} disablePadding>
+                <ListItemButton>
+                  <Styled.StyledNavItemName
+                    sx={active ? { ...theme.typography.text6, color: theme.palette.glass900 } : {}}
+                  >
+                    {navItem.name}
+                  </Styled.StyledNavItemName>
+                </ListItemButton>
+              </ListItem>
+            </Styled.StyledLink>
+          );
+        })}
       </List>
     </div>
   );

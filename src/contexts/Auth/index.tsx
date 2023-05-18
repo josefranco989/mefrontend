@@ -1,9 +1,10 @@
 import { getTypedData, login } from "api/auth";
 import { TokenService } from "api/token";
+import { getProfile } from "api/users";
 import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
 import { useWallet } from "hooks/useWallet";
-import { FC, ReactNode, createContext, useContext, useState } from "react";
+import { FC, ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { clearLocalStorage, getOrbisData } from "utilities/helpers";
 import { IOrbisProfile, IPublicProfile } from "utilities/types";
 import { Connector } from "wagmi";
@@ -15,6 +16,7 @@ interface IAuthContext {
   publicProfile: IPublicProfile | undefined;
   orbisProfile: IOrbisProfile | undefined;
   loading: boolean;
+  isConnected: boolean;
   hasMigrated: boolean;
   followers: IOrbisFollowers[] | undefined;
   followings: IOrbisFollowing[] | undefined;
@@ -27,6 +29,7 @@ export const AuthContext = createContext<IAuthContext>({
   publicProfile: undefined,
   orbisProfile: undefined,
   loading: false,
+  isConnected: false,
   hasMigrated: false,
   followers: undefined,
   followings: undefined,
@@ -37,14 +40,17 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
-  const { connectAsync, signTypedDataAsync, disconnectAsync, signer, isConnected } = useWallet();
   const {
-    disconnect: disconnectOrbis,
-    updateOrbisPorifle,
-    isConnected: orbisConnected,
-    connect,
-  } = useOrbisContext();
+    connectAsync,
+    signTypedDataAsync,
+    disconnectAsync,
+    signer,
+    address,
+    isConnected: walletConencted,
+  } = useWallet();
+  const { updateOrbisPorifle, isConnected: orbisConnected, connect } = useOrbisContext();
 
+  const [isConnected, setIsConnected] = useState(false);
   const [publicProfile, setPublicProfile] = useState<IPublicProfile>();
   const [orbisProfile, setOrbisProfile] = useState<IOrbisProfile>();
   const [followers, setFollowers] = useState<IOrbisFollowers[]>([]);
@@ -72,29 +78,32 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       const { user, tokens } = loginResponse;
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
-      console.log({ user });
       setPublicProfile(user.publicProfile);
       const data = await getOrbisData(address);
-
       const { hasMigrated: _hasMigrated } = user.attributes;
-      if (data) {
+      if (data && _hasMigrated) {
         const { profile: _profile, followings: _followings, followers: _followers } = data;
         setOrbisProfile(_profile);
         setFollowers(_followers);
         setFollowings(_followings);
         setHasMigrated(!!_hasMigrated);
+        setIsConnected(true);
       }
       setLoading(false);
     } catch (error) {
       disconnectWallet();
       setLoading(false);
+      setIsConnected(false);
     }
   };
 
   const disconnectWallet = async () => {
     clearLocalStorage();
+    setOrbisProfile(undefined);
+    setFollowers([]);
+    setFollowings([]);
+    setIsConnected(false);
     await disconnectAsync();
-    await disconnectOrbis();
   };
 
   const updateProfile = async (newProfile: Partial<IOrbisProfile>) => {
@@ -118,6 +127,31 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     // TODO Update orbis profile
   };
 
+  useEffect(() => {
+    if (!walletConencted || !address) return;
+    (async () => {
+      setLoading(true);
+      try {
+        const user = await getProfile();
+        setPublicProfile(user.publicProfile);
+        const { hasMigrated: _hasMigrated } = user.attributes;
+        const data = await getOrbisData(address);
+        if (data && _hasMigrated) {
+          const { profile: _profile, followings: _followings, followers: _followers } = data;
+          setOrbisProfile(_profile);
+          setFollowers(_followers);
+          setFollowings(_followings);
+          setHasMigrated(!!_hasMigrated);
+          setIsConnected(true);
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [walletConencted, address]);
+
   return (
     <AuthContext.Provider
       value={{
@@ -126,6 +160,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         updateProfile,
         orbisProfile,
         publicProfile,
+        isConnected,
         loading,
         hasMigrated,
         followers,

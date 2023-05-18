@@ -30,3 +30,8 @@ export async function setUserAttribute<T>(attrName: string, attrValue: T): Promi
   });
   return response.status === 200;
 }
+
+export const getProfile = async () => {
+  const response = await axiosClient.get<IUser>("/user/profile");
+  return response.data;
+};

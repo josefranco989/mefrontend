@@ -21,7 +21,7 @@ export interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
 }
 
-const { provider, webSocketProvider } = configureChains(
+const { provider } = configureChains(
   [goerli],
   [infuraProvider({ apiKey: "e9678852e711447bf1056456946a8652" || "" })],
 );
@@ -44,7 +44,6 @@ const client = createClient({
     }),
   ],
   provider,
-  webSocketProvider,
 });
 
 export default function MyApp(props: MyAppProps) {
