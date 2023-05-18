@@ -24,3 +24,6 @@ export const getResolvedAddress = async (ensOrAddress: string): Promise<string> 
   if (!address) return ensOrAddress;
   return address.toLowerCase();
 };
+
+export const getTransactionUrl = (chainId: number, hash: string): string =>
+  `${EXPLORER_URLS[chainId]}/tx/${hash}`;

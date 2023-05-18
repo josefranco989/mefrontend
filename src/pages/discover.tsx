@@ -57,13 +57,13 @@ const Discover = (props: DiscoverPageProps) => {
             <header>
               <DiscoverBoxHeader>
                 <section>
-                  <Typography variant="text2">
+                  <Typography variant="p_text2">
                     {"Discover tokenized builders & creators"}
                   </Typography>
                 </section>
                 <br />
                 <section>
-                  <Typography variant="sm" sx={{ fontSize: "1em" }}>
+                  <Typography variant="ui_sm" sx={{ fontSize: "1em" }}>
                     Browse a list of builders & creators who have issued their own personal token.
                     Personal tokens can be used to pay builders & creators for their work, or to
                     gain special access to their inbox and calendar.

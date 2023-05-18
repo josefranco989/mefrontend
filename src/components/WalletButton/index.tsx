@@ -65,7 +65,7 @@ export default function ShowWalletButton() {
     <>
       <Styled.WalletButton variant="outlined" onClick={handleWalletButtonClick}>
         {avatarImg !== "" && <Styled.Avatar src={avatarImg} />}
-        <Typography sx={{ textTransform: "none" }} variant="sm">
+        <Typography sx={{ textTransform: "none" }} variant="ui_sm">
           {buttonText}
         </Typography>
       </Styled.WalletButton>
@@ -80,7 +80,7 @@ export default function ShowWalletButton() {
         <Fade in={open} timeout={100}>
           <Styled.ConnectorModalBox>
             <Styled.Header>
-              <Typography variant="text5" color="glass0">
+              <Typography variant="ui_text5" color="glass0">
                 Choose Wallet
               </Typography>
               <IconButton sx={{ color: "glass0" }} onClick={handleClose}>

@@ -15,7 +15,7 @@ export const LabelInnerContainer = styled("div")(({ theme }) => ({
 }));
 
 export const Label = styled("label")(({ theme }) => ({
-  ...theme.typography.text6,
+  ...theme.typography.ui_text6,
   alignItems: "center",
   color: theme.palette.glass800,
   display: "flex",

@@ -24,7 +24,7 @@ export const DiscoverCardDescriptionText = ({
 }: DiscoverCardDescriptionTextProps) => {
   return (
     <DiscoverCardDescriptionContainer>
-      <DiscoverCardDescriptionTextContainer variant="sm">
+      <DiscoverCardDescriptionTextContainer variant="ui_sm">
         {descriptionText}
       </DiscoverCardDescriptionTextContainer>
     </DiscoverCardDescriptionContainer>

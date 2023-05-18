@@ -7,7 +7,7 @@ export const Content = styled("div")(({ theme }) => ({
 }));
 
 export const Heading = styled("div")(({ theme }) => ({
-  ...theme.typography.text2,
+  ...theme.typography.ui_text2,
   color: theme.palette.glass900,
   width: "100%",
   marginTop: "40px",

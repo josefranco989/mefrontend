@@ -5,7 +5,7 @@ export const Caret = styled("img")`
 `;
 
 export const Dropdown = styled("div")(({ theme }) => ({
-  ...theme.typography.base,
+  ...theme.typography.ui_base,
   alignItems: "center",
   background: theme.palette.glass0,
   //   border: `1px solid ${open ? theme.color.glass400 : theme.color.glass300}`,
@@ -37,22 +37,22 @@ export const ExpandedRow = styled("div")(({ theme }) => ({
   padding: "8px",
   display: "flex",
   alignItems: "center",
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
 }));
 
 export const Label = styled("div")(({ theme }) => ({
-  ...theme.typography.text6,
+  ...theme.typography.ui_text6,
   color: theme.palette.glass800,
 }));
 
 export const Optional = styled("div")(({ theme }) => ({
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   color: theme.palette.glass600,
   marginBottom: "9px",
 }));
 
 export const SupportingText = styled("div")(({ theme }) => ({
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   color: theme.palette.glass600,
   marginTop: "8px",
 }));

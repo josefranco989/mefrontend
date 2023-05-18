@@ -105,7 +105,7 @@ const StepLineChart = ({
                 key={`${frame}-${i}`}
                 onClick={() => setTimeframe(frame)}
                 style={{
-                  ...(frame === timeframe ? theme.typography.text6 : theme.typography.sm),
+                  ...(frame === timeframe ? theme.typography.ui_text6 : theme.typography.ui_sm),
                   color: frame === timeframe ? theme.palette.glass900 : theme.palette.glass400,
                 }}
               >
@@ -133,7 +133,7 @@ const StepLineChart = ({
               minTickGap={50}
               stroke={theme.palette.glass600}
               style={{
-                ...theme.typography.xs,
+                ...theme.typography.ui_xs,
                 color: theme.palette.glass600,
               }}
               tickFormatter={val => formatTickDate(val, timeframe)}
@@ -143,7 +143,7 @@ const StepLineChart = ({
               dataKey={yKey}
               stroke={theme.palette.glass600}
               style={{
-                ...theme.typography.xs,
+                ...theme.typography.ui_xs,
                 color: theme.palette.glass600,
               }}
               tickFormatter={val => `$${formatNumber(val)}`}
@@ -161,7 +161,7 @@ const StepLineChart = ({
               key={`lg-${frame}-${i}`}
               onClick={() => setTimeframe(frame)}
               style={{
-                ...(frame === timeframe ? theme.typography.text6 : theme.typography.sm),
+                ...(frame === timeframe ? theme.typography.ui_text6 : theme.typography.ui_sm),
                 color: frame === timeframe ? theme.palette.glass900 : theme.palette.glass400,
               }}
             >

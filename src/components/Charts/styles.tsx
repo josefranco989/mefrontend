@@ -19,17 +19,17 @@ export const DataValueSection = styled("div")(({ theme }) => ({
 }));
 
 export const Value = styled("div")(({ theme }) => ({
-  ...theme.typography.text5,
+  ...theme.typography.ui_text5,
   color: theme.palette.glass900,
 }));
 
 export const Change = styled("div")(({ theme }) => ({
-  ...theme.typography.text5,
+  ...theme.typography.ui_text5,
   color: theme.palette.green400,
 }));
 
 export const DataLabel = styled("div")(({ theme }) => ({
-  ...theme.typography.xs,
+  ...theme.typography.ui_xs,
   alignItems: "center",
   color: theme.palette.glass600,
   display: "flex",

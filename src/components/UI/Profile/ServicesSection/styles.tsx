@@ -13,11 +13,11 @@ export const ServicesWrapper = styled("div")(({ theme }) => ({
 }));
 
 export const ServiceDescription = styled("div")(({ theme }) => ({
-  ...theme.typography.sm,
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   marginTop: "16px",
 }));
 
 export const ServiceHeading = styled("div")(({ theme }) => ({
-  ...theme.typography.text5,
+  ...theme.typography.ui_text5,
 }));

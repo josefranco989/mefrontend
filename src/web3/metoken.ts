@@ -1,6 +1,6 @@
-import { BigNumber, constants, Contract, providers, utils } from "ethers";
-// import { toast } from 'react-toastify';
-// import { getAllowance } from 'web3/allowance';
+import { BigNumber, constants, Contract, providers, Signer, utils } from "ethers";
+import { toast } from "react-toastify";
+import { getAllowance } from "./allowance";
 import { getBalance } from "./balance";
 import { ADDRESS_ZERO } from "./constants";
 import { getCurveDetails } from "./curve";
@@ -11,10 +11,66 @@ import { getResolvedAddress } from "./helpers";
 import { getHubDetails } from "./hub";
 import { MeToken } from "./types";
 import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "./constants";
+import { Web3Provider } from "@ethersproject/providers";
 
-const provider = new providers.JsonRpcProvider(RPC_URLS[Number(process.env.NEXT_PUBLIC_CHAIN_ID)]);
+export const createMetoken = async (
+  // provider: providers.Web3Provider,
+  provider: any,
+  // Added Signer, change types
+  signer: any,
+  tokenName: string,
+  tokenSymbol: string,
+  depositAmount: string,
+  creator: string,
+  hubId: number,
+): Promise<providers.TransactionResponse | null> => {
+  console.log("Creating METOKEN: ", tokenName, tokenSymbol, depositAmount, creator, hubId);
+
+  if (
+    !process.env.NEXT_PUBLIC_DAI_CONTRACT ||
+    !process.env.NEXT_PUBLIC_DIAMOND_CONTRACT ||
+    !process.env.NEXT_PUBLIC_VAULT_CONTRACT
+  )
+    return null;
+  if (depositAmount !== "0") {
+    const allowance = await getAllowance(
+      provider,
+      process.env.NEXT_PUBLIC_DAI_CONTRACT,
+      creator,
+      process.env.NEXT_PUBLIC_VAULT_CONTRACT,
+    );
+
+    console.log("ALLOWANCE: ", allowance);
+
+    if (allowance === "0") {
+      toast.error("DAI allowance not approved!");
+      return null;
+    }
+  }
+
+  console.log("After Allowance");
+
+  const abi = new utils.Interface([
+    "function subscribe(string calldata, string calldata, uint256, uint256) external",
+  ]);
+
+  const registryContract = new Contract(process.env.NEXT_PUBLIC_DIAMOND_CONTRACT, abi, signer);
+
+  console.log("After Allowance 2");
+
+  const parsedAmount = utils.parseUnits(depositAmount.toString(), 18);
+  console.log("ParsedAmount: ", parsedAmount);
+
+  const registerTx = await registryContract.subscribe(tokenName, tokenSymbol, hubId, parsedAmount);
+
+  return registerTx;
+};
 
 export const getMetoken = async (owner: string, holder?: string): Promise<MeToken | null> => {
+  const provider = new providers.JsonRpcProvider(
+    RPC_URLS[Number(process.env.NEXT_PUBLIC_CHAIN_ID)],
+  );
+
   if (!process.env.NEXT_PUBLIC_DIAMOND_CONTRACT) return null;
 
   const registryAbi = new utils.Interface([

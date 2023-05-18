@@ -16,7 +16,7 @@ const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTopRightPr
   return (
     <DiscoverCardContentTopRightContainer>
       <Typography
-        variant="text5"
+        variant="ui_text5"
         sx={{
           display: "flex",
           gap: "4px",
@@ -24,7 +24,7 @@ const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTopRightPr
       >
         ${formatNumber(tokenTVL || 0)}
       </Typography>
-      <Typography variant="xs" sx={{ marginTop: "8px" }}>
+      <Typography variant="ui_xs" sx={{ marginTop: "8px" }}>
         TVL
       </Typography>
     </DiscoverCardContentTopRightContainer>
