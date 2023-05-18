@@ -42,6 +42,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     disconnect: disconnectOrbis,
     updateOrbisPorifle,
     isConnected: orbisConnected,
+    connect,
   } = useOrbisContext();
 
   const [publicProfile, setPublicProfile] = useState<IPublicProfile>();
@@ -71,6 +72,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       const { user, tokens } = loginResponse;
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
+      console.log({ user });
       setPublicProfile(user.publicProfile);
       const data = await getOrbisData(address);
 
@@ -96,6 +98,11 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   };
 
   const updateProfile = async (newProfile: Partial<IOrbisProfile>) => {
+    if (!signer) return;
+    if (!orbisConnected) {
+      await connect(signer);
+      return;
+    }
     if (!orbisProfile || !orbisConnected) return;
     const data: IOrbisProfile = {
       ...orbisProfile,

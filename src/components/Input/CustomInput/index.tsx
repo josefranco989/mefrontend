@@ -15,7 +15,6 @@ type InputProps = {
   optional?: boolean;
   optionalText?: string;
   error?: string;
-  collateralApproximation?: number;
   symbol?: string;
   rows?: number;
   onMax?: () => void;
@@ -37,7 +36,6 @@ const CustomInput = ({
   optional = false,
   optionalText = "Optional",
   error = "",
-  collateralApproximation,
   symbol,
   onMax,
   balance,
@@ -48,7 +46,7 @@ const CustomInput = ({
   prependedLabel,
 }: InputProps) => {
   const hasError = error !== "";
-  const hasCollateralApproximation = collateralApproximation !== undefined;
+  const hasOptionalText = optional || optionalText !== "Optional";
 
   return (
     <Styled.Container style={style}>
@@ -59,12 +57,7 @@ const CustomInput = ({
           </Styled.LabelInnerContainer>
         </Styled.LabelContainer>
       )}
-      {hasCollateralApproximation && !hasError && symbol && (
-        <Styled.ExtraInfoText>
-          Approx {formatNumber(collateralApproximation)} {symbol ? symbol : "DAI"}
-        </Styled.ExtraInfoText>
-      )}
-      {optional && !hasError && <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>}
+      {hasOptionalText && !hasError && <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>}
       {hasError && <Styled.ErrorText>{error}</Styled.ErrorText>}
       {!textArea ? (
         <Styled.InputWrapper>
