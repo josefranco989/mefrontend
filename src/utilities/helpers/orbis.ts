@@ -92,10 +92,17 @@ export const connectOrbis = async (
 //   return result.success === true;
 // };
 
-export const getMigrationStatus = async (address: string): Promise<boolean> => {
-  const migrationStatus = await getMigrationStatus(address);
-  return migrationStatus;
-};
+// export const getMigrationStatus = async (address: string): Promise<boolean> => {
+//   const migrationStatus = await getMigrationStatus(address);
+//   return migrationStatus;
+// };
+
+// export const getMigrationStatus = async (address: string): Promise<boolean> => {
+//   const response = await getUserAttribute(address, 'hasMigrated');
+//   const attributeJson = await response.json();
+//   if (attributeJson.msg === 'No attribute found') return false;
+//   return attributeJson['hasMigrated'] as boolean;
+// };
 
 // export const updateUserProfileInDb = async (profilePayload: IOrbisProfile): Promise<boolean> => {
 //   const response = await copyOrbisProfileData(profilePayload);

@@ -1,5 +1,6 @@
+import { getMigrationStatus } from "api/users";
 import { CeramicProfile } from "contexts/Ceramic/types";
-import { getOrbisProfileByAddress, getMigrationStatus } from "utilities/helpers";
+import { getOrbisProfileByAddress } from "utilities/helpers";
 import { getResolvedAddress } from "web3/helpers";
 
 type useOrbisProfileDetails = {
@@ -10,7 +11,9 @@ export const fetchOrbisProfile = async (address: string): Promise<useOrbisProfil
   if (!address) return { orbisProfile: {} };
 
   try {
+    console.log("ORBIS PROFILE FEWTCHING...");
     const reslovedAddress = await getResolvedAddress(address);
+    console.log("FOR: ", reslovedAddress);
     const status = await getMigrationStatus(reslovedAddress);
     let profile: CeramicProfile | undefined;
     if (status) {
