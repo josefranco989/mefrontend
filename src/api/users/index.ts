@@ -1,6 +1,7 @@
 import { axiosClient } from "api";
 import { IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
+import { IUpdateUserArgs } from "./types";
 
 export const fetchUsers = async (first: number, skip: number) => {
   const response = await axiosClient.get<IUser[]>(`/user/list?first=${first}&skip=${skip}`);
@@ -23,6 +24,11 @@ export async function getUserAttribute<T>(attrName: string): Promise<T> {
   return response.data;
 }
 
+export const getMigrationStatus = async (address: string) => {
+  const response = await axiosClient.get<boolean>(`/user/migration-status/${address}`);
+  return response.data;
+};
+
 export async function setUserAttribute<T>(attrName: string, attrValue: T): Promise<boolean> {
   const response = await axiosClient.patch(`/user/attribute`, {
     key: attrName,
@@ -33,5 +39,10 @@ export async function setUserAttribute<T>(attrName: string, attrValue: T): Promi
 
 export const getProfile = async () => {
   const response = await axiosClient.get<IUser>("/user/profile");
+  return response.data;
+};
+
+export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
+  const response = await axiosClient.patch<IUser>("/profile", updateProfileArgs);
   return response.data;
 };

@@ -1,4 +1,4 @@
-import { MILLISECONDS_DAY, MILLISECONDS_HOUR, roundTimeUp } from "utils/utils";
+import { MILLISECONDS_DAY, MILLISECONDS_HOUR, roundTimeUp } from "utilities/constants/time";
 
 export const createBondingCurveData = (currentSupply: number): number[] => {
   const partition = currentSupply / 20;

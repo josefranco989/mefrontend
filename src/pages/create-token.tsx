@@ -16,19 +16,21 @@ import {
   Section,
 } from "components/UI/CreateToken/styles";
 import { useAuth } from "contexts/Auth";
-import { formatCurrency, formatNumber, getRandomAvatar, getRandomIpfsBanner } from "utils/utils";
+import { formatCurrency } from "utilities/helpers";
+import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
 import { utils } from "ethers";
 import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { HubDetails } from "web3/types";
 import { useWallet } from "hooks/useWallet";
 import { getHubDetails, getHubDetailsFromServer } from "web3/hub";
-import { initializeProfile } from "api/usersApi";
+import { updateProfile } from "api/users";
 import { createMetoken, getMetoken } from "web3/metoken";
 import { useOrbisContext } from "contexts/Orbis";
 import { toast } from "react-toastify";
 import { getTransactionUrl } from "web3/helpers";
 import { getBalance } from "web3/balance";
+import { IUpdateUserArgs } from "api/users/types";
 
 const CreateToken = (props: any) => {
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
@@ -129,30 +131,6 @@ const CreateToken = (props: any) => {
     )
       return;
 
-    const defaultPayload = {
-      address: "",
-      email: "",
-      name: "",
-      ens: "",
-      image: {
-        original: {
-          src: "",
-          mimeType: "",
-          height: 0,
-          width: 0,
-        },
-      },
-      background: {
-        original: {
-          src: "",
-          mimeType: "",
-          height: 0,
-          width: 0,
-        },
-      },
-      meToken: null,
-    };
-
     const randomBanner = getRandomIpfsBanner();
     const randomAvatar = await getRandomAvatar(address);
 
@@ -216,37 +194,25 @@ const CreateToken = (props: any) => {
       // FIXME: Add Mixpanel
 
       const metoken = await getMetoken(address);
+
+      // TODO must have metoken by this time.
+      if (!metoken) return;
       console.log("METOKEN: ", metoken);
 
-      const payload = {
-        ...defaultPayload,
-        address: address,
+      const updateProfileArgs: IUpdateUserArgs = {
         email,
-        name: username,
-        ens: ensName,
-        image: {
-          original: {
-            height: 100,
-            width: 100,
-            src: "https://ipfs.io/ipfs/QmZy2oBrB567os4pTrdQPbT8Sethsdk54nBWgLqvdYSXdg",
-            mimeType: "image/png",
-          },
-        },
-        background: {
-          original: {
-            ...randomBanner,
-          },
-        },
-        metoken: {
-          address: metoken?.address,
-          name: tokenName,
-          symbol: tokenSymbol,
-        },
+        ens: ensName || "",
+        username,
+        pfp: randomAvatar.src,
+        cover: randomBanner.src,
+        metokenAddress: metoken?.address,
+        metokenName: tokenName,
+        metokenSymbol: tokenSymbol,
       };
 
-      console.log("PAYLOAD: ", payload);
+      console.log("PAYLOAD: ", updateProfileArgs);
 
-      const serverResponse = await initializeProfile(payload);
+      const serverResponse = await updateProfile(updateProfileArgs);
 
       console.log("SERVER RESPONSE: ", serverResponse);
 

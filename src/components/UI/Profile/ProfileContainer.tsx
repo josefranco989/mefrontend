@@ -5,13 +5,12 @@ import { Typography, TypographyProps, useMediaQuery } from "@mui/material";
 import ProfileBio from "./ProfileBio";
 import { breakpoints } from "styles/theme";
 import ProfileActions from "./ProfileActions";
-import { getShortenedAddress } from "utils/utils";
 // Types
 import { SelfIdProfile } from "utils/selfId";
 import { CeramicProfile } from "contexts/Ceramic/types";
 import { MeToken } from "web3/types";
 //
-import { parseIpfsImage } from "utilities/helpers";
+import { getShortenedAddress, parseIpfsImage } from "utilities/helpers";
 import { PROFILE_BANNERS } from "utilities/constants/banners";
 import { ADDRESS_ZERO } from "web3/constants";
 

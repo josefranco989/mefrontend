@@ -2,9 +2,8 @@
 
 import { fillMissingCandles } from "components/Charts/helpers";
 import { getMeTokenHistory } from "graphql/getMetokenHistory";
-import { useCallback, useEffect, useState } from "react";
-import { calculatePercentageChange } from "utils/utils";
-import { TIMEFRAME_TO_SECONDS } from "utils/utils";
+import { calculatePercentageChange } from "utilities/helpers";
+import { TIMEFRAME_TO_SECONDS } from "utilities/helpers";
 import type { MeToken } from "web3/types";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;

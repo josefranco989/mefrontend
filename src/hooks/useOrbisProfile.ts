@@ -1,5 +1,5 @@
 import { CeramicProfile } from "contexts/Ceramic/types";
-import { getCeramicProfileByAddress, getMigrationStatus } from "utils/orbis";
+import { getOrbisProfileByAddress, getMigrationStatus } from "utilities/helpers";
 import { getResolvedAddress } from "web3/helpers";
 
 type useOrbisProfileDetails = {
@@ -14,7 +14,7 @@ export const fetchOrbisProfile = async (address: string): Promise<useOrbisProfil
     const status = await getMigrationStatus(reslovedAddress);
     let profile: CeramicProfile | undefined;
     if (status) {
-      profile = await getCeramicProfileByAddress(address);
+      profile = await getOrbisProfileByAddress(address);
     }
     return { orbisProfile: profile };
   } catch (e) {

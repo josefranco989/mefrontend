@@ -15,7 +15,7 @@ import {
   HourlyTokenHistoryDetails,
   LatestMeTokenStateDetails,
 } from "graphql/fragments";
-import { TIMEFRAME_TO_SECONDS } from "utils/utils";
+import { TIMEFRAME_TO_SECONDS } from "utilities/helpers";
 import { CurrencyPriceCandle, MeToken2, MeTokenState } from "web3/types";
 
 import { parseCurrencyPriceCandles, parseMeToken, parseMeTokenState } from "./utils";

@@ -3,7 +3,7 @@ import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "../web3/constants";
 
 import { CeramicProfile } from "contexts/Ceramic/types";
 import { useEffect, useState } from "react";
-import { getCeramicProfileByAddress, getMigrationStatus } from "utils/orbis";
+import { getOrbisProfileByAddress, getMigrationStatus } from "utilities/helpers";
 import {
   // handleGetProfile,
   SelfIdProfile,
@@ -40,7 +40,7 @@ export const fetchSelfIdProfile = async (
     // }
     // Only working for status = true
 
-    profile = await getCeramicProfileByAddress(address);
+    profile = await getOrbisProfileByAddress(address);
 
     console.log(">>> PROFILE: ", profile);
 

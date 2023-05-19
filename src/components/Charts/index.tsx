@@ -1,7 +1,7 @@
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import AutoSizer from "react-virtualized-auto-sizer";
 import theme from "styles/theme/theme";
-import { formatTickDate, formatNumber } from "utils/utils";
+import { formatNumber, formatTickDate } from "utilities/helpers";
 import { SetStateAction } from "react";
 import moment from "moment";
 import { capitalize } from "lodash";

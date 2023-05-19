@@ -18,8 +18,7 @@ import {
   HourlyMeTokenDetails,
   MeTokenWeeklyDetails,
 } from "graphql/fragments";
-import { TIMEFRAME_TO_SECONDS } from "utils/utils";
-import { MeToken2 } from "web3/types";
+import { TIMEFRAME_TO_SECONDS } from "utilities/helpers";
 
 import { parseMeToken } from "./utils";
 

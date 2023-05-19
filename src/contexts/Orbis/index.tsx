@@ -1,12 +1,6 @@
 import { Orbis } from "@orbisclub/orbis-sdk";
 import { useWallet } from "hooks/useWallet";
 import { ReactNode, createContext, useCallback, useContext, useEffect, useState } from "react";
-// import {
-//   getMigrationStatus,
-//   getOrbisDidByAddress,
-//   setMigrationStatus as setMigrationStatusApi,
-//   updateUserProfileInDb,
-// } from "utilities/helpers";
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
 
 import { IOrbisContext, IOrbisFollowers, IOrbisFollowing } from "./types";
