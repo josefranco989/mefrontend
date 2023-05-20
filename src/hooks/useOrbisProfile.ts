@@ -10,9 +10,7 @@ export const fetchOrbisProfile = async (address: string): Promise<useOrbisProfil
   if (!address) return { orbisProfile: {} };
 
   try {
-    console.log("ORBIS PROFILE FEWTCHING...");
     const reslovedAddress = await getResolvedAddress(address);
-    console.log("FOR: ", reslovedAddress);
     const status = await getMigrationStatus(reslovedAddress);
     let profile: CeramicProfile | undefined;
     if (status) {
