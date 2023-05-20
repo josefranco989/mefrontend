@@ -79,7 +79,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
       setPublicProfile(user.publicProfile);
-      console.log("before");
       const data = await getOrbisData(address);
       const { hasMigrated: _hasMigrated } = user.attributes;
       if (data && _hasMigrated) {

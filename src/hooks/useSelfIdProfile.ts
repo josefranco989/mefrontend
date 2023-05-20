@@ -42,8 +42,6 @@ export const fetchSelfIdProfile = async (
 
     profile = await getOrbisProfileByAddress(address);
 
-    console.log(">>> PROFILE: ", profile);
-
     return { selfIdProfile: profile };
   } catch (e) {
     console.log(e);

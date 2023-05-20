@@ -44,9 +44,6 @@ const CreateToken = (props: any) => {
   // Check if user is connected
   // const isConnected = orbisProfile != undefined ? true : false;
 
-  console.log("OrbisProfile: ", orbisProfile);
-  console.log(address, provider, signer);
-
   const xs = useMediaQuery(`(min-width: ${breakpoints.xs}px)`);
 
   const [depositAmount, setDepositAmount] = useState("");
@@ -70,10 +67,8 @@ const CreateToken = (props: any) => {
       // FIXME: Without provider...
       const hubDetails = await getHubDetailsFromServer();
       if (hubDetails) setHub(hubDetails);
-      console.log("HUB", hubDetails);
       // TODO: Add functionality for token dropdown menu
       const res = await getBalance(provider, process.env.NEXT_PUBLIC_DAI_CONTRACT, address);
-      console.log("DAI BALANCE: ", res);
       setBalance(Number(formatCurrency(res, tokenSymbol)));
     })();
     // eslint-disable-next-line
@@ -116,7 +111,6 @@ const CreateToken = (props: any) => {
   }, [balance, creating, depositAmount, username, tokenName, tokenSymbol]);
 
   const handleComplete = async () => {
-    console.log("Creating New MeToken ->");
     if (
       !(
         chainId &&
