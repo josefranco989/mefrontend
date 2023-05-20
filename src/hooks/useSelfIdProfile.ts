@@ -3,13 +3,12 @@ import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "../web3/constants";
 
 import { CeramicProfile } from "contexts/Ceramic/types";
 import { useEffect, useState } from "react";
-import { getOrbisProfileByAddress } from "utilities/helpers";
+import { getOrbisProfileByAddress, getMigrationStatus } from "utilities/helpers";
 import {
   // handleGetProfile,
   SelfIdProfile,
 } from "utils/selfId";
 import { getResolvedAddress } from "web3/helpers";
-import { getMigrationStatus } from "api/users";
 
 type useSelfIdProfileDetails = {
   // isLoadingProfile: boolean;
