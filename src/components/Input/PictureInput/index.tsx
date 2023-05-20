@@ -40,7 +40,6 @@ const PictureInput = ({ id, label, src, setSrc, type, error }: PictureInputProps
       //   setUploadedSrc(res || '');
       const parsedImg = parseIpfsImage(res || "");
       // setUploadedSrc(parsedImg);
-      console.log(parsedImg);
       setSrc(parsedImg);
     } catch (error) {
       // eslint-disable-next-line

@@ -25,12 +25,7 @@ export const calculateMeTokensMinted = async (
   ]);
 
   const foundry = new Contract(DIAMOND_CONTRACT, abi, provider);
-  const metokenAddress = await foundry.getOwnerMeToken(
-    "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
-  );
-  console.log({ metokenAddress });
-  console.log({ meTokenAddress, amountDeposited });
-  return await foundry.calculateMeTokensMinted(metokenAddress, amountDeposited);
+  return await foundry.calculateMeTokensMinted(meTokenAddress, amountDeposited);
 };
 
 export const calculateAssetsReturned = async (
@@ -47,12 +42,7 @@ export const calculateAssetsReturned = async (
   ]);
 
   const foundry = new Contract(DIAMOND_CONTRACT, abi, provider);
-  const metokenAddress = await foundry.getOwnerMeToken(
-    "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
-  );
-  console.log({ metokenAddress });
-  console.log({ meTokenAddress, amountBurned });
-  return await foundry.calculateAssetsReturned(metokenAddress, amountBurned, senderAddress);
+  return await foundry.calculateAssetsReturned(meTokenAddress, amountBurned, senderAddress);
 };
 
 export const formatCurrency = (value: string, currency: string): string => {
@@ -139,7 +129,6 @@ export const getMetoken = async (
 
   // const ownerAddress = await getResolvedAddress(owner);
   const metokenAddress = await registryContract.getOwnerMeToken(owner);
-  console.log({ metokenAddress });
   // if (metokenAddress === ADDRESS_ZERO) return null;
   // const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
   // const hubId = Number(metokenDetails[1]);

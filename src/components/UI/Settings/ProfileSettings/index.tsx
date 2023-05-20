@@ -37,7 +37,6 @@ const ProfileSettings = () => {
   };
 
   const handleUpdateProfile = async () => {
-    console.log("Running");
     // if (!hasChanged) {
     //   // toast.info("Profile updated successfully.");
     //   return;

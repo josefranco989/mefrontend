@@ -7,7 +7,7 @@ import { Orbis } from "@orbisclub/orbis-sdk";
 import { IOrbisProfile } from "utilities/types/orbis";
 import { providers } from "ethers";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
-import { getUserAttribute } from "api/users";
+import { getMigrationStatus as getMigrationStatusApi } from "api/users";
 
 const orbis = new Orbis();
 
@@ -93,9 +93,16 @@ export const connectOrbis = async (
 // };
 
 export const getMigrationStatus = async (address: string): Promise<boolean> => {
-  const migrationStatus = await getMigrationStatus(address);
+  const migrationStatus = await getMigrationStatusApi(address);
   return migrationStatus;
 };
+
+// export const getMigrationStatus = async (address: string): Promise<boolean> => {
+//   const response = await getUserAttribute(address, 'hasMigrated');
+//   const attributeJson = await response.json();
+//   if (attributeJson.msg === 'No attribute found') return false;
+//   return attributeJson['hasMigrated'] as boolean;
+// };
 
 // export const updateUserProfileInDb = async (profilePayload: IOrbisProfile): Promise<boolean> => {
 //   const response = await copyOrbisProfileData(profilePayload);
