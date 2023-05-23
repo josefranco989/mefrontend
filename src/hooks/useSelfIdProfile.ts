@@ -22,7 +22,7 @@ export const fetchSelfIdProfile = async (
   address: string,
   refresh = 0,
 ): Promise<useSelfIdProfileDetails | null | undefined> => {
-  if (!address) return { selfIdProfile: null };
+  if (!address) return { selfIdProfile: {} };
 
   try {
     const reslovedAddress = await getResolvedAddress(address);

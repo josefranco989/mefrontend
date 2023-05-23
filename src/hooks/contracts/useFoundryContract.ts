@@ -1,17 +1,21 @@
 import { useContract } from "wagmi";
-import { BigNumber, utils } from "ethers";
+import { BigNumber, ContractReceipt, ContractTransaction, providers, utils } from "ethers";
 import { useWallet } from "hooks/useWallet";
 import { FOUNDRY_ABI } from "./abi";
+import { RPC_URLS } from "web3/constants";
+
+const CHAIN_ID = process.env.NEXT_PUBLIC_CHAIN_ID;
 
 export const useFoundryContract = () => {
   const { signer } = useWallet();
+  const rpcProvider = new providers.JsonRpcProvider(RPC_URLS[Number(CHAIN_ID)]);
 
   const foundryAbi: any = new utils.Interface(FOUNDRY_ABI);
 
   const contract = useContract({
     address: process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
     abi: foundryAbi,
-    signerOrProvider: signer,
+    signerOrProvider: signer || rpcProvider,
   });
 
   const calculateMeTokensMinted = async (
@@ -50,8 +54,49 @@ export const useFoundryContract = () => {
     }
   };
 
+  /**
+   * Will throw an error if transaction sender has not approved DAI allowance to vault contract
+   * @param meTokenAddress
+   * @param amountToMint
+   * @param recipient
+   * @returns
+   */
+  const mint = async (
+    meTokenAddress: string,
+    amountToMint: string,
+    recipient: string,
+  ): Promise<ContractTransaction | undefined> => {
+    if (!contract) return undefined;
+    try {
+      const parsedAmount = utils.parseUnits(amountToMint.toString(), 18);
+      const tx = await contract.mint(meTokenAddress, parsedAmount, recipient);
+      return tx;
+    } catch (error) {
+      console.log(error);
+      return undefined;
+    }
+  };
+
+  const burn = async (
+    meTokenAddress: string,
+    amountToBurn: string,
+    recipient: string,
+  ): Promise<ContractTransaction | undefined> => {
+    if (!contract) return undefined;
+    try {
+      const parsedAmount = utils.parseUnits(amountToBurn.toString(), 18);
+      const tx = await contract.burn(meTokenAddress, parsedAmount, recipient);
+      return tx;
+    } catch (error) {
+      console.log(error);
+      return undefined;
+    }
+  };
+
   return {
     calculateMeTokensMinted,
     calculateAssetsReturned,
+    mint,
+    burn,
   };
 };

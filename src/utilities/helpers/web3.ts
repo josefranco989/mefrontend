@@ -46,11 +46,9 @@ export const calculateAssetsReturned = async (
 };
 
 export const formatCurrency = (value: string, currency: string): string => {
-  if (currency.includes("USDC")) {
-    return utils.formatUnits(value, 6).toLocaleString();
-  } else {
-    return utils.formatEther(value).toLocaleString();
-  }
+  return currency.includes("USDC")
+    ? utils.formatUnits(value, 6).toLocaleString()
+    : utils.formatEther(value).toLocaleString();
 };
 
 export const parseCurrencyAsBigNumber = (
@@ -196,4 +194,38 @@ export const getMetoken = async (
   //   tvl,
   // };
   // return metoken;
+};
+
+export const calculateRequiredCollateral = (
+  balancePooled: BigNumber,
+  baseX: BigNumber,
+  baseY: BigNumber,
+  desiredTokens: BigNumber,
+  reserveWeight: BigNumber,
+  supply: BigNumber,
+): BigNumber => {
+  // (baseY * reserveWeight) / (baseX * (supply + desiredTokens) ** 2) -
+  // balancePooled
+  if (!supply) {
+    return baseY.mul(reserveWeight).div(baseX.mul(desiredTokens.pow(2)));
+  }
+
+  //  ((desiredTokens / supply + 1) ** (1 / reserveWeight) - 1) * balancePooled
+  let desiredRate: BigNumber;
+  if (supply.eq("0")) {
+    desiredRate = BigNumber.from("0");
+  } else {
+    desiredRate = utils.parseEther(desiredTokens.toString()).div(supply);
+  }
+  const desiredRatePlusOne = utils.formatEther(desiredRate.add(utils.parseEther("1")));
+
+  const desiredWithMultiplier =
+    Number(desiredRatePlusOne) ** (1 / Number(utils.formatUnits(reserveWeight.toString(), 6))) - 1;
+
+  const requiredCollateral = utils
+    .parseUnits(desiredWithMultiplier.toFixed(18))
+    .mul(balancePooled)
+    .div(utils.parseEther("1"));
+
+  return requiredCollateral;
 };

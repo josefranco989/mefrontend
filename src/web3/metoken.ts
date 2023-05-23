@@ -12,6 +12,7 @@ import { getHubDetails } from "./hub";
 import { MeToken } from "./types";
 import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "./constants";
 import { Web3Provider } from "@ethersproject/providers";
+import { IMetokenDetails } from "utilities/types/metoken";
 
 export const createMetoken = async (
   // provider: providers.Web3Provider,
@@ -66,7 +67,10 @@ export const createMetoken = async (
   return registerTx;
 };
 
-export const getMetoken = async (owner: string, holder?: string): Promise<MeToken | null> => {
+export const getMetoken = async (
+  owner: string,
+  holder?: string,
+): Promise<IMetokenDetails | null> => {
   const provider = new providers.JsonRpcProvider(
     RPC_URLS[Number(process.env.NEXT_PUBLIC_CHAIN_ID)],
   );
@@ -93,8 +97,6 @@ export const getMetoken = async (owner: string, holder?: string): Promise<MeToke
   const metokenAddress = await registryContract.getOwnerMeToken(ownerAddress);
   if (metokenAddress === ADDRESS_ZERO) return null;
   const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
-
-  console.log({ metokenAddress, metokenDetails });
 
   const hubId = Number(metokenDetails[1]);
   const hubDetails = await getHubDetails(provider);
@@ -153,24 +155,23 @@ export const getMetoken = async (owner: string, holder?: string): Promise<MeToke
     : BigNumber.from("0");
   const tvl = balanceLocked.add(balancePooled);
 
-  console.log(sellableHoldingsUSD, spendableHoldingsUSD, tvl);
-  const metoken: MeToken = {
+  const metoken: IMetokenDetails = {
     address: metokenAddress,
-    balance: BigNumber.from(balance),
-    balanceLocked,
-    balancePooled,
-    baseY,
+    balance,
+    balanceLocked: balanceLocked.toString(),
+    balancePooled: balancePooled.toString(),
+    baseY: baseY.toString(),
     // collateralRate,
     hubId,
-    name,
-    owner,
-    refundRatio: hubDetails?.refundRatio || BigNumber.from("0"),
-    reserveWeight,
-    sellableHoldingsUSD,
-    spendableHoldingsUSD,
+    tokenName: name,
+    ownerAddress: owner,
+    refundRatio: hubDetails?.refundRatio.toString() || "0",
+    reserveWeight: reserveWeight.toString(),
+    sellableHoldingsUSD: sellableHoldingsUSD.toString(),
+    spendableHoldingsUSD: spendableHoldingsUSD.toString(),
     supply,
     symbol,
-    tvl,
+    tvl: tvl.toString(),
   };
 
   return metoken;

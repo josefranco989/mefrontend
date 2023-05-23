@@ -1,13 +1,9 @@
+import { IMetokenConfig } from "./metoken";
+
 export enum IRole {
   ADMIN,
   USER,
   GUEST,
-}
-
-export interface IMetokenConfig {
-  address: string;
-  name: string;
-  symbol: string;
 }
 
 export interface IPublicProfile {

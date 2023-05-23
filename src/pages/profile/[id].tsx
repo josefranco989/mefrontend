@@ -10,7 +10,7 @@ import {
   ChartSection,
 } from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
-import TokenSwap from "components/TokenSwap";
+import { TokenSwap } from "components/TokenSwap";
 import { Divider, useMediaQuery } from "@mui/material";
 // Test Data
 import { fetchTokenHistory } from "hooks/useTokenHistory";
@@ -20,6 +20,8 @@ import { fetchSelfIdProfile } from "hooks/useSelfIdProfile";
 import dynamic from "next/dynamic";
 import ServicesComponent from "components/UI/Profile/ServicesSection";
 import { fetchOrbisProfile } from "hooks/useOrbisProfile";
+import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next/types";
+import { fetchUsers } from "api/users";
 
 const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
   ssr: false,
@@ -45,7 +47,13 @@ const Profile = (props: any) => {
           <ProfileContainer token={meToken} profile={selfIdProfile} id={id} />
           {!sm && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap />
+              <TokenSwap
+                metoken={{
+                  ...meToken,
+                  image: orbisProfile ? orbisProfile.pfp : selfIdProfile.image.original.src,
+                  ownerAddress: id,
+                }}
+              />
             </ProfilePageTokenSwapContainer>
           )}
 
@@ -85,7 +93,12 @@ const Profile = (props: any) => {
         <ProfilePageContainerRight>
           {sm && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap />
+              <TokenSwap
+                metoken={{
+                  ...meToken,
+                  image: orbisProfile ? orbisProfile.pfp : selfIdProfile.image.original.src,
+                }}
+              />
             </ProfilePageTokenSwapContainer>
           )}
         </ProfilePageContainerRight>
@@ -94,11 +107,29 @@ const Profile = (props: any) => {
   );
 };
 
-export async function getServerSideProps(context: any) {
-  // Fetch User ID from browser
-  const { id } = context.query;
+export const getStaticPaths: GetStaticPaths = async () => {
+  const meTokensList = await fetchUsers(500, 0);
+  const parsedPaths = meTokensList.reduce<{ params: { id: string } }[]>((acc, curr) => {
+    if (!curr.attributes?.hasMigrated) return acc;
+    if (!curr.publicProfile.metoken.address) return acc;
+    return [...acc, { params: { id: curr.address.toLowerCase() } }];
+  }, []);
+  console.log(parsedPaths);
+  // const parsedPaths = meTokensList.map(item => {
+  //   return {
+  //     params: { id: item.address.toLowerCase() },
+  //   };
+  // });
 
-  // loading meToken for visitors
+  return {
+    paths: parsedPaths,
+    fallback: true, // false or "blocking"
+  };
+};
+
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+  const id = params?.id as string;
+
   const meToken = await getMetoken(id);
   const parsedMeToken = JSON.parse(JSON.stringify(meToken));
 
@@ -117,11 +148,10 @@ export async function getServerSideProps(context: any) {
   const refreshCount = 0;
 
   const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
-  const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
+  // const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
 
-  const orbisProfile = await fetchOrbisProfile(id);
-  const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
-
+  const { orbisProfile } = await fetchOrbisProfile(id);
+  // const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
   return {
     props: {
       // FIXME: Serializing props
@@ -129,10 +159,64 @@ export async function getServerSideProps(context: any) {
       meToken: parsedMeToken,
       data: parsedData,
       error: error,
-      selfIdProfile: parsedSelfIdProfile.selfIdProfile,
-      orbisProfile: parsedOrbisProfile,
+      selfIdProfile: selfIdProfile?.selfIdProfile,
+      orbisProfile,
+      revalidate: 300,
     },
   };
-}
+};
+
+// export async function getServerSideProps(context: any) {
+//   // Fetch User ID from browser
+//   const { id } = context.query;
+
+//   // loading meToken for visitors
+//   const meToken = await getMetoken(id);
+//   const parsedMeToken = JSON.parse(JSON.stringify(meToken));
+
+//   const refresh = 0;
+//   const limit = 1000;
+//   const timeframe = "1W";
+
+//   const { data, error } = await fetchTokenHistory({
+//     refresh,
+//     limit,
+//     timeframe,
+//     metoken: parsedMeToken,
+//   });
+//   const parsedData = JSON.parse(JSON.stringify(data));
+
+//   const refreshCount = 0;
+
+//   const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
+//   const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
+
+//   const { orbisProfile } = await fetchOrbisProfile(id);
+//   const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
+
+//   return {
+//     props: {
+//       // FIXME: Serializing props
+//       // To check on daily - How to solve it.
+//       meToken: parsedMeToken,
+//       data: parsedData,
+//       error: error,
+//       selfIdProfile: selfIdProfile?.selfIdProfile,
+//       orbisProfile,
+//     },
+//   };
+
+//   return {
+//     props: {
+//       // FIXME: Serializing props
+//       // To check on daily - How to solve it.
+//       meToken: parsedMeToken,
+//       data: parsedData,
+//       error: error,
+//       selfIdProfile: selfIdProfile?.selfIdProfile,
+//       orbisProfile,
+//     },
+//   };
+// }
 
 export default Profile;

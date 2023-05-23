@@ -4,7 +4,7 @@ import { ReactNode, createContext, useCallback, useContext, useEffect, useState 
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
 
 import { IOrbisContext, IOrbisFollowers, IOrbisFollowing } from "./types";
-import { getUserAttribute, setUserAttribute } from "api/users";
+import { getMigrationStatus, setUserAttribute } from "api/users";
 import { getOrbisDidByAddress } from "utilities/helpers";
 
 export const OrbisContext = createContext<IOrbisContext>({
@@ -169,7 +169,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
     if (!address || !walletConnected) return;
     const load = async () => {
       await connect();
-      const status = await getUserAttribute<boolean>("hasMigrated");
+      const status = await getMigrationStatus(address);
       setMigrationStatus(status);
       if (!status) return;
       await connect();
