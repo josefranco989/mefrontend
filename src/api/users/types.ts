@@ -1,5 +1,6 @@
 export interface IUpdateUserArgs {
-  email: string;
+  address: string;
+  email?: string;
   username: string;
   metokenAddress: string;
   metokenName: string;
@@ -7,6 +8,7 @@ export interface IUpdateUserArgs {
   ens?: string;
   pfp?: string;
   cover?: string;
+  description: string;
   role?: Role;
 }
 

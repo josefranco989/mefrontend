@@ -29,6 +29,7 @@ export type CeramicProfile = {
   name?: string;
   tags?: string[];
   url?: string;
+  ens?: string;
   accounts?: AlsoKnownAsAccount[];
   image?: {
     original: {

@@ -38,6 +38,12 @@ export interface IUser {
   publicProfile: IPublicProfile;
 }
 
+export interface IListUser {
+  address: string;
+  publicProfile: IPublicProfile;
+  attributes: Record<string, string | number | boolean>;
+}
+
 export interface ITokens {
   accessToken: string;
   refreshToken: string;

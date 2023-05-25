@@ -1,10 +1,10 @@
 import { axiosClient } from "api";
-import { IUser } from "utilities/types/auth";
+import { IListUser, IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
 import { IUpdateUserArgs } from "./types";
 
 export const fetchUsers = async (first: number, skip: number) => {
-  const response = await axiosClient.get<IUser[]>(`/user/list?first=${first}&skip=${skip}`);
+  const response = await axiosClient.get<IListUser[]>(`/user/list?first=${first}&skip=${skip}`);
   return response.data;
 };
 
@@ -37,12 +37,30 @@ export async function setUserAttribute<T>(attrName: string, attrValue: T): Promi
   return response.status === 200;
 }
 
+export async function setUserAttributePublic<T>(
+  attrName: string,
+  attrValue: T,
+  address: string,
+): Promise<boolean> {
+  const response = await axiosClient.patch(`/user/attribute-public`, {
+    address,
+    key: attrName,
+    value: attrValue,
+  });
+  return response.status === 200;
+}
+
 export const getProfile = async () => {
   const response = await axiosClient.get<IUser>("/user/profile");
   return response.data;
 };
 
 export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
-  const response = await axiosClient.patch<IUser>("/profile", updateProfileArgs);
+  const response = await axiosClient.patch<IUser>("/user/profile", updateProfileArgs);
+  return response.data;
+};
+
+export const updateProfilePublic = async (updateProfileArgs: IUpdateUserArgs) => {
+  const response = await axiosClient.patch<IUser>("/user/profile-public", updateProfileArgs);
   return response.data;
 };

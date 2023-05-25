@@ -111,7 +111,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
   const meTokensList = await fetchUsers(500, 0);
   const parsedPaths = meTokensList.reduce<{ params: { id: string } }[]>((acc, curr) => {
     if (!curr.attributes?.hasMigrated) return acc;
-    if (!curr.publicProfile.metoken.address) return acc;
+    // if (curr.publicProfile.metoken.address !== "0x791deaa46a54ab16939b889c74e4cccbb4ab095d")
+    //   return acc;
+    if (curr.address !== "0x791deaa46a54ab16939b889c74e4cccbb4ab095d") return acc;
     return [...acc, { params: { id: curr.address.toLowerCase() } }];
   }, []);
   console.log(parsedPaths);
