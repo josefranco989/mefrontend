@@ -11,12 +11,15 @@ export const fetchOrbisProfile = async (address: string): Promise<useOrbisProfil
 
   try {
     const reslovedAddress = await getResolvedAddress(address);
-    const status = await getMigrationStatus(reslovedAddress);
-    let profile: CeramicProfile | undefined;
-    if (status) {
-      profile = await getOrbisProfileByAddress(address);
-    }
-    return { orbisProfile: profile };
+    const prof = await getOrbisProfileByAddress(reslovedAddress);
+    return { orbisProfile: prof };
+    // console.log(reslovedAddress)
+    // const status = await getMigrationStatus(reslovedAddress);
+    // let profile: CeramicProfile | undefined;
+    // if (status) {
+    //   profile = await getOrbisProfileByAddress(reslovedAddress);
+    // }
+    // return { orbisProfile: profile };
   } catch (e) {
     console.log("ERROR WITH ORBIS PROFILE: ", e);
     return { orbisProfile: {} };

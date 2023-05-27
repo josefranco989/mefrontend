@@ -47,8 +47,6 @@ export const ServiceRow: FC<IServiceRowProps> = ({
     // })();
   }, [metoken, provider, cost, token, address]);
 
-  console.log(caret);
-
   return (
     <Styled.ServiceRow>
       <Styled.ServiceInfo>

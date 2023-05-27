@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 // DiscoverCards
 // ... Containers
 import {
@@ -126,8 +126,7 @@ const Discover = (props: DiscoverPageProps) => {
 };
 
 export async function getStaticProps() {
-  // FIXME: Adjust 'first' to the qty of metokens to display in Discover Page
-  const first = 200;
+  const first = 500;
   const skip = 0;
   const timeframe = "WEEK";
 
@@ -142,7 +141,7 @@ export async function getStaticProps() {
       tokens: formattedTokens,
       error: error,
     },
-    // revalidate: 60,
+    revalidate: 300,
   };
 }
 

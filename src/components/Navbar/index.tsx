@@ -8,7 +8,7 @@ import Container, { ContainerProps } from "@mui/material/Container";
 import Tooltip from "@mui/material/Tooltip";
 import MenuItem from "@mui/material/MenuItem";
 import NavbarLogo from "./NavbarLogo";
-import WalletButton from "components/WalletButton";
+import { WalletConnectButton } from "components/WalletButton";
 import MessagesIcon from "components/MessagesIcon";
 import SearchBox from "components/SearchBox";
 import { styled } from "@mui/material/styles";
@@ -62,7 +62,7 @@ function ResponsiveAppBar() {
 
           <Box sx={{ flexGrow: 0 }}>
             {/* <Tooltip title="Open settings"> */}
-            <WalletButton />
+            <WalletConnectButton />
             {/* </Tooltip> */}
             <Menu
               sx={{ mt: "45px" }}

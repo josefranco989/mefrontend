@@ -194,6 +194,8 @@ const CreateToken = (props: any) => {
       console.log("METOKEN: ", metoken);
 
       const updateProfileArgs: IUpdateUserArgs = {
+        address: address,
+        description: "",
         email,
         ens: ensName || "",
         username,

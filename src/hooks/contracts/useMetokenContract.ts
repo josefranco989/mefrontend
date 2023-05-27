@@ -1,5 +1,5 @@
 import { erc20ABI, useContract } from "wagmi";
-import { BigNumber } from "ethers";
+import { BigNumber, constants } from "ethers";
 import { useWallet } from "hooks/useWallet";
 
 export const useMetokenContract = (metokenAddress: string) => {
@@ -44,9 +44,47 @@ export const useMetokenContract = (metokenAddress: string) => {
     }
   };
 
+  const allowance = async (ownerAddress: string, spenderAddress: string) => {
+    if (!contract) return "0";
+    try {
+      const allowance = await contract.allowance(
+        ownerAddress as `0x${string}`,
+        spenderAddress as `0x${string}`,
+      );
+      return allowance.toString();
+    } catch (error) {
+      console.log(error);
+      return "0";
+    }
+  };
+
+  const approve = async (spenderAddress: string) => {
+    if (!contract) return false;
+    try {
+      const tx = await contract.approve(spenderAddress as `0x${string}`, constants.MaxUint256);
+      await tx.wait();
+      return true;
+    } catch (error) {
+      return false;
+    }
+  };
+
+  const balanceOf = async (address: string) => {
+    if (!contract) return BigNumber.from("0");
+    try {
+      const balance = await contract.balanceOf(address as `0x${string}`);
+      return balance;
+    } catch (error) {
+      return BigNumber.from("0");
+    }
+  };
+
   return {
     name,
     symbol,
     supply,
+    allowance,
+    approve,
+    balanceOf,
   };
 };

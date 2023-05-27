@@ -8,7 +8,7 @@ import { parseIpfsImage } from "utilities/helpers/web3";
 import { useAuth } from "contexts/Auth";
 import * as Styled from "./styled";
 
-export default function ShowWalletButton() {
+export function WalletConnectButton() {
   const [open, setOpen] = useState(false);
   const [buttonText, setButtonText] = useState("Connecting...");
   const [avatarImg, setAvatarImg] = useState("");
