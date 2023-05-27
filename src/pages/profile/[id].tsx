@@ -15,13 +15,17 @@ import { Divider, useMediaQuery } from "@mui/material";
 // Test Data
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
-import { fetchSelfIdProfile } from "hooks/useSelfIdProfile";
 // import StepLineChart from "components/Charts";
 import dynamic from "next/dynamic";
 import ServicesComponent from "components/UI/Profile/ServicesSection";
-import { fetchOrbisProfile } from "hooks/useOrbisProfile";
-import { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next/types";
-import { fetchUsers } from "api/users";
+import { GetStaticPaths, GetStaticProps } from "next/types";
+import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
+import { getMetokens } from "graphql/getMetokens";
+import { MeToken2 } from "web3/types";
+import { IOrbisProfile } from "utilities/types";
+import { getOrbisProfileByAddress } from "utilities/helpers";
+
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
 const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
   ssr: false,
@@ -36,7 +40,7 @@ const Profile = (props: any) => {
 
   const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
 
-  const { meToken, data, selfIdProfile, orbisProfile } = props;
+  const { meToken, data, profile } = props;
 
   if (!id) return;
 
@@ -44,13 +48,13 @@ const Profile = (props: any) => {
     <MainLayout>
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
-          <ProfileContainer token={meToken} profile={selfIdProfile} id={id} />
+          <ProfileContainer token={meToken} profile={profile} id={id} />
           {!sm && (
             <ProfilePageTokenSwapContainer>
               <TokenSwap
                 metoken={{
                   ...meToken,
-                  image: orbisProfile ? orbisProfile.pfp : selfIdProfile.image.original.src,
+                  image: profile?.pfp || "",
                   ownerAddress: id,
                 }}
               />
@@ -59,7 +63,7 @@ const Profile = (props: any) => {
 
           <Divider style={{ marginBlock: "52px 40px" }} />
 
-          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={orbisProfile} />
+          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
 
           <Divider style={{ marginBlock: "52px 40px" }} />
 
@@ -96,7 +100,7 @@ const Profile = (props: any) => {
               <TokenSwap
                 metoken={{
                   ...meToken,
-                  image: orbisProfile ? orbisProfile.pfp : selfIdProfile.image.original.src,
+                  image: profile?.pfp || "",
                 }}
               />
             </ProfilePageTokenSwapContainer>
@@ -109,19 +113,18 @@ const Profile = (props: any) => {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const meTokensList = await fetchUsers(500, 0);
+  const ownerAddresses = meTokensList.map(user => user.address || "");
+
+  const subgraphTokens = await getMetokens(+chainId, 1000, "WEEK", ownerAddresses);
+  const subgraphTokenMap = new Map<string, MeToken2>(
+    subgraphTokens.meTokens.map(token => [token.owner.id, token]),
+  );
+
   const parsedPaths = meTokensList.reduce<{ params: { id: string } }[]>((acc, curr) => {
-    if (!curr.attributes?.hasMigrated) return acc;
-    // if (curr.publicProfile.metoken.address !== "0x791deaa46a54ab16939b889c74e4cccbb4ab095d")
-    //   return acc;
-    if (curr.address !== "0x791deaa46a54ab16939b889c74e4cccbb4ab095d") return acc;
+    const subgraphToken = subgraphTokenMap.get(curr.address || "");
+    if (!subgraphToken) return acc;
     return [...acc, { params: { id: curr.address.toLowerCase() } }];
   }, []);
-  console.log(parsedPaths);
-  // const parsedPaths = meTokensList.map(item => {
-  //   return {
-  //     params: { id: item.address.toLowerCase() },
-  //   };
-  // });
 
   return {
     paths: parsedPaths,
@@ -139,6 +142,16 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   const limit = 1000;
   const timeframe = "1W";
 
+  const hasMigrated = await getMigrationStatus(id);
+
+  let profile: IOrbisProfile | undefined;
+
+  if (hasMigrated) {
+    profile = await getOrbisProfileByAddress(id);
+  } else {
+    profile = await getPublicProfile(id);
+  }
+
   const { data, error } = await fetchTokenHistory({
     refresh,
     limit,
@@ -147,13 +160,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   });
   const parsedData = JSON.parse(JSON.stringify(data));
 
-  const refreshCount = 0;
-
-  const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
-  // const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
-
-  const { orbisProfile } = await fetchOrbisProfile(id);
-  // const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
   return {
     props: {
       // FIXME: Serializing props
@@ -161,64 +167,10 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
       meToken: parsedMeToken,
       data: parsedData,
       error: error,
-      selfIdProfile: selfIdProfile?.selfIdProfile,
-      orbisProfile,
+      profile: profile || null,
       revalidate: 300,
     },
   };
 };
-
-// export async function getServerSideProps(context: any) {
-//   // Fetch User ID from browser
-//   const { id } = context.query;
-
-//   // loading meToken for visitors
-//   const meToken = await getMetoken(id);
-//   const parsedMeToken = JSON.parse(JSON.stringify(meToken));
-
-//   const refresh = 0;
-//   const limit = 1000;
-//   const timeframe = "1W";
-
-//   const { data, error } = await fetchTokenHistory({
-//     refresh,
-//     limit,
-//     timeframe,
-//     metoken: parsedMeToken,
-//   });
-//   const parsedData = JSON.parse(JSON.stringify(data));
-
-//   const refreshCount = 0;
-
-//   const selfIdProfile = await fetchSelfIdProfile(id, refreshCount);
-//   const parsedSelfIdProfile = JSON.parse(JSON.stringify(selfIdProfile));
-
-//   const { orbisProfile } = await fetchOrbisProfile(id);
-//   const parsedOrbisProfile = JSON.parse(JSON.stringify(orbisProfile));
-
-//   return {
-//     props: {
-//       // FIXME: Serializing props
-//       // To check on daily - How to solve it.
-//       meToken: parsedMeToken,
-//       data: parsedData,
-//       error: error,
-//       selfIdProfile: selfIdProfile?.selfIdProfile,
-//       orbisProfile,
-//     },
-//   };
-
-//   return {
-//     props: {
-//       // FIXME: Serializing props
-//       // To check on daily - How to solve it.
-//       meToken: parsedMeToken,
-//       data: parsedData,
-//       error: error,
-//       selfIdProfile: selfIdProfile?.selfIdProfile,
-//       orbisProfile,
-//     },
-//   };
-// }
 
 export default Profile;

@@ -2,6 +2,7 @@ import { axiosClient } from "api";
 import { IListUser, IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
 import { IUpdateUserArgs } from "./types";
+import { IOrbisProfile } from "utilities/types";
 
 export const fetchUsers = async (first: number, skip: number) => {
   const response = await axiosClient.get<IListUser[]>(`/user/list?first=${first}&skip=${skip}`);
@@ -62,5 +63,10 @@ export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
 
 export const updateProfilePublic = async (updateProfileArgs: IUpdateUserArgs) => {
   const response = await axiosClient.patch<IUser>("/user/profile-public", updateProfileArgs);
+  return response.data;
+};
+
+export const getPublicProfile = async (address: string) => {
+  const response = await axiosClient.get<IOrbisProfile>(`/user/public-profile/${address}`);
   return response.data;
 };

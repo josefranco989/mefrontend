@@ -49,8 +49,6 @@ interface DiscoverPageProps {
 const Discover = (props: DiscoverPageProps) => {
   const { tokens, error } = props;
 
-  console.log(tokens.length);
-
   return (
     <>
       <MainLayout>

@@ -1,4 +1,4 @@
-import { fetchUsers } from "api/users";
+import { fetchUsers, getPublicProfile } from "api/users";
 import { CeramicProfile } from "contexts/Orbis/types";
 import { getMetokens } from "graphql/getMetokens";
 import { getOrbisProfileByAddress } from "utilities/helpers";
@@ -30,42 +30,29 @@ export const fetchDiscoverMeTokens = async ({
       subgraphTokens.meTokens.map(token => [token.owner.id, token]),
     );
 
-    const orbisProfiles: IOrbisProfile[] = [];
-    const selfIdProfiles: SelfIdProfile[] = [];
-
-    const abc = await Promise.all(
-      listUsers.map(async listUser => {
-        const { address, attributes } = listUser;
-        if (attributes.hasMigrated) {
-          const prof = await getOrbisProfileByAddress(address);
-          if (prof) orbisProfiles.push(prof);
-        } else {
-          const prof = await getSelfIdProfile(address);
-          if (prof) selfIdProfiles.push(prof);
-        }
-      }),
-    );
+    const orbisProfiles = await listUsers.reduce<Promise<IOrbisProfile[]>>(async (acc, current) => {
+      const _profs = await acc;
+      const { address, attributes } = current;
+      if (attributes.hasMigrated) {
+        const prof = await getOrbisProfileByAddress(address);
+        if (prof) _profs.push(prof);
+      } else {
+        const prof = await getPublicProfile(address);
+        if (prof) _profs.push(prof);
+      }
+      return _profs;
+    }, Promise.resolve([]));
 
     const emptyFormattedTokens: Array<MeTokenCardNew> = [];
 
     const formattedTokens = listUsers.reduce((result, listUser, index) => {
-      const { address, attributes } = listUser;
+      const { address } = listUser;
       const subgraphToken = subgraphTokenMap.get(address || "");
       if (!subgraphToken) return result;
 
-      let _profile: any;
-
-      if (attributes.hasMigrated) {
-        const _prof = orbisProfiles.find(
-          profile => profile.address?.toLowerCase() === address.toLowerCase(),
-        );
-        if (_prof) _profile = _prof;
-      } else {
-        const _prof = selfIdProfiles.find(
-          profile => profile.address?.toLowerCase() === address.toLowerCase(),
-        );
-        if (_prof) _profile = _prof;
-      }
+      const _profile = orbisProfiles.find(
+        profile => profile.address?.toLowerCase() === address.toLowerCase(),
+      );
 
       if (!_profile) return result;
 
@@ -75,16 +62,12 @@ export const fetchDiscoverMeTokens = async ({
       const viewMeToken: MeTokenCardNew = {
         id: index + 1,
         // cta: () => router.push(ProfileLocation(address || '')),
-        ownerName: attributes.hasMigrated ? _profile.username || "" : _profile.name || "",
+        ownerName: _profile.username || "",
         ownerAddress: address,
-        description: attributes.hasMigrated
-          ? _profile.description || ""
-          : _profile.description || "",
+        description: _profile.description || "",
         tags: [],
-        pfp: attributes.hasMigrated ? _profile.pfp || "" : _profile.image?.original?.src || "",
-        cover: attributes.hasMigrated
-          ? _profile.cover || ""
-          : _profile.background?.original?.src || "",
+        pfp: _profile.pfp || "",
+        cover: _profile.cover || "",
         metoken: {
           address: subgraphToken?.id || "",
           symbol: subgraphToken?.symbol || "",
