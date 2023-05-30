@@ -1,48 +1,47 @@
-import { useMemo, useState, useEffect } from "react";
-import Button from "components/Button";
-import CustomInput from "components/Input/CustomInput";
+import { useState, useEffect } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import {
-  Banner,
-  Container,
-  Divider,
-  Flex,
-  Form,
+  ComponentSection,
+  ComponentWrapper,
+  Content,
   Heading,
-  Info,
-  InfoHeading,
-  InfoParagraph,
-  Inputs,
-  Section,
-} from "components/UI/CreateToken/styles";
+} from "components/UI/Settings/styles";
+import SecondarySidebar from "components/UI/CreateToken/SecondarySidebar/SecondarySidebar";
 import { useAuth } from "contexts/Auth";
+import { useSearchParams } from "next/navigation";
+import { getHubDetails, getHubDetailsFromServer } from "web3/hub";
+import { getBalance } from "web3/balance";
 import { formatCurrency } from "utilities/helpers";
-import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
-import { utils } from "ethers";
+import { useOrbisContext } from "contexts/Orbis";
+import { useWallet } from "hooks/useWallet";
 import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { HubDetails } from "web3/types";
-import { useWallet } from "hooks/useWallet";
-import { getHubDetails, getHubDetailsFromServer } from "web3/hub";
-import { updateProfile } from "api/users";
+import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
 import { createMetoken, getMetoken } from "web3/metoken";
-import { useOrbisContext } from "contexts/Orbis";
 import { toast } from "react-toastify";
 import { getTransactionUrl } from "web3/helpers";
-import { getBalance } from "web3/balance";
+import { updateProfile } from "api/users";
+// Steps
+import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
+import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
+import PriceStep from "components/UI/CreateToken/Steps/PriceStep";
+import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
 import { IUpdateUserArgs } from "api/users/types";
 
-const CreateToken = (props: any) => {
-  const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
-  const { orbisProfile } = useAuth();
-  // FIXME
-  const { isConnected, isConnecting, connect, updateOrbisPorifle } = useOrbisContext();
-  // const { isConnecting, connect, updateCeramicPorifle } = useCeramicContext();
+const stepTabMap = new Map<string, number>([
+  ["profile", 1],
+  ["services", 2],
+  ["apps", 3],
+  ["notifications", 4],
+]);
 
+const CreateToken = () => {
+  const { hasMigrated, loading, orbisProfile } = useAuth();
+  const { isConnected, isConnecting, connect, updateOrbisPorifle } = useOrbisContext();
   const { address, provider, ensName, signer } = useWallet();
 
-  // Check if user is connected
-  // const isConnected = orbisProfile != undefined ? true : false;
+  const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
 
   const xs = useMediaQuery(`(min-width: ${breakpoints.xs}px)`);
 
@@ -100,17 +99,9 @@ const CreateToken = (props: any) => {
     }
   };
 
-  const disabled = useMemo(() => {
-    if (creating || !username || !tokenName || !tokenSymbol) return true;
-    // if (depositAmount === '0' || balance === 0) return true;
-    const parsedAmount =
-      depositAmount === "" ? utils.parseEther("0") : utils.parseEther(depositAmount);
-    const parsedBalance = utils.parseEther(balance.toString());
-    if (parsedAmount.gt(parsedBalance)) return true;
-    return false;
-  }, [balance, creating, depositAmount, username, tokenName, tokenSymbol]);
-
   const handleComplete = async () => {
+    console.log(username, email, tokenName, tokenSymbol, depositAmount);
+
     if (
       !(
         chainId &&
@@ -127,30 +118,6 @@ const CreateToken = (props: any) => {
 
     const randomBanner = getRandomIpfsBanner();
     const randomAvatar = await getRandomAvatar(address);
-
-    // if (depositAmount !== '' && depositAmount !== '0') {
-    //   setModalMessage('Approving DAI');
-    //   try {
-    //     const hasApproved = await hasApprovedDaiAllowance(provider, address);
-    //     if (!hasApproved) {
-    //       const tx = await onApprove(
-    //         provider,
-    //         REACT_APP_DAI_CONTRACT,
-    //         REACT_APP_VAULT_CONTRACT,
-    //       );
-    //       await tx.wait();
-    //     }
-    //   } catch (error) {
-    //     // eslint-disable-next-line no-console
-    //     console.log('Error: ', error);
-    //     toast.error('Error occurred when approving DAI.');
-    //     setCreating(false);
-    //     setShowModal(false);
-    //     setModalMessage('');
-    //     setTransactionUrl('');
-    //     return;
-    //   }
-    // }
 
     setModalMessage("Creating your meToken");
     const cleansedDepositAmount = depositAmount === "" ? "0" : depositAmount;
@@ -170,6 +137,7 @@ const CreateToken = (props: any) => {
       console.log("1) Created METOKEN: ", tx);
 
       if (!tx) {
+        console.log("INSIDE !tx");
         setShowModal(false);
         setCreating(false);
         setModalMessage("");
@@ -177,7 +145,10 @@ const CreateToken = (props: any) => {
         return;
       }
 
+      console.log("Before transactionUrl");
+
       const transactionUrl = getTransactionUrl(+chainId, tx.hash);
+      console.log("transactionUrl ", transactionUrl);
       setTransactionUrl(transactionUrl);
 
       if (devconCode === "") await tx.wait();
@@ -186,6 +157,8 @@ const CreateToken = (props: any) => {
       setModalMessage("Updating your meToken profile");
 
       // FIXME: Add Mixpanel
+
+      console.log("before getMeToken");
 
       const metoken = await getMetoken(address);
 
@@ -218,156 +191,63 @@ const CreateToken = (props: any) => {
     }
   };
 
+  // const { search } = useLocation();
+  const searchParams = useSearchParams();
+  const landingTab = searchParams.get("tab");
+
+  const getTabStep = () => {
+    if (!landingTab) return 1;
+    const tabStep = stepTabMap.get(landingTab);
+    return tabStep || 1;
+  };
+
+  const [step, setStep] = useState<number>(getTabStep);
+
+  // if (!hasMigrated && !loading) {
+  //   return (
+  //     <MainLayout>
+  //       <Content>Has not migrated</Content>
+  //     </MainLayout>
+  //   );
+  // }
+
   return (
     <MainLayout>
-      <Container>
-        <Heading>{"Issue your own meToken"}</Heading>
-        <Banner style={{ backgroundImage: `url(/images/newmetoken/create-metoken-banner.png)` }} />
+      <Content>
+        <Heading>{"Create your meToken"}</Heading>
+        <ComponentSection>
+          <SecondarySidebar step={step} setStep={setStep} />
 
-        {!isConnected && (
-          <Form>
-            <Section>
-              <Info>
-                <InfoHeading>{"Connect to Ceramic"}</InfoHeading>
-                <InfoParagraph>
-                  {"Before you create your own meToken, you need to connect toCeramic."}
-                </InfoParagraph>
-              </Info>
-              <Inputs>
-                <Button
-                // Fix Types
-                // onClick={connect}
-                >
-                  Connect
-                </Button>
-              </Inputs>
-            </Section>
-          </Form>
-        )}
-
-        {isConnected && (
-          <Form onSubmit={() => console.log("Submitting")}>
-            <Section>
-              <Info>
-                <InfoHeading>{"meToken basics"}</InfoHeading>
-                <InfoParagraph>
-                  {"The only decisions you have to make is what you want to name your meToken!"}
-                </InfoParagraph>
-              </Info>
-              <Inputs>
-                <CustomInput
-                  // disabled={creating}
-                  name={"username"}
-                  label={"Username"}
-                  onChange={handleInputChange}
-                  style={{ width: "100%" }}
-                  subText={"This is your Ceramic username"}
-                  value={username}
-                />
-                <CustomInput
-                  // disabled={creating}
-                  name={"email"}
-                  label={"Email"}
-                  onChange={handleInputChange}
-                  optional
-                  style={{ marginTop: "24px", width: "100%" }}
-                  subText={"We will use your email for notifications"}
-                  type={"email"}
-                  value={email}
-                />
-                <CustomInput
-                  // disabled={creating}
-                  name={"metoken-name"}
-                  label={"meToken name"}
-                  onChange={handleInputChange}
-                  style={{ marginTop: "24px", width: "100%" }}
-                  subText={"For example, “Joe Smith’s meToken”"}
-                  value={tokenName}
-                />
-                <CustomInput
-                  // disabled={creating}
-                  name={"metoken-symbol"}
-                  label={"meToken symbol"}
-                  onChange={handleInputChange}
-                  prependedLabel="$"
-                  style={{ marginTop: "24px", width: "100%" }}
-                  subText={"For example, “SMITH” (up to 5 letters)"}
-                  value={tokenSymbol}
-                />
-              </Inputs>
-            </Section>
-
-            <Divider />
-
-            <Section>
-              <Info>
-                <InfoHeading>{"Initial investment"}</InfoHeading>
-                <InfoParagraph>
-                  meTokens are minted and burned along a bonding curve. If you decide to make an
-                  initial investment, you will be the first to mint and own your meToken. The more
-                  of your meTokens that are minted, the greater the price increases. You can always
-                  get any amount of your initial investment back simply by burning your meTokens.
-                </InfoParagraph>
-              </Info>
-              <Inputs>
-                <CustomInput
-                  // balance={formatNumber(balance)}
-                  // disabled={creating}
-                  name={"amount"}
-                  label={"Amount"}
-                  onChange={handleInputChange}
-                  onMax={() => setDepositAmount(balance.toString())}
-                  optional
-                  style={{ width: "100%" }}
-                  type={"text"}
-                  value={depositAmount}
-                />
-              </Inputs>
-            </Section>
-
-            <Divider />
-
-            <Section>
-              <Info>
-                <InfoHeading>{"Secret code"}</InfoHeading>
-                <InfoParagraph>
-                  Enter your secret code to get your meToken created for free - we&apos;ll pay for
-                  your gas! (please note: you may still need to pay to approve DAI if you make an
-                  initial investment)
-                </InfoParagraph>
-              </Info>
-              <Inputs>
-                <CustomInput
-                  // disabled={creating}
-                  name={"devcon-code"}
-                  label={"Code"}
-                  onChange={handleInputChange}
-                  optional
-                  style={{ width: "100%" }}
-                  type={"text"}
-                  value={devconCode}
-                />
-              </Inputs>
-            </Section>
-
-            <Divider />
-
-            <Flex>
-              <Button
-                onClick={handleComplete}
-                disabled={disabled}
-                style={{
-                  display: "block",
-                  padding: "16px 25px",
-                  width: xs ? "fit-content" : "100%",
-                }}
-              >
-                {"Confirm and issue"}
-              </Button>
-            </Flex>
-          </Form>
-        )}
-      </Container>
+          <ComponentWrapper>
+            {step === 1 && (
+              <ProfileStep
+                username={username}
+                email={email}
+                setStep={setStep}
+                handleInputChange={handleInputChange}
+              />
+            )}
+            {step === 2 && (
+              <TokenStep
+                tokenName={tokenName}
+                tokenSymbol={tokenSymbol}
+                setStep={setStep}
+                handleInputChange={handleInputChange}
+              />
+            )}
+            {step === 3 && <PriceStep setStep={setStep} />}
+            {step === 4 && (
+              <SupplyStep
+                depositAmount={depositAmount}
+                setDepositAmount={setDepositAmount}
+                tokenSymbol={tokenSymbol}
+                setStep={setStep}
+                handleComplete={handleComplete}
+              />
+            )}
+          </ComponentWrapper>
+        </ComponentSection>
+      </Content>
     </MainLayout>
   );
 };
