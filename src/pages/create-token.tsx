@@ -6,6 +6,18 @@ import {
   Content,
   Heading,
 } from "components/UI/Settings/styles";
+
+import {
+  Banner,
+  Container,
+  Form,
+  Info,
+  InfoHeading,
+  InfoParagraph,
+  Inputs,
+  Section,
+} from "components/UI/CreateToken/styles";
+
 import SecondarySidebar from "components/UI/CreateToken/SecondarySidebar/SecondarySidebar";
 import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
@@ -21,13 +33,14 @@ import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
 import { createMetoken, getMetoken } from "web3/metoken";
 import { toast } from "react-toastify";
 import { getTransactionUrl } from "web3/helpers";
-import { updateProfile } from "api/users";
+import { updateProfile, initializeProfile } from "api/users";
 // Steps
 import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
 import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
 import PriceStep from "components/UI/CreateToken/Steps/PriceStep";
 import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
 import { IUpdateUserArgs } from "api/users/types";
+import Button from "components/Button";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -116,6 +129,38 @@ const CreateToken = () => {
     )
       return;
 
+    // Creating status
+    setCreating(true);
+    setShowModal(true);
+    setModalMessage("Creating your meToken profile");
+
+    const defaultPayload = {
+      address: "",
+      email: "",
+      name: "",
+      ens: "",
+      image: {
+        original: {
+          src: "",
+          mimeType: "",
+          height: 0,
+          width: 0,
+        },
+      },
+      background: {
+        original: {
+          src: "",
+          mimeType: "",
+          height: 0,
+          width: 0,
+        },
+      },
+      meToken: null,
+    };
+
+    // FIXME: Backend is returning 404
+    // const res = await initializeProfile(defaultPayload);
+
     const randomBanner = getRandomIpfsBanner();
     const randomAvatar = await getRandomAvatar(address);
 
@@ -123,6 +168,7 @@ const CreateToken = () => {
     const cleansedDepositAmount = depositAmount === "" ? "0" : depositAmount;
 
     try {
+      // Execute TX only from sender (not code yet)
       const tx = await createMetoken(
         // FIXME: Adapt types from wagmi provider to ethers/Web3Provider
         provider,
@@ -134,10 +180,9 @@ const CreateToken = () => {
         hub.id,
       );
 
-      console.log("1) Created METOKEN: ", tx);
+      console.log("> executed tx: ", tx);
 
       if (!tx) {
-        console.log("INSIDE !tx");
         setShowModal(false);
         setCreating(false);
         setModalMessage("");
@@ -145,10 +190,9 @@ const CreateToken = () => {
         return;
       }
 
-      console.log("Before transactionUrl");
-
       const transactionUrl = getTransactionUrl(+chainId, tx.hash);
-      console.log("transactionUrl ", transactionUrl);
+      console.log("> txUrl: ", transactionUrl);
+
       setTransactionUrl(transactionUrl);
 
       if (devconCode === "") await tx.wait();
@@ -156,15 +200,11 @@ const CreateToken = () => {
       toast.success("meToken created!");
       setModalMessage("Updating your meToken profile");
 
-      // FIXME: Add Mixpanel
-
-      console.log("before getMeToken");
-
       const metoken = await getMetoken(address);
 
       // TODO must have metoken by this time.
       if (!metoken) return;
-      console.log("METOKEN: ", metoken);
+      console.log("> created meToken: ", metoken);
 
       const updateProfileArgs: IUpdateUserArgs = {
         address: address,
@@ -179,11 +219,9 @@ const CreateToken = () => {
         metokenSymbol: tokenSymbol,
       };
 
-      console.log("PAYLOAD: ", updateProfileArgs);
-
       const serverResponse = await updateProfile(updateProfileArgs);
 
-      console.log("SERVER RESPONSE: ", serverResponse);
+      console.log("> updated: ", serverResponse);
 
       console.log(tx);
     } catch (e) {
@@ -215,38 +253,69 @@ const CreateToken = () => {
     <MainLayout>
       <Content>
         <Heading>{"Create your meToken"}</Heading>
-        <ComponentSection>
-          <SecondarySidebar step={step} setStep={setStep} />
 
-          <ComponentWrapper>
-            {step === 1 && (
-              <ProfileStep
-                username={username}
-                email={email}
-                setStep={setStep}
-                handleInputChange={handleInputChange}
-              />
-            )}
-            {step === 2 && (
-              <TokenStep
-                tokenName={tokenName}
-                tokenSymbol={tokenSymbol}
-                setStep={setStep}
-                handleInputChange={handleInputChange}
-              />
-            )}
-            {step === 3 && <PriceStep setStep={setStep} />}
-            {step === 4 && (
-              <SupplyStep
-                depositAmount={depositAmount}
-                setDepositAmount={setDepositAmount}
-                tokenSymbol={tokenSymbol}
-                setStep={setStep}
-                handleComplete={handleComplete}
-              />
-            )}
-          </ComponentWrapper>
-        </ComponentSection>
+        {!isConnected && (
+          <Container>
+            <Banner
+              style={{ backgroundImage: `url(/images/newmetoken/create-metoken-banner.png)` }}
+            />
+            <Form>
+              <Section>
+                <Info>
+                  <InfoHeading>{"Connect to Ceramic"}</InfoHeading>
+                  <InfoParagraph>
+                    {"Before you create your own meToken, you need to connect toCeramic."}
+                  </InfoParagraph>
+                </Info>
+                <Inputs>
+                  <Button
+                  // Fix Types
+                  // onClick={connect}
+                  >
+                    Connect
+                  </Button>
+                </Inputs>
+              </Section>
+            </Form>
+          </Container>
+        )}
+
+        {isConnected && (
+          <>
+            <ComponentSection>
+              <SecondarySidebar step={step} setStep={setStep} />
+
+              <ComponentWrapper>
+                {step === 1 && (
+                  <ProfileStep
+                    username={username}
+                    email={email}
+                    setStep={setStep}
+                    handleInputChange={handleInputChange}
+                  />
+                )}
+                {step === 2 && (
+                  <TokenStep
+                    tokenName={tokenName}
+                    tokenSymbol={tokenSymbol}
+                    setStep={setStep}
+                    handleInputChange={handleInputChange}
+                  />
+                )}
+                {step === 3 && <PriceStep setStep={setStep} />}
+                {step === 4 && (
+                  <SupplyStep
+                    depositAmount={depositAmount}
+                    setDepositAmount={setDepositAmount}
+                    tokenSymbol={tokenSymbol}
+                    setStep={setStep}
+                    handleComplete={handleComplete}
+                  />
+                )}
+              </ComponentWrapper>
+            </ComponentSection>
+          </>
+        )}
       </Content>
     </MainLayout>
   );
