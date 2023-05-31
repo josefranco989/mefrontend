@@ -17,6 +17,7 @@ import TokenInput from "components/Input/TokenInput";
 interface SupplyStepInput {
   depositAmount: string;
   tokenSymbol: string;
+  balance: number;
   setDepositAmount: any;
   handleComplete: any;
   setStep: Dispatch<SetStateAction<number>>;
@@ -25,6 +26,7 @@ interface SupplyStepInput {
 const SupplyStep = ({
   tokenSymbol,
   depositAmount,
+  balance,
   setDepositAmount,
   setStep,
   handleComplete,
@@ -33,9 +35,19 @@ const SupplyStep = ({
 
   const [isInvesting, setIsInvesting] = useState(false);
 
+  const handleCheckInvesting = () => {
+    // Clean depositAmount value if user decides not to invest
+    if (isInvesting) {
+      setIsInvesting(false);
+      setDepositAmount(0);
+    } else {
+      setIsInvesting(true);
+    }
+  };
+
   return (
     <ProfileWrapper>
-      {!isMobile && <ProfileHeading>Supply</ProfileHeading>}
+      {!isMobile && <ProfileHeading>{"Supply"}</ProfileHeading>}
       <ProfileDescription>
         {
           "Your meToken starts with an initial supply of 0. Each time someone buys your meToken, they will increase the supply. Do you want to be the first person to buy your own meToken?"
@@ -54,11 +66,7 @@ const SupplyStep = ({
             />
           </div>
 
-          <Switch
-            checked={isInvesting}
-            color="default"
-            onChange={() => setIsInvesting(!isInvesting)}
-          />
+          <Switch checked={isInvesting} color="default" onChange={handleCheckInvesting} />
         </DataLabel>
 
         {isInvesting && (
@@ -78,12 +86,12 @@ const SupplyStep = ({
             <TokenSwapContainer>
               <TokenInput
                 address={""}
-                balance={0}
+                balance={balance}
                 onChange={e => {
                   if (!isNaN(Number(e.target.value)) && Number(e.target.value) >= 0)
                     setDepositAmount(e.target.value);
                 }}
-                onMax={() => console.log("MAX")}
+                onMax={() => setDepositAmount(balance)}
                 isCollateral={true}
                 symbol={"DAI"}
                 tokenImage={"/images/logos/dai.png"}

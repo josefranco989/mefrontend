@@ -25,7 +25,14 @@ export const createMetoken = async (
   creator: string,
   hubId: number,
 ): Promise<providers.TransactionResponse | null> => {
-  console.log("Creating METOKEN: ", tokenName, tokenSymbol, depositAmount, creator, hubId);
+  console.log(
+    "> DEBUG: Creating METOKEN > ",
+    tokenName,
+    tokenSymbol,
+    depositAmount,
+    creator,
+    hubId,
+  );
 
   if (
     !process.env.NEXT_PUBLIC_DAI_CONTRACT ||
@@ -40,9 +47,6 @@ export const createMetoken = async (
       creator,
       process.env.NEXT_PUBLIC_VAULT_CONTRACT,
     );
-
-    console.log("ALLOWANCE: ", allowance);
-
     if (allowance === "0") {
       toast.error("DAI allowance not approved!");
       return null;

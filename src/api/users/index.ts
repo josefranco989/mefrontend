@@ -85,8 +85,9 @@ interface IUserInitialize {
   };
 }
 
-export const initializeProfile = async (payload: IUserInitialize) => {
-  const response = await axiosClient.post<IUserInitialize>("/users/profile/initialize", payload);
+export const initializeProfile = async (payload: IUpdateUserArgs) => {
+  // initializeProfile -> Patch Request to /user/profile
+  const response = await axiosClient.patch<IUser>("/user/profile", payload);
   return response.data;
 };
 

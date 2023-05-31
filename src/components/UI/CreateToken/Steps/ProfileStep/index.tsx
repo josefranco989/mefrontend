@@ -18,26 +18,22 @@ import { IProfileInput } from "./types";
 interface ProfileStepInput {
   username: string;
   email: string;
+  description: string;
   handleInputChange: any;
   setStep: Dispatch<SetStateAction<number>>;
 }
 
-const ProfileStep = ({ username, email, handleInputChange, setStep }: ProfileStepInput) => {
+const ProfileStep = ({
+  username,
+  email,
+  description,
+  handleInputChange,
+  setStep,
+}: ProfileStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [profileInput, setProfileInput] = useState<IProfileInput>({
-    username: "",
-    bio: "",
-    github: "",
-    twitter: "",
-  });
   const [avatar, setAvatar] = useState("");
   const [cover, setCover] = useState("");
-
-  const setProfileInputs = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setProfileInput({ ...profileInput, [name]: value });
-  };
 
   return (
     <ProfileWrapper>
@@ -62,12 +58,12 @@ const ProfileStep = ({ username, email, handleInputChange, setStep }: ProfileSte
           value={email}
         />
         <CustomInput
-          label="Bio"
+          label="Description"
           placeholder="Wiz kid & crypto fanatic"
-          onChange={setProfileInputs}
+          onChange={handleInputChange}
           textArea
-          name={"bio"}
-          value={profileInput.bio}
+          name={"description"}
+          value={description}
         />
 
         <Separator />

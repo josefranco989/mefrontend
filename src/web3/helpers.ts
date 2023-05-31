@@ -3,6 +3,7 @@ import { isAddress } from "ethers/lib/utils";
 // import { formatCurrency, parseCurrencyAsBigNumber } from 'utils/utils';
 // import { getAllowance } from './allowance';
 import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "./constants";
+import { getAllowance } from "./allowance";
 // import { calculateMeTokensMinted } from './metoken';
 
 const infuraProvider = new providers.JsonRpcProvider(
@@ -27,3 +28,18 @@ export const getResolvedAddress = async (ensOrAddress: string): Promise<string> 
 
 export const getTransactionUrl = (chainId: number, hash: string): string =>
   `${EXPLORER_URLS[chainId]}/tx/${hash}`;
+
+export const hasApprovedDaiAllowance = async (
+  // provider: providers.Web3Provider,
+  provider: any,
+  signer: any,
+  address: string,
+): Promise<boolean> => {
+  const allowance = await getAllowance(
+    provider,
+    process.env.NEXT_PUBLIC_DAI_CONTRACT || "",
+    address,
+    process.env.NEXT_PUBLIC_VAULT_CONTRACT || "",
+  );
+  return allowance !== "0";
+};
