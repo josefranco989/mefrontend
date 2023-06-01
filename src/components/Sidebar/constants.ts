@@ -13,6 +13,7 @@ export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
     {
       name: "Create",
       location: Locations.CreateTokenLocation,
+      withMeToken: false,
     },
     {
       name: "My Portfolio",

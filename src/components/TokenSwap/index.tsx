@@ -318,6 +318,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           {address ? "Insufficient balance" : "Login with your wallet"}
         </Styled.Insfficientbalance>
       )}
+
       {isConnected ? (
         <Button
           onClick={swapped ? handleSell : handleBuy}
@@ -333,7 +334,15 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           <ArrowForward fontSize="small" style={{ marginLeft: "8px" }} />
         </Button>
       ) : (
-        <WalletConnectButton />
+        <WalletConnectButton
+          text={"Login to mint or burn"}
+          style={{
+            width: "100%",
+            marginTop: "24px",
+            backgroundColor: theme.palette.glass400,
+            color: "white",
+          }}
+        />
       )}
       <ShouldRender condition={formattedSourceTokenBalance !== "0"}>
         <Styled.Stats>

@@ -8,7 +8,7 @@ import { parseIpfsImage } from "utilities/helpers/web3";
 import { useAuth } from "contexts/Auth";
 import * as Styled from "./styled";
 
-export function WalletConnectButton() {
+export function WalletConnectButton({ text, style }: { text?: string; style?: any }) {
   const [open, setOpen] = useState(false);
   const [buttonText, setButtonText] = useState("Connecting...");
   const [avatarImg, setAvatarImg] = useState("");
@@ -35,7 +35,7 @@ export function WalletConnectButton() {
       setAvatarImg(parseIpfsImage(profile?.pfp || ""));
       return;
     }
-    setButtonText("Connect Wallet");
+    setButtonText(text || "Connect Wallet");
   }, [isConnected, loading, profile, address, ensName]);
 
   const handleWalletButtonClick = () => {
@@ -63,12 +63,19 @@ export function WalletConnectButton() {
 
   return (
     <>
-      <Styled.WalletButton variant="outlined" onClick={handleWalletButtonClick}>
+      <Styled.WalletButton
+        variant="outlined"
+        onClick={handleWalletButtonClick}
+        style={{
+          ...style,
+        }}
+      >
         {avatarImg !== "" && <Styled.Avatar src={avatarImg} />}
         <Typography sx={{ textTransform: "none" }} variant="ui_sm">
           {buttonText}
         </Typography>
       </Styled.WalletButton>
+
       <Modal
         open={open}
         onClose={handleClose}
