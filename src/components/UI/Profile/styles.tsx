@@ -59,3 +59,22 @@ export const ChartSection = styled("div")(({ theme }) => ({
     paddingInline: "0px",
   },
 }));
+
+export const ProfileItems = styled("div")(({ theme }) => ({
+  alignItems: "center",
+  display: "flex",
+  gap: "32px",
+}));
+
+export const SocialContainer = styled("a")(({ theme }) => ({
+  ...theme.typography.ui_sm,
+  alignItems: "center",
+  color: theme.palette.glass900,
+  display: "flex",
+  gap: "8px",
+}));
+
+export const SocialIcon = styled("img")(({ theme }) => ({
+  cursor: "pointer",
+  // width: '24px',
+}));

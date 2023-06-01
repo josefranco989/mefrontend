@@ -17,13 +17,17 @@ const MenuItems = () => {
 
   const router = useRouter();
 
+  console.log("FROM SIDEBAR: ", metoken, address);
+
   const navItems = useMemo(() => {
     const filterNavItems = (item: INavItem) => {
       if (item.withAuth && !isConnected) return false;
-      else if (item.withMeToken && !metoken) return false;
+      else if (item.withMeToken && metoken === undefined) return false;
       else return true;
     };
+
     const newNavItems = NAV_ITEMS(address).filter(item => filterNavItems(item));
+
     return newNavItems;
   }, [address, isConnected, metoken]);
 

@@ -23,6 +23,7 @@ import { getTransactionUrl } from "web3/helpers";
 import { createSpendTransaction } from "api/transactions";
 import { completeTransaction } from "api/transactions";
 import { useXmtp } from "contexts/Xmtp";
+import ProfileSocialDetails from "./ProfileSocialDetails";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -113,6 +114,8 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
   const [paymentTx, setPaymentTx] = useState("");
   const [fundsModalStatus, setFundsModalStatus] = useState("");
   const [modalMessage, setModalMessage] = useState("");
+
+  const [ensName, setEnsName] = useState<string | null>(null);
 
   const { transfer, balanceOf } = useMetokenContract(token?.address || ADDRESS_ZERO);
 
@@ -206,6 +209,12 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
     //eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fundsModalStatus, connected, signer]);
 
+  useEffect(() => {
+    (async () => {
+      provider && setEnsName(await provider.lookupAddress(id));
+    })();
+  }, [id, provider]);
+
   const redirectToTokenPage = () => {
     const host = chainId === "5" ? "https://goerli.etherscan.io" : "https://etherscan.io";
     window.open(`${host}/token/${token?.address}`, "_blank");
@@ -225,6 +234,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
           <ProfileAvatar address={id || ADDRESS_ZERO} image={profile?.pfp} />
         </AvatarContainer>
       </div>
+
       <ProfileInfoContainer>
         <ProfileNameAndTokenContainer>
           <Typography variant="ui_text2" color="glass800">
@@ -235,12 +245,35 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
           </TokenSymbol>
         </ProfileNameAndTokenContainer>
         {sm && <ProfileBio bio={profile?.description} />}
+
         {profile && (
-          <ProfileActionsAndSocialsContainer>
-            <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
-          </ProfileActionsAndSocialsContainer>
+          <>
+            {sm && (
+              <ProfileActionsAndSocialsContainer>
+                <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
+                <ProfileSocialDetails
+                  ensName={ensName}
+                  id={id}
+                  // socialLinks={socialLinks}
+                />
+              </ProfileActionsAndSocialsContainer>
+            )}
+
+            {!sm && (
+              <ProfileActionsAndSocialsContainer>
+                <ProfileSocialDetails
+                  ensName={ensName}
+                  id={id}
+                  // socialLinks={socialLinks}
+                />
+                <ProfileBio bio={profile?.description} />
+                <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
+              </ProfileActionsAndSocialsContainer>
+            )}
+          </>
         )}
       </ProfileInfoContainer>
+
       {token && (
         <SendFundsModal
           amount={payment}
