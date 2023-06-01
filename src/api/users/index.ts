@@ -56,6 +56,41 @@ export const getProfile = async () => {
   return response.data;
 };
 
+interface IUserInitialize {
+  address: string;
+  email?: string;
+  ens?: string | null | undefined;
+  description?: string;
+  name: string;
+  metoken?: {
+    address: string | undefined;
+    name: string;
+    symbol: string;
+  };
+  image?: {
+    original: {
+      src: string;
+      mimeType: string;
+      height: number;
+      width: number;
+    };
+  };
+  background?: {
+    original: {
+      src: string;
+      mimeType: string;
+      height: number;
+      width: number;
+    };
+  };
+}
+
+export const initializeProfile = async (payload: IUpdateUserArgs) => {
+  // initializeProfile -> Patch Request to /user/profile
+  const response = await axiosClient.patch<IUser>("/user/profile", payload);
+  return response.data;
+};
+
 export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
   const response = await axiosClient.patch<IUser>("/user/profile", updateProfileArgs);
   return response.data;

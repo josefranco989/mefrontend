@@ -13,6 +13,9 @@ import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
 import { infuraProvider } from "wagmi/providers/infura";
 import { OrbisProfileProvider } from "contexts/Orbis";
 import { AuthProvider } from "contexts/Auth";
+// Toast
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer } from "react-toastify";
 
 // Client-side cache, shared for the whole session of the user in the browser.
 const clientSideEmotionCache = createEmotionCache();
@@ -23,7 +26,7 @@ export interface MyAppProps extends AppProps {
 
 const { provider } = configureChains(
   [goerli],
-  [infuraProvider({ apiKey: "e9678852e711447bf1056456946a8652" || "" })],
+  [infuraProvider({ apiKey: "97968db1255146b1abfad5caed5224fc" || "" })],
 );
 
 const client = createClient({
@@ -65,6 +68,7 @@ export default function MyApp(props: MyAppProps) {
               <CssBaseline />
               <Sidebar />
               <Component {...pageProps} />
+              <ToastContainer />
             </ThemeProvider>
           </CacheProvider>
         </AuthProvider>

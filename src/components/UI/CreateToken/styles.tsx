@@ -80,3 +80,21 @@ export const Section = styled("section")(({ theme }) => ({
     flexDirection: "row",
   },
 }));
+
+export const ComponentSection = styled("div")(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  paddingTop: "40px",
+  [`@media(min-width: ${breakpoints.sm}px)`]: {
+    flexDirection: "row",
+  },
+}));
+
+export const ComponentWrapper = styled("div")(({ theme }) => ({
+  width: "min(437px, 100%)",
+}));
+
+export const Content = styled("div")(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+}));

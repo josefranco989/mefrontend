@@ -15,6 +15,7 @@ export const getBalance = async (
     const balance = await tokenContract.balanceOf(accountAddress);
     return balance.toString();
   } catch (e) {
+    console.log("Error fetching stable balance: ", e);
     return "0";
   }
 };
