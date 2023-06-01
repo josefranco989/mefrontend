@@ -1,6 +1,7 @@
 import { erc20ABI, useContract } from "wagmi";
 import { BigNumber, constants } from "ethers";
 import { useWallet } from "hooks/useWallet";
+import { parseCurrencyAsBigNumber } from "utilities/helpers";
 
 export const useMetokenContract = (metokenAddress: string) => {
   const { signer } = useWallet();
@@ -79,6 +80,17 @@ export const useMetokenContract = (metokenAddress: string) => {
     }
   };
 
+  const transfer = async (address: string, amount: string, symbol: string) => {
+    if (!contract) return null;
+    try {
+      const formattedAmount = parseCurrencyAsBigNumber(amount, symbol);
+      const tx = await contract.transfer(address as `0x${string}`, formattedAmount);
+      return tx;
+    } catch (error) {
+      return null;
+    }
+  };
+
   return {
     name,
     symbol,
@@ -86,5 +98,6 @@ export const useMetokenContract = (metokenAddress: string) => {
     allowance,
     approve,
     balanceOf,
+    transfer,
   };
 };

@@ -105,11 +105,7 @@ export const METOKEN_INFO_RETURN = [
   "address",
 ];
 
-export const getMetoken = async (
-  provider1: providers.Provider,
-  owner: string,
-  holder?: string,
-): Promise<any> => {
+export const getMetoken = async (owner: string, holder?: string): Promise<any> => {
   if (!DIAMOND_CONTRACT) return null;
   const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
 

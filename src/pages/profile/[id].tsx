@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { breakpoints } from "styles/theme";
@@ -12,10 +12,8 @@ import {
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import { TokenSwap } from "components/TokenSwap";
 import { Divider, useMediaQuery } from "@mui/material";
-// Test Data
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
-// import StepLineChart from "components/Charts";
 import dynamic from "next/dynamic";
 import ServicesComponent from "components/UI/Profile/ServicesSection";
 import { GetStaticPaths, GetStaticProps } from "next/types";
@@ -23,7 +21,9 @@ import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
 import { getMetokens } from "graphql/getMetokens";
 import { MeToken2 } from "web3/types";
 import { IOrbisProfile } from "utilities/types";
-import { getOrbisProfileByAddress } from "utilities/helpers";
+import { formatCurrency, getOrbisProfileByAddress } from "utilities/helpers";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { BigNumber } from "ethers";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
@@ -33,7 +33,14 @@ const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
 
 const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
 
-const Profile = (props: any) => {
+interface ProfileProps {
+  meToken: IMetokenDetails | null;
+  data: any;
+  error: string;
+  profile: IOrbisProfile | null;
+}
+
+const Profile = (props: ProfileProps) => {
   const router = useRouter();
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
   const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
@@ -42,6 +49,20 @@ const Profile = (props: any) => {
 
   const { meToken, data, profile } = props;
 
+  const [tokenPrice, tvl] = useMemo(() => {
+    if (!meToken) return [0, 0];
+    const { symbol, balancePooled, balanceLocked, supply } = meToken;
+
+    const numBalancePooled = formatCurrency(balancePooled, symbol);
+    const numSupply = formatCurrency(supply, symbol);
+    const tokenPrice = Number(numBalancePooled) / 0.5 / Number(numSupply);
+
+    const tvl = BigNumber.from(balancePooled).add(BigNumber.from(balanceLocked));
+    const formattedTvl = formatCurrency(tvl.toString(), symbol);
+
+    return [tokenPrice, Number(formattedTvl)];
+  }, [meToken]);
+
   if (!id) return;
 
   return (
@@ -49,24 +70,13 @@ const Profile = (props: any) => {
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
           <ProfileContainer token={meToken} profile={profile} id={id} />
-          {!sm && (
+          {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap
-                metoken={{
-                  ...meToken,
-                  image: profile?.pfp || "",
-                  ownerAddress: id,
-                }}
-              />
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
             </ProfilePageTokenSwapContainer>
           )}
-
           <Divider style={{ marginBlock: "52px 40px" }} />
-
           <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
-
-          <Divider style={{ marginBlock: "52px 40px" }} />
-
           <ChartSection>
             <StepLineChart
               data={data.candles}
@@ -81,28 +91,22 @@ const Profile = (props: any) => {
                   change: data.latestState?.tvl?.change,
                   label: "Total Value Locked (TVL)",
                   tooltip: "The total amount of collateral backing the meToken",
-                  value: Number("100"),
+                  value: tvl,
                 },
                 {
                   change: data.latestState?.currentRate?.change,
                   label: "Token Price",
                   tooltip: "The current price of a meToken",
-                  value: 100,
+                  value: tokenPrice,
                 },
               ]}
             />
           </ChartSection>
         </ProfilePageContainerLeft>
-
         <ProfilePageContainerRight>
-          {sm && (
+          {sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap
-                metoken={{
-                  ...meToken,
-                  image: profile?.pfp || "",
-                }}
-              />
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
             </ProfilePageTokenSwapContainer>
           )}
         </ProfilePageContainerRight>
@@ -162,8 +166,6 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   return {
     props: {
-      // FIXME: Serializing props
-      // To check on daily - How to solve it.
       meToken: parsedMeToken,
       data: parsedData,
       error: error,

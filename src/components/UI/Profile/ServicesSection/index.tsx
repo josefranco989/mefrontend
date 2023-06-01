@@ -1,11 +1,13 @@
 import { fetchOrbisProfile } from "hooks/useOrbisProfile";
 import { MeToken } from "web3/types";
 import { ServiceDescription, ServiceHeading, ServicesWrapper } from "./styles";
+import { IOrbisProfile } from "utilities/types";
+import { IMetokenDetails } from "utilities/types/metoken";
 
 interface ServiceComponentProps {
   profileAddress: string;
-  metoken: MeToken | null;
-  orbisProfile: any;
+  metoken: IMetokenDetails | null;
+  orbisProfile: IOrbisProfile | null;
   // refreshProfie: () => void;
   // updateMeTokenState: () => Promise<void>;
 }

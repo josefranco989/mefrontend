@@ -1,12 +1,18 @@
-import React, { useEffect, useState } from "react";
-// import { Tooltip as ReactTooltip } from "react-tooltip";
-import { styled } from "@mui/material";
+import React, { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } from "react";
+import { IconButton, Tooltip, styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { RiUserFollowLine, RiUserUnfollowLine } from "react-icons/ri";
+import { RxEnvelopeClosed } from "react-icons/rx";
+import { FiDollarSign } from "react-icons/fi";
 import { useMediaQuery } from "@mui/material";
-import Image from "next/image";
-import dollarSign from "images/dollarSign.svg";
-import mail from "images/mail.svg";
+import theme from "styles/theme/theme";
+import { IOrbisProfile } from "utilities/types";
+import { getMigrationStatus } from "api/users";
+import { getOrbisDidByAddress } from "utilities/helpers";
+import { useOrbisContext } from "contexts/Orbis";
+import { toast } from "react-toastify";
+import { useAuth } from "contexts/Auth";
+import { useWallet } from "hooks/useWallet";
 
 const ActionsContainer = styled("div")(({ theme }) => ({
   display: "flex",
@@ -21,69 +27,110 @@ const MeTokenActionButton = styled("div")(({ theme }) => ({
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  gap: "15px",
   border: "1px solid transparent",
   borderRadius: "8px",
   cursor: "pointer",
-  transition: "background-color 0.3s ease",
-  "&:hover": {
-    backgroundColor: theme.palette.glass100,
-  },
 }));
 
-const ProfileActions = () => {
-  const ownProfile = false;
-  const showFollowButton = true;
-  const isFollowing = true;
-  const hasToken = true;
+interface PrfileActions {
+  profile: IOrbisProfile;
+  setFundsModalStatus: Dispatch<SetStateAction<string>>;
+}
+
+const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => {
+  const { address: ownerAddress } = profile;
+  const [migraed, setMigrated] = useState(false);
+  const { onFollow, onUnfollow, followings, connect } = useOrbisContext();
+  const { signer } = useWallet();
+  const { hasMigrated, loading, orbisProfile } = useAuth();
+
+  useEffect(() => {
+    (async () => {
+      const migrationStatus = await getMigrationStatus(ownerAddress);
+      setMigrated(migrationStatus);
+    })();
+  }, []);
 
   const sm = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
+  const handleUnFollow = async () => {
+    const did = await getOrbisDidByAddress(ownerAddress);
+    if (did && migraed) {
+      const unfollowStatus = await onUnfollow(did);
+      if (unfollowStatus) toast.info("Un-followed user successfully!");
+      else toast.info("Could not un-follow user!");
+      return;
+    }
+  };
+
+  const isFollowing = useMemo(() => {
+    const found = followings.find(
+      following => following.details.metadata.address.toLowerCase() === ownerAddress.toLowerCase(),
+    );
+    return !!found;
+  }, [followings, ownerAddress]);
+
+  const handleFollow = async () => {
+    if (!signer) return;
+    try {
+      if (!hasMigrated) {
+        await connect(signer);
+      }
+      const did = await getOrbisDidByAddress(ownerAddress);
+      if (did && migraed) {
+        const followStatus = await onFollow(did);
+        if (followStatus) toast.info("Followed user successfully!");
+        else toast.info("Could not follow user!");
+        return;
+      }
+    } catch (err) {
+      // eslint-disable-next-line
+      console.log(err);
+      toast.info("Could not follow user!");
+    }
+  };
+
+  const showFollowButton = !loading && !!orbisProfile;
+
   return (
-    <>
-      {/* {isMounted && <ReactTooltip id="profile-action-item" place={"top"} />} */}
-      {!ownProfile ? (
-        <ActionsContainer>
-          {showFollowButton &&
-            (isFollowing ? (
-              <MeTokenActionButton
-              // data-tooltip-id="profile-action-item"
-              // data-tooltip-content="Unfollow"
-              >
-                <RiUserUnfollowLine />
-                {sm && <div>Unfollow</div>}
-              </MeTokenActionButton>
-            ) : (
-              <MeTokenActionButton
-              // data-tooltip-id="profile-action-item"
-              // data-tooltip-content="Follow"
-              >
-                <RiUserFollowLine />
-                {sm && <div>Follow</div>}
-              </MeTokenActionButton>
-            ))}
-          {hasToken && (
-            <MeTokenActionButton
-              style={{ marginLeft: "auto" }}
-              // data-tooltip-id="profile-action-item"
-              // data-tooltip-content="Send"
-            >
-              <Image src={dollarSign} alt="Dollar" />
-              {sm && <div>Send</div>}
-            </MeTokenActionButton>
-          )}
-          <MeTokenActionButton
-          // data-tooltip-id="profile-action-item"
-          // data-tooltip-content="Message"
-          >
-            <Image src={mail} alt="Message" />
-            {sm && <div>Message</div>}
+    <ActionsContainer>
+      {showFollowButton &&
+        (isFollowing ? (
+          <MeTokenActionButton>
+            <Tooltip title="Unfollow">
+              <IconButton onClick={handleUnFollow}>
+                <RiUserUnfollowLine fontSize={"medium"} color={theme.palette.glass900} />
+              </IconButton>
+            </Tooltip>
+            {sm && <div>Unfollow</div>}
           </MeTokenActionButton>
-        </ActionsContainer>
-      ) : (
-        <></>
-      )}
-    </>
+        ) : (
+          <MeTokenActionButton>
+            <Tooltip title="Follow">
+              <IconButton onClick={handleFollow}>
+                <RiUserFollowLine fontSize={"medium"} color={theme.palette.glass900} />
+              </IconButton>
+            </Tooltip>
+            {sm && <div>Follow</div>}
+          </MeTokenActionButton>
+        ))}
+      <MeTokenActionButton>
+        <Tooltip title="Send">
+          <IconButton onClick={() => setFundsModalStatus("Open")}>
+            <FiDollarSign fontSize={"medium"} color={theme.palette.glass900} />
+          </IconButton>
+        </Tooltip>
+        {sm && <div>Send</div>}
+      </MeTokenActionButton>
+      <MeTokenActionButton>
+        <Tooltip title="Message">
+          <IconButton>
+            <RxEnvelopeClosed fontSize={"medium"} color={theme.palette.glass900} />
+          </IconButton>
+        </Tooltip>
+        {sm && <div>Message</div>}
+      </MeTokenActionButton>
+    </ActionsContainer>
   );
 };
 

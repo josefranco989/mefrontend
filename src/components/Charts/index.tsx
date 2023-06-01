@@ -5,7 +5,7 @@ import { formatNumber, formatTickDate } from "utilities/helpers";
 import { SetStateAction } from "react";
 import moment from "moment";
 import { capitalize } from "lodash";
-import { useMediaQuery } from "@mui/material";
+import { useMediaQuery, Tooltip as MuiTooltip, IconButton } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import {
   Change,
@@ -16,6 +16,7 @@ import {
   TopSection,
   Value,
 } from "./styles";
+import { InfoOutlined } from "@mui/icons-material";
 
 type DataType = {
   change: number;
@@ -86,13 +87,11 @@ const StepLineChart = ({
               </DataValueSection>
               <DataLabel>
                 <div>{dataType.label}</div>
-                <img
-                  alt="Info"
-                  style={{ cursor: "pointer" }}
-                  data-tooltip-id="chart-information-tooltip"
-                  data-tooltip-content={dataType.tooltip}
-                  src={"/images/profile/info.svg"}
-                />
+                <MuiTooltip title={dataType.tooltip}>
+                  <IconButton sx={{ p: "0", ml: "6px" }}>
+                    <InfoOutlined fontSize="small" />
+                  </IconButton>
+                </MuiTooltip>
               </DataLabel>
             </div>
           ))}

@@ -94,11 +94,14 @@ export const getMetoken = async (
   );
 
   const ownerAddress = await getResolvedAddress(owner);
+  console.log("Before getOwnerMeToken");
   const metokenAddress = await registryContract.getOwnerMeToken(ownerAddress);
   if (metokenAddress === ADDRESS_ZERO) return null;
+  console.log("Before getMeTokenInfo");
   const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
 
   const hubId = Number(metokenDetails[1]);
+  console.log("Before getHubDetails");
   const hubDetails = await getHubDetails(provider);
   const tokenContract = new Contract(metokenAddress, tokenAbi, provider);
   const name = await tokenContract.name();
@@ -107,10 +110,14 @@ export const getMetoken = async (
   const balanceLocked = BigNumber.from(metokenDetails[3]);
 
   // FIXME: To check if holder
+  console.log("Before getBalance");
   const balance = holder ? await getBalance(provider, metokenAddress, holder) : "0";
 
+  console.log("Before totalSupply");
   const supply = await tokenContract.totalSupply();
+  console.log({ supply });
 
+  console.log("Before getCurveDetails");
   const curveDetails = await getCurveDetails(
     provider,
     process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
@@ -131,6 +138,7 @@ export const getMetoken = async (
   // TODO: Account for collateral USD value when collateral is not a stable coin
   // TODO: Figure out why we need to round to two decimal spots for metoken supply
 
+  console.log("Before calculateBurnedReturnByOwner 1");
   const sellableHoldingsUSD = !BigNumber.from(supply).isZero()
     ? BigNumber.from(
         await calculateBurnedReturnByOwner(
@@ -142,6 +150,8 @@ export const getMetoken = async (
         ),
       )
     : BigNumber.from("0");
+
+  console.log("Before calculateBurnedReturnByOwner 2");
   const spendableHoldingsUSD = !BigNumber.from(supply).isZero()
     ? BigNumber.from(
         await calculateBurnedReturnByOwner(
