@@ -79,116 +79,110 @@ export const getMetoken = async (
     RPC_URLS[Number(process.env.NEXT_PUBLIC_CHAIN_ID)],
   );
 
-  if (!process.env.NEXT_PUBLIC_DIAMOND_CONTRACT) return null;
+  try {
+    if (!process.env.NEXT_PUBLIC_DIAMOND_CONTRACT) return null;
 
-  const registryAbi = new utils.Interface([
-    "function foundry() public view returns(address)",
-    "function getOwnerMeToken(address) external view returns(address)",
-    `function getMeTokenInfo(address) external view returns(${METOKEN_INFO_RETURN.toString()})`,
-  ]);
-  const tokenAbi = new utils.Interface([
-    "function name() public view returns(string memory)",
-    "function symbol() public view returns(string memory)",
-    "function totalSupply() public view returns(uint256)",
-  ]);
-  const registryContract = new Contract(
-    process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
-    registryAbi,
-    provider,
-  );
+    const registryAbi = new utils.Interface([
+      "function foundry() public view returns(address)",
+      "function getOwnerMeToken(address) external view returns(address)",
+      `function getMeTokenInfo(address) external view returns(${METOKEN_INFO_RETURN.toString()})`,
+    ]);
+    const tokenAbi = new utils.Interface([
+      "function name() public view returns(string memory)",
+      "function symbol() public view returns(string memory)",
+      "function totalSupply() public view returns(uint256)",
+    ]);
+    const registryContract = new Contract(
+      process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
+      registryAbi,
+      provider,
+    );
 
-  const ownerAddress = await getResolvedAddress(owner);
-  console.log("Before getOwnerMeToken");
-  const metokenAddress = await registryContract.getOwnerMeToken(ownerAddress);
-  if (metokenAddress === ADDRESS_ZERO) return null;
-  console.log("Before getMeTokenInfo");
-  const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
+    const ownerAddress = await getResolvedAddress(owner);
+    const metokenAddress = await registryContract.getOwnerMeToken(ownerAddress);
+    if (metokenAddress === ADDRESS_ZERO) return null;
+    const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
 
-  const hubId = Number(metokenDetails[1]);
-  console.log("Before getHubDetails");
-  const hubDetails = await getHubDetails(provider);
-  const tokenContract = new Contract(metokenAddress, tokenAbi, provider);
-  const name = await tokenContract.name();
-  const symbol = await tokenContract.symbol();
-  const balancePooled = BigNumber.from(metokenDetails[2]);
-  const balanceLocked = BigNumber.from(metokenDetails[3]);
+    const hubId = Number(metokenDetails[1]);
+    const hubDetails = await getHubDetails(provider);
+    const tokenContract = new Contract(metokenAddress, tokenAbi, provider);
+    const name = await tokenContract.name();
+    const symbol = await tokenContract.symbol();
+    const balancePooled = BigNumber.from(metokenDetails[2]);
+    const balanceLocked = BigNumber.from(metokenDetails[3]);
 
-  // FIXME: To check if holder
-  console.log("Before getBalance");
-  const balance = holder ? await getBalance(provider, metokenAddress, holder) : "0";
+    // FIXME: To check if holder
+    const balance = holder ? await getBalance(provider, metokenAddress, holder) : "0";
 
-  console.log("Before totalSupply");
-  const supply = await tokenContract.totalSupply();
-  console.log({ supply });
+    const supply = await tokenContract.totalSupply();
+    const curveDetails = await getCurveDetails(
+      provider,
+      process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
+      hubId,
+    );
 
-  console.log("Before getCurveDetails");
-  const curveDetails = await getCurveDetails(
-    provider,
-    process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
-    hubId,
-  );
+    if (!curveDetails) return null;
+    const baseY = BigNumber.from(curveDetails[0]);
+    const reserveWeight = BigNumber.from(curveDetails[2]);
+    // const collateralRate = calculateCollateral(
+    //   balancePooled,
+    //   BigNumber.from('1'),
+    //   baseY,
+    //   utils.parseEther('1'),
+    //   reserveWeight,
+    //   BigNumber.from(supply),
+    // );
+    // TODO: Account for collateral USD value when collateral is not a stable coin
+    // TODO: Figure out why we need to round to two decimal spots for metoken supply
 
-  if (!curveDetails) return null;
-  const baseY = BigNumber.from(curveDetails[0]);
-  const reserveWeight = BigNumber.from(curveDetails[2]);
-  // const collateralRate = calculateCollateral(
-  //   balancePooled,
-  //   BigNumber.from('1'),
-  //   baseY,
-  //   utils.parseEther('1'),
-  //   reserveWeight,
-  //   BigNumber.from(supply),
-  // );
-  // TODO: Account for collateral USD value when collateral is not a stable coin
-  // TODO: Figure out why we need to round to two decimal spots for metoken supply
+    const sellableHoldingsUSD = !BigNumber.from(supply).isZero()
+      ? BigNumber.from(
+          await calculateBurnedReturnByOwner(
+            provider,
+            metokenAddress,
+            BigNumber.from(balance),
+            process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
+            holder || owner,
+          ),
+        )
+      : BigNumber.from("0");
 
-  console.log("Before calculateBurnedReturnByOwner 1");
-  const sellableHoldingsUSD = !BigNumber.from(supply).isZero()
-    ? BigNumber.from(
-        await calculateBurnedReturnByOwner(
-          provider,
-          metokenAddress,
-          BigNumber.from(balance),
-          process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
-          holder || owner,
-        ),
-      )
-    : BigNumber.from("0");
+    const spendableHoldingsUSD = !BigNumber.from(supply).isZero()
+      ? BigNumber.from(
+          await calculateBurnedReturnByOwner(
+            provider,
+            metokenAddress,
+            BigNumber.from(balance),
+            process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
+            owner,
+          ),
+        )
+      : BigNumber.from("0");
+    const tvl = balanceLocked.add(balancePooled);
 
-  console.log("Before calculateBurnedReturnByOwner 2");
-  const spendableHoldingsUSD = !BigNumber.from(supply).isZero()
-    ? BigNumber.from(
-        await calculateBurnedReturnByOwner(
-          provider,
-          metokenAddress,
-          BigNumber.from(balance),
-          process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
-          owner,
-        ),
-      )
-    : BigNumber.from("0");
-  const tvl = balanceLocked.add(balancePooled);
+    const metoken: IMetokenDetails = {
+      address: metokenAddress,
+      balance,
+      balanceLocked: balanceLocked.toString(),
+      balancePooled: balancePooled.toString(),
+      baseY: baseY.toString(),
+      // collateralRate,
+      hubId,
+      tokenName: name,
+      ownerAddress: owner,
+      refundRatio: hubDetails?.refundRatio.toString() || "0",
+      reserveWeight: reserveWeight.toString(),
+      sellableHoldingsUSD: sellableHoldingsUSD.toString(),
+      spendableHoldingsUSD: spendableHoldingsUSD.toString(),
+      supply,
+      symbol,
+      tvl: tvl.toString(),
+    };
 
-  const metoken: IMetokenDetails = {
-    address: metokenAddress,
-    balance,
-    balanceLocked: balanceLocked.toString(),
-    balancePooled: balancePooled.toString(),
-    baseY: baseY.toString(),
-    // collateralRate,
-    hubId,
-    tokenName: name,
-    ownerAddress: owner,
-    refundRatio: hubDetails?.refundRatio.toString() || "0",
-    reserveWeight: reserveWeight.toString(),
-    sellableHoldingsUSD: sellableHoldingsUSD.toString(),
-    spendableHoldingsUSD: spendableHoldingsUSD.toString(),
-    supply,
-    symbol,
-    tvl: tvl.toString(),
-  };
-
-  return metoken;
+    return metoken;
+  } catch (error) {
+    return null;
+  }
 };
 
 export const calculateBurnedReturnByOwner = async (
