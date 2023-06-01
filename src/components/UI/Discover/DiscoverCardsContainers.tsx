@@ -1,5 +1,6 @@
 import { styled } from "@mui/material/styles";
 import { Box, BoxProps, Card, CardProps, Typography, TypographyProps } from "@mui/material";
+import { breakpoints } from "styles/theme";
 
 export const DiscoverBox = styled(Box)<BoxProps>(({ theme }) => ({}));
 
@@ -24,10 +25,11 @@ export const DiscoverCards = styled(Card)<CardProps>(({ theme }) => ({
 
 export const DiscoverCardsBox = styled(Box)<BoxProps>(({ theme }) => ({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(275px, 1fr))",
+  gridTemplateColumns: "repeat(4, minmax(275px, 1fr))",
   gridGap: "1rem",
-  [`media(min-width: 839px)`]: {
-    justifyContent: "flex-start",
+  [`@media(max-width: 1550px)`]: {
+    flexDirection: "row",
+    gridTemplateColumns: "repeat(auto-fit, minmax(275px, 1fr))",
   },
 }));
 
