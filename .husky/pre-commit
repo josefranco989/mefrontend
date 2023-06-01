@@ -20,9 +20,9 @@ yarn check-lint || {
 
 echo 'Format and Type checks passed, creating build...'
 
-# yarn build || {
-#     echo '❌ Build failed, View the errors above to see why ❌'
-#     false;
-# }
+yarn build || {
+    echo '❌ Build failed, View the errors above to see why ❌'
+    false;
+}
 
 echo '✅ Build check passed, commiting code now.. ️‍🔥 ️‍🔥'
