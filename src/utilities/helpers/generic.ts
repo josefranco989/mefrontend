@@ -1,3 +1,11 @@
+import {
+  MILLISECONDS_DAY,
+  MILLISECONDS_HOUR,
+  MILLISECONDS_MINUTE,
+  MILLISECONDS_MONTH,
+  MILLISECONDS_YEAR,
+} from "utilities/constants";
+
 // Shortens the checksummed version of the input address to have 0x + 4 characters at start and end
 export function formatAddress(
   address: string | null | undefined,
@@ -100,4 +108,36 @@ export const calculatePercentageChange = (
     first = last > 1 ? 1 : 0.01;
   }
   return ((last - first) / first) * 100;
+};
+
+export const calculateElapsedTime = (timestamp: number): string => {
+  const formatTime = (
+    elapsed: number,
+    millis: number,
+  ): { formattedTime: number; singular: string } => {
+    const formattedTime = Math.round(elapsed / millis);
+    const singular = formattedTime === 1 ? "" : "s";
+    return { formattedTime, singular };
+  };
+
+  const elapsed = Date.now() - timestamp * 1000;
+  if (elapsed < MILLISECONDS_MINUTE) {
+    const { formattedTime, singular } = formatTime(elapsed, 1000);
+    return `${formattedTime} second${singular} ago`;
+  } else if (elapsed < MILLISECONDS_HOUR) {
+    const { formattedTime, singular } = formatTime(elapsed, MILLISECONDS_MINUTE);
+    return `${formattedTime} minute${singular} ago`;
+  } else if (elapsed < MILLISECONDS_DAY) {
+    const { formattedTime, singular } = formatTime(elapsed, MILLISECONDS_HOUR);
+    return `${formattedTime} hour${singular} ago`;
+  } else if (elapsed < MILLISECONDS_MONTH) {
+    const { formattedTime, singular } = formatTime(elapsed, MILLISECONDS_DAY);
+    return `${formattedTime} day${singular} ago`;
+  } else if (elapsed < MILLISECONDS_YEAR) {
+    const { formattedTime, singular } = formatTime(elapsed, MILLISECONDS_MONTH);
+    return `${formattedTime} month${singular} ago`;
+  } else {
+    const { formattedTime, singular } = formatTime(elapsed, MILLISECONDS_YEAR);
+    return `${formattedTime} year${singular} ago`;
+  }
 };

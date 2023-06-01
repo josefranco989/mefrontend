@@ -1,5 +1,3 @@
-import { BigNumber } from "ethers";
-
 export interface IMetokenDetails {
   address: string;
   balance: string;

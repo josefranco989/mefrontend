@@ -171,5 +171,5 @@ export type TokenTransaction = {
   collateralAmount?: string;
   metoken?: MeToken2;
   metokenAmount?: string;
-  timestamp?: Date;
+  timestamp?: number;
 };
