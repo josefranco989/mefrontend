@@ -12,6 +12,7 @@ import { WalletConnectButton } from "components/WalletButton";
 import MessagesIcon from "components/MessagesIcon";
 import SearchBox from "components/SearchBox";
 import { styled } from "@mui/material/styles";
+import Link from "next/link";
 
 const settings = ["Profile", "Account", "Dashboard", "Logout"];
 
@@ -45,11 +46,16 @@ function ResponsiveAppBar() {
   };
 
   return (
-    <MeTokensNavbar position="fixed" elevation={0} sx={{ zIndex: 999 }}>
-      <MeTokensNavbarContainer maxWidth="xl">
+    <MeTokensNavbar position="fixed" elevation={0} sx={{ zIndex: 999, padding: 0 }}>
+      <MeTokensNavbarContainer
+        maxWidth="xl"
+        style={{ paddingRight: "30px", paddingLeft: "10px", maxWidth: "100%" }}
+      >
         <Toolbar disableGutters sx={{ borderBottom: 1 }}>
           <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "flex" } }}>
-            <NavbarLogo />
+            <Link href="/discover">
+              <NavbarLogo />
+            </Link>
           </Box>
 
           <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>

@@ -1,12 +1,6 @@
 import { useState, useEffect } from "react";
 import MainLayout from "components/Layouts/MainLayout";
-import {
-  ComponentSection,
-  ComponentWrapper,
-  Content,
-  Heading,
-} from "components/UI/Settings/styles";
-
+import { Heading } from "components/UI/Settings/styles";
 import {
   Banner,
   Container,
@@ -16,8 +10,10 @@ import {
   InfoParagraph,
   Inputs,
   Section,
+  ComponentSection,
+  ComponentWrapper,
+  Content,
 } from "components/UI/CreateToken/styles";
-
 import SecondarySidebar from "components/UI/CreateToken/SecondarySidebar/SecondarySidebar";
 import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
@@ -261,6 +257,8 @@ const CreateToken = () => {
         metokenName: tokenName,
         metokenSymbol: tokenSymbol,
       };
+
+      console.log("> updating metoken with attrs: ", updateProfileArgs);
 
       const serverResponse = await updateProfile(updateProfileArgs);
 

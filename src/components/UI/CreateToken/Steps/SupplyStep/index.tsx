@@ -13,6 +13,13 @@ import {
 import { breakpoints } from "styles/theme";
 import Button from "components/Button";
 import TokenInput from "components/Input/TokenInput";
+import {
+  calculateAssetsReturned,
+  calculateMeTokensMinted,
+  parseCurrencyAsBigNumber,
+} from "utilities/helpers";
+import { BigNumber } from "ethers";
+import { ADDRESS_ZERO } from "web3/constants";
 
 interface SupplyStepInput {
   depositAmount: string;
@@ -34,6 +41,7 @@ const SupplyStep = ({
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   const [isInvesting, setIsInvesting] = useState(false);
+  const [targetMinted, setTargetMinted] = useState<BigNumber>();
 
   const handleCheckInvesting = () => {
     // Clean depositAmount value if user decides not to invest
@@ -43,6 +51,10 @@ const SupplyStep = ({
     } else {
       setIsInvesting(true);
     }
+  };
+
+  const handleChangeInputValue = async (newAmount: any) => {
+    console.log("Change Value: ", newAmount);
   };
 
   return (
@@ -88,8 +100,10 @@ const SupplyStep = ({
                 address={""}
                 balance={balance}
                 onChange={e => {
-                  if (!isNaN(Number(e.target.value)) && Number(e.target.value) >= 0)
+                  if (!isNaN(Number(e.target.value)) && Number(e.target.value) >= 0) {
                     setDepositAmount(e.target.value);
+                    handleChangeInputValue(e.target.value);
+                  }
                 }}
                 onMax={() => setDepositAmount(balance)}
                 isCollateral={true}
