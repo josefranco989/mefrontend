@@ -24,6 +24,7 @@ import { IOrbisProfile } from "utilities/types";
 import { formatCurrency, getOrbisProfileByAddress } from "utilities/helpers";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
+import { CommunitySection } from "components/UI/Profile/CommunitySection";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
@@ -102,6 +103,7 @@ const Profile = (props: ProfileProps) => {
               ]}
             />
           </ChartSection>
+          <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
         </ProfilePageContainerLeft>
         <ProfilePageContainerRight>
           {sm && meToken && (

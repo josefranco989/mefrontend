@@ -1,32 +1,30 @@
-import Table from "components/Table";
-import { ACTIVITY_COLUMNS, HOLDER_COLUMNS, TABLE_FILTERS } from "./data";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { usePaginatedTransactions } from "hooks/useTransactions";
-import { BigNumber, providers } from "ethers";
-import { IMetokenDetails } from "utilities/types/metoken";
-import { RPC_URLS } from "web3/constants";
-import { getHubDetails } from "web3/hub";
-import { getMetoken } from "web3/metoken";
-import * as Styled from "./styles";
+import { FC, useEffect, useMemo, useState } from "react";
 import { Box, CircularProgress, useMediaQuery } from "@mui/material";
+import { useInView } from "react-intersection-observer";
+import Table from "components/Table";
+import theme from "styles/theme/theme";
+import { usePaginatedTransactions } from "hooks/useTransactions";
+import { useHoldingState } from "hooks/useHoldingState";
+import { IMetokenDetails } from "utilities/types/metoken";
 import { breakpoints } from "styles/theme";
 import { ShouldRender } from "components/ShoulRender";
-import theme from "styles/theme/theme";
 import { Dropdown } from "components/Dropdown";
-import { useHoldingState } from "hooks/useHoldingState";
-import { formatCurrency } from "utilities/helpers";
-import { useInView } from "react-intersection-observer";
+import { ACTIVITY_COLUMNS, HOLDER_COLUMNS, TABLE_FILTERS } from "./data";
+import * as Styled from "./styles";
 
-const provider = new providers.JsonRpcProvider(RPC_URLS[Number(process.env.NEXT_PUBLIC_CHAIN_ID)]);
+interface CommunitySectionProps {
+  ownerAddress: string;
+  metoken: IMetokenDetails | null;
+  tokenPrice: number;
+}
 
-export const CommunitySection = () => {
-  // Transactions
+export const CommunitySection: FC<CommunitySectionProps> = ({
+  ownerAddress,
+  metoken,
+  tokenPrice,
+}) => {
   const [skipTransactions, setSkipTransactions] = useState(0);
   const [fetchedTransactions, setFetchedTransaction] = useState<any>([]);
-  // const fetchedOnce = useRef(false);
-  // const stopFetching = useRef(false);
-  const [loadingToken, setLoadingToken] = useState(false);
-  const [metoken, setMetoken] = useState<IMetokenDetails | null>(null);
   const [tableFilter, setTableFilter] = useState(TABLE_FILTERS[0]);
   const { transactions, fetching: fetchingTransaction } = usePaginatedTransactions(
     0,
@@ -36,13 +34,10 @@ export const CommunitySection = () => {
   );
   const { holdingState, fetching: fetchingHoldingState } = useHoldingState(
     0,
-    "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
+    ownerAddress,
     metoken,
   );
   const { ref, inView } = useInView();
-  // const [hub, setHub] = useState<HubDetails | undefined>(undefined);
-
-  // console.log({ fetchingTransaction, skipTransactions });
 
   useEffect(() => {
     if (fetchingTransaction) return;
@@ -50,52 +45,11 @@ export const CommunitySection = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView]);
 
-  // console.log(fetchedTransactions.length);
-
   useEffect(() => {
-    console.log("Running");
     if (fetchingTransaction) return;
     setFetchedTransaction([...fetchedTransactions, ...transactions]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [transactions]);
-
-  useEffect(() => {
-    (async () => {
-      // TODO: Get information from subgraph
-      setLoadingToken(true);
-      const token = await getMetoken(
-        "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
-        "0x791deaa46a54ab16939b889c74e4cccbb4ab095d",
-      );
-      setLoadingToken(false);
-      setMetoken(token);
-      if (!token) return;
-      // TODO: Get information from subgraph
-      // const details = await getHubDetails(provider);
-      // if (details) setHub(details);
-      // const thresholdRes = await getTokenThreshold(id);
-      // if (thresholdRes.status === 404) {
-      //   setTokenThreshold("0");
-      // } else {
-      //   const { message_token_threshold } = await thresholdRes.json();
-      //   setTokenThreshold(message_token_threshold);
-      // }
-    })();
-  }, [provider]);
-
-  const [tokenPrice, tvl] = useMemo(() => {
-    if (!metoken) return [0, 0];
-    const { symbol, balancePooled, balanceLocked, supply } = metoken;
-
-    const numBalancePooled = formatCurrency(balancePooled, symbol);
-    const numSupply = formatCurrency(supply, symbol);
-    const tokenPrice = Number(numBalancePooled) / 0.5 / Number(numSupply);
-
-    const tvl = BigNumber.from(balancePooled).add(BigNumber.from(balanceLocked));
-    const formattedTvl = formatCurrency(tvl.toString(), symbol);
-
-    return [tokenPrice, formattedTvl];
-  }, [metoken]);
 
   const filteredTransactions = useMemo(() => {
     return fetchedTransactions.filter(
@@ -118,7 +72,10 @@ export const CommunitySection = () => {
 
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const TABLE_VIEWS = ["Activity", `Holders (${newHoldingState.length ?? 0})`];
+  const TABLE_VIEWS = [
+    "Activity",
+    newHoldingState.length === 0 ? "Holders" : `Holders (${newHoldingState.length})`,
+  ];
   const [tableView, setTableView] = useState(TABLE_VIEWS[0]);
 
   return (
@@ -180,13 +137,36 @@ export const CommunitySection = () => {
         <Table columns={ACTIVITY_COLUMNS} rows={filteredTransactions} />
         <div ref={ref}></div>
         {fetchingTransaction && (
-          <Box sx={{ display: "flex" }}>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              pt: 6,
+              pl: 6,
+              pr: 6,
+            }}
+          >
             <CircularProgress sx={{ color: theme.palette.glass400 }} />
           </Box>
         )}
       </ShouldRender>
       <ShouldRender condition={tableView !== "Activity"}>
         <Table columns={HOLDER_COLUMNS} rows={newHoldingState} />
+        {fetchingHoldingState && (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              pt: 6,
+              pl: 6,
+              pr: 6,
+            }}
+          >
+            <CircularProgress sx={{ color: theme.palette.glass400 }} />
+          </Box>
+        )}
       </ShouldRender>
     </Styled.CommunityWrapper>
   );

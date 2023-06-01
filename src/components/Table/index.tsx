@@ -1,61 +1,10 @@
 import { useEffect, useState } from "react";
-// import { useOutsideAlerter } from "hooks/useOutsideAlerter";
 import { PaginationControls } from "./components/PaginationControls";
 import TableRow from "./components/TableRow";
 import { IRow, ITable } from "./components/types";
 import { Typography } from "@mui/material";
 import theme from "styles/theme/theme";
 import * as Styled from "./styles";
-
-// const useStyles = createUseStyles((theme: MeTokensTheme) => ({
-//   header: {
-//     background: theme.color.glass100,
-//     width: '100%',
-//     '& th': {
-//       ...theme.typography.ui.text6,
-//       color: theme.color.glass600,
-//       paddingBlock: '21px',
-//     },
-//   },
-//   menu: {
-//     background: '#FFFFFF',
-//     boxShadow: '1px 4px 10px rgba(0, 0, 0, 0.15)',
-//     borderRadius: '4px',
-//     color: '#000',
-//     cursor: 'default',
-//     padding: '16px',
-//     position: 'absolute',
-//     right: 0,
-//     top: 20,
-//     '& div': {
-//       cursor: 'pointer',
-//       margin: '4px 0',
-//     },
-//   },
-//   table: {
-//     borderCollapse: 'collapse',
-//     width: '1000px',
-//   },
-//   tableContainer: {
-//     overflowX: 'auto',
-//     width: '100vw',
-//   },
-//   timeframe: {
-//     alignItems: 'center',
-//     cursor: 'pointer',
-//     display: 'flex',
-//     marginLeft: '5px',
-//     position: 'relative',
-//   },
-//   [`@media(min-width: ${Breakpoints.sm}px)`]: {
-//     table: {
-//       width: '100%',
-//     },
-//     tableContainer: {
-//       width: '100%',
-//     },
-//   },
-// }));
 
 const Table: React.FC<ITable> = ({
   columns,
@@ -65,7 +14,6 @@ const Table: React.FC<ITable> = ({
   timeframes,
   setTimeframe,
 }) => {
-  // const styles = useStyles();
   const [currentPage, setCurrentPage] = useState<number>(1);
   // const [showMenu, setShowMenu] = useState(false);
   const [totalPages, setTotalPages] = useState<number>(1);
@@ -103,12 +51,6 @@ const Table: React.FC<ITable> = ({
   const onSelectPage = (index: number) => {
     setCurrentPage(index);
   };
-
-  // const handleTimeframe = (frame: string) => {
-  //   if (!setTimeframe) return;
-  //   setShowMenu(false);
-  //   setTimeframe(frame);
-  // };
 
   return (
     <Styled.TableContainer>

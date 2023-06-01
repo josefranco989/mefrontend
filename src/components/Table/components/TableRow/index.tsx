@@ -122,7 +122,7 @@ const RowContent: React.FC<IRowContent> = ({ column, row, showActions }) => {
   }
   const val = row[column.field];
   return (
-    <Styled.RowText variant="ui_sm" style={{ ...column.style }}>
+    <Styled.RowText variant="ui_xs" style={{ ...column.style }}>
       {typeof val === "number" ? `$${formatNumber(val)}` : val}
     </Styled.RowText>
   );
