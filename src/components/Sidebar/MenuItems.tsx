@@ -17,8 +17,6 @@ const MenuItems = () => {
 
   const router = useRouter();
 
-  console.log("FROM SIDEBAR: ", metoken, address);
-
   const navItems = useMemo(() => {
     const filterNavItems = (item: INavItem) => {
       if (item.withAuth && !isConnected) return false;

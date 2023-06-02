@@ -228,3 +228,28 @@ export const calculateRequiredCollateral = (
 
   return requiredCollateral;
 };
+
+export const spendRate = (
+  balanceLocked: number,
+  balancePooled: number,
+  baseX: number,
+  baseY: number,
+  holdings: number,
+  reserveWeight: number,
+  supply: number,
+): number => {
+  const targetSupply = supply - holdings;
+  const tP = targetPrice(baseX, baseY, reserveWeight, targetSupply);
+  return balancePooled - targetSupply * tP * reserveWeight + balanceLocked * (holdings / supply);
+};
+
+// TODO: All token calculations should use BigNumber or string, not number
+const targetPrice = (
+  baseX: number,
+  baseY: number,
+  reserveWeight: number,
+  targetSupply: number,
+): number => {
+  const exp = 1 / reserveWeight - 1;
+  return (baseY / baseX ** exp) * targetSupply ** exp;
+};

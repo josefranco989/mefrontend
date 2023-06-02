@@ -9,6 +9,12 @@ export const fetchUsers = async (first: number, skip: number) => {
   return response.data;
 };
 
+export const getUsers = async (users: string[]): Promise<Response> => {
+  const usersString = users.join(",");
+  const response = await axiosClient.get(`users/?users=${usersString}`);
+  return response.data;
+};
+
 export const uploadImage = async (files: FileList | File[]) => {
   const filesArr: (string | Blob)[] = Array.from(files);
   const formData = new FormData();
