@@ -37,7 +37,7 @@ type StepLineChartProps = {
   setTimeframe: React.Dispatch<SetStateAction<string>>;
   timeframe: string;
   timeframes: string[];
-  // width?: number;
+  width?: number;
   xKey: string;
   yKey: string;
 };
@@ -47,6 +47,7 @@ const StepLineChart = ({
   firstLoadData,
   metoken,
   height,
+  width,
   xKey,
   yKey,
   dataTypes,
@@ -149,43 +150,50 @@ const StepLineChart = ({
         )}
       </TopSection>
 
-      <AutoSizer>
-        {({ width }) => (
-          <LineChart
-            data={data}
-            height={height}
-            margin={{ left: 8 }}
-            style={{ opacity: 1 }}
-            width={width}
-          >
-            <CartesianGrid stroke={theme.palette.glass200} />
-            <Line type="step" dataKey={yKey} dot={false} stroke={theme.palette.electric400} />
-            <Tooltip content={<CustomTooltip />} />
-            <XAxis
-              dataKey={xKey}
-              minTickGap={50}
-              stroke={theme.palette.glass600}
-              style={{
-                ...theme.typography.ui_xs,
-                color: theme.palette.glass600,
-              }}
-              tickFormatter={val => formatTickDate(val, timeframe)}
-              tickLine={false}
-            />
-            <YAxis
-              dataKey={yKey}
-              stroke={theme.palette.glass600}
-              style={{
-                ...theme.typography.ui_xs,
-                color: theme.palette.glass600,
-              }}
-              tickFormatter={val => `$${formatNumber(val)}`}
-              tickLine={false}
-              width={yAxisMargin}
-            />
-          </LineChart>
-        )}
-      </AutoSizer>
+      <div
+        style={{
+          height: `${height}px`,
+          width: width ? `${width}px` : "100%",
+        }}
+      >
+        <AutoSizer>
+          {({ width }) => (
+            <LineChart
+              data={data}
+              height={height}
+              margin={{ left: 8 }}
+              style={{ opacity: 1 }}
+              width={width}
+            >
+              <CartesianGrid stroke={theme.palette.glass200} />
+              <Line type="step" dataKey={yKey} dot={false} stroke={theme.palette.electric400} />
+              <Tooltip content={<CustomTooltip />} />
+              <XAxis
+                dataKey={xKey}
+                minTickGap={50}
+                stroke={theme.palette.glass600}
+                style={{
+                  ...theme.typography.ui_xs,
+                  color: theme.palette.glass600,
+                }}
+                tickFormatter={val => formatTickDate(val, timeframe)}
+                tickLine={false}
+              />
+              <YAxis
+                dataKey={yKey}
+                stroke={theme.palette.glass600}
+                style={{
+                  ...theme.typography.ui_xs,
+                  color: theme.palette.glass600,
+                }}
+                tickFormatter={val => `$${formatNumber(val)}`}
+                tickLine={false}
+                width={yAxisMargin}
+              />
+            </LineChart>
+          )}
+        </AutoSizer>
+      </div>
 
       {!sm && (
         <TimeFrames>
