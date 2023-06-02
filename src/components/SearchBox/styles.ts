@@ -1,0 +1,70 @@
+import { TextField, TextFieldProps, Typography, TypographyProps, styled } from "@mui/material";
+import { Breakpoints } from "styles/theme/breakpoints";
+
+export const SearchTextField = styled(TextField)<TextFieldProps>(() => ({
+  marginRight: 32,
+  border: "none",
+  minWidth: 500,
+  fontWeight: 400,
+  fontSize: "16px",
+  lineHeight: "24px",
+}));
+
+export const SearchResults = styled("div")(({ theme }) => ({
+  maxHeight: "250px",
+  overflowY: "auto",
+  width: "calc(100% * 1.5)",
+  "& > div": {
+    borderBottom: `1px solid ${theme.palette.glass300}`,
+  },
+  "& > div:last-of-type": {
+    borderBottom: "none",
+  },
+  [`@media(min-width: ${Breakpoints.sm}px)`]: {
+    width: "100%",
+  },
+}));
+
+export const SearchResult = styled("div")(({ theme }) => ({
+  alignItems: "center",
+  cursor: "pointer",
+  display: "flex",
+  justifyContent: "space-between",
+  padding: "16px",
+  width: "100%",
+}));
+
+export const ResultLeft = styled("div")(({ theme }) => ({
+  alignItems: "center",
+  display: "flex",
+  gap: "8px",
+  width: "30%",
+}));
+
+export const SearchKey = styled(Typography)<TypographyProps>(({ theme }) => ({
+  color: theme.palette.glass900,
+}));
+
+export const Symbol = styled(Typography)<TypographyProps>(({ theme }) => ({
+  color: theme.palette.glass600,
+  marginTop: "4px",
+}));
+
+export const TvlContainer = styled("div")(({ theme }) => ({
+  display: "flex",
+  gap: "4px",
+}));
+
+export const Tvl = styled(Typography)<TypographyProps>(({ theme }) => ({
+  color: theme.palette.glass600,
+  marginTop: "4px",
+}));
+
+interface TvlChangeProps {
+  positive: boolean;
+}
+
+export const TvlChange = styled(Typography)<TvlChangeProps>(({ theme, positive }) => ({
+  color: positive ? theme.palette.green400 : theme.palette.red400,
+  marginTop: "4px",
+}));

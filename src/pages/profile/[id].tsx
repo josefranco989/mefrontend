@@ -78,35 +78,6 @@ const Profile = (props: ProfileProps) => {
           )}
           <Divider style={{ marginBlock: "52px 40px" }} />
           <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
-          {/* <div>
-            <ChartSection>
-              <StepLineChart
-                firstLoadData={data.candles}
-                metoken={meToken}
-                height={250}
-                xKey="date"
-                yKey="tvl"
-                setTimeframe={setTimeframe}
-                timeframe={timeframe}
-                timeframes={TIMEFRAMES}
-                dataTypes={[
-                  {
-                    change: data.latestState?.tvl?.change,
-                    label: "Total Value Locked (TVL)",
-                    tooltip: "The total amount of collateral backing the meToken",
-                    value: tvl,
-                  },
-                  {
-                    change: data.latestState?.currentRate?.change,
-                    label: "Token Price",
-                    tooltip: "The current price of a meToken",
-                    value: tokenPrice,
-                  },
-                ]}
-              />
-            </ChartSection>
-          </div> */}
-
           <ChartSection>
             <StepLineChart
               firstLoadData={data.candles}
@@ -133,12 +104,8 @@ const Profile = (props: ProfileProps) => {
               ]}
             />
           </ChartSection>
-
           <Divider style={{ marginBlock: "52px 40px" }} />
-
-          <div>
-            <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
-          </div>
+          <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
         </ProfilePageContainerLeft>
         <ProfilePageContainerRight>
           {sm && meToken && (
