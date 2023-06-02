@@ -79,7 +79,8 @@ const Profile = (props: ProfileProps) => {
           <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
           <ChartSection>
             <StepLineChart
-              data={data.candles}
+              firstLoadData={data.candles}
+              metoken={meToken}
               height={250}
               xKey="date"
               yKey="tvl"
@@ -144,7 +145,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   const refresh = 0;
   const limit = 1000;
-  const timeframe = "1W";
+  const timeframe = TIMEFRAMES[1];
 
   const hasMigrated = await getMigrationStatus(id);
 
@@ -162,6 +163,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
     timeframe,
     metoken: parsedMeToken,
   });
+
   const parsedData = JSON.parse(JSON.stringify(data));
 
   return {
