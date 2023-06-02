@@ -109,12 +109,8 @@ const Profile = (props: ProfileProps) => {
               ]}
             />
           </ChartSection>
-
           <Divider style={{ marginBlock: "52px 40px" }} />
-
-          <div>
-            <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
-          </div>
+          <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
         </ProfilePageContainerLeft>
         <ProfilePageContainerRight>
           {sm && meToken && (

@@ -1,4 +1,4 @@
-import { BigNumber, Contract, Signer, providers, utils } from "ethers";
+import { BigNumber, Contract, providers, utils } from "ethers";
 import { IPFS_GATEWAY } from "utilities/constants/web3";
 import { RPC_URLS } from "web3/constants";
 
@@ -6,6 +6,7 @@ const DIAMOND_CONTRACT = process.env.NEXT_PUBLIC_DIAMOND_CONTRACT;
 
 export const parseIpfsImage = (src: string): string => {
   if (!src) return "";
+  if (src.includes("https")) return src;
   const isIpfs = src.startsWith("ipfs://");
   if (!isIpfs) return src;
   const CID = src.split("ipfs://")[1];

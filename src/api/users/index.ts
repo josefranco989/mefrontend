@@ -111,3 +111,8 @@ export const getPublicProfile = async (address: string) => {
   const response = await axiosClient.get<IOrbisProfile>(`/user/public-profile/${address}`);
   return response.data;
 };
+
+export const getSearchResults = async (query: string) => {
+  const response = await axiosClient.get<IUser[]>(`/user/search?item=${query}`);
+  return response.data;
+};

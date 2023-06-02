@@ -1,30 +1,67 @@
-import TextField, { TextFieldProps } from "@mui/material/TextField";
-import { styled } from "@mui/material/styles";
 import InputAdornment from "@mui/material/InputAdornment";
 import SearchIcon from "@mui/icons-material/Search";
-
-const SearchTextField = styled(TextField)<TextFieldProps>(({ theme }) => ({
-  marginRight: 32,
-  border: "none",
-  minWidth: 500,
-  fontWeight: 400,
-  fontSize: "16px",
-  lineHeight: "24px",
-}));
+import Avatar from "components/Avatar";
+import { useState } from "react";
+import { useRouter } from "next/router";
+import { ProfileLocation } from "Locations";
+import { formatAddress, formatNumber, parseIpfsImage } from "utilities/helpers";
+import { useDebounce } from "hooks/useDebounce";
+import { useSearchResults } from "hooks/useSearchResults";
+import * as Styled from "./styles";
 
 export default function SearchBox() {
+  const [searchItem, setSearchItem] = useState("");
+  const debouncedSearchItem = useDebounce(searchItem, 500);
+  const { searchResults, loading } = useSearchResults(debouncedSearchItem);
+  const router = useRouter();
+
   return (
-    <SearchTextField
-      variant="standard"
-      placeholder="Search by meToken, username, ENS, address, or skill..."
-      InputProps={{
-        disableUnderline: true,
-        startAdornment: (
-          <InputAdornment position="start">
-            <SearchIcon />
-          </InputAdornment>
-        ),
-      }}
-    />
+    <>
+      <Styled.SearchTextField
+        variant="standard"
+        value={searchItem}
+        onChange={e => setSearchItem(e.target.value)}
+        placeholder="Search by meToken, username, ENS, address, or skill..."
+        InputProps={{
+          disableUnderline: true,
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon />
+            </InputAdornment>
+          ),
+        }}
+      />
+      <Styled.SearchResults>
+        {searchResults.map(user => {
+          return (
+            <Styled.SearchResult
+              key={user.address}
+              onClick={() => router.push(ProfileLocation(user.address))}
+            >
+              <Styled.ResultLeft>
+                <Avatar
+                  address={user.address}
+                  height={40}
+                  width={40}
+                  image={parseIpfsImage(user.image)}
+                />
+                {/* <div> */}
+                <Styled.SearchKey variant="ui_text5">
+                  {user.username || formatAddress(user.address, "")}
+                </Styled.SearchKey>
+                <Styled.Symbol variant="ui_sm">${user.symbol}</Styled.Symbol>
+                {/* </div> */}
+              </Styled.ResultLeft>
+              <Styled.TvlContainer>
+                <Styled.Tvl variant="ui_text5">${formatNumber(user.tvl)}</Styled.Tvl>
+                <Styled.TvlChange positive={user.tvlChange >= 0}>
+                  {user.tvlChange >= 0 ? "+" : "-"} {formatNumber(user.tvlChange)}%
+                </Styled.TvlChange>
+              </Styled.TvlContainer>
+            </Styled.SearchResult>
+          );
+        })}
+      </Styled.SearchResults>
+    </>
   );
 }

@@ -16,6 +16,7 @@ import {
   formatCurrency,
   formatNumber,
   parseCurrencyAsBigNumber,
+  parseIpfsImage,
 } from "utilities/helpers";
 import { useAuth } from "contexts/Auth";
 import Button from "components/Button";
@@ -296,7 +297,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           onMax={handleOnMax}
           isCollateral={isSourceDai}
           symbol={sourceToken.symbol}
-          tokenImage={sourceToken.image}
+          tokenImage={parseIpfsImage(sourceToken.image)}
           style={{ borderBottom: "none", borderRadius: "12px 12px 0px 0px" }}
           value={sourceInput}
           disabled={false}
@@ -307,7 +308,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           onChange={e => handleTargetInput(e.target.value)}
           isCollateral={isSourceDai}
           symbol={targetToken.symbol}
-          tokenImage={targetToken.image}
+          tokenImage={parseIpfsImage(targetToken.image)}
           style={{ borderRadius: "0px 0px 12px 12px" }}
           value={targetInput}
           disabled={false}
