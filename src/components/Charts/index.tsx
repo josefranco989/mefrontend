@@ -1,3 +1,4 @@
+import { useEffect, useState, useMemo } from "react";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import AutoSizer from "react-virtualized-auto-sizer";
 import theme from "styles/theme/theme";
@@ -17,6 +18,7 @@ import {
   Value,
 } from "./styles";
 import { InfoOutlined } from "@mui/icons-material";
+import { fetchTokenHistory } from "hooks/useTokenHistory";
 
 type DataType = {
   change: number;
@@ -27,9 +29,10 @@ type DataType = {
 
 type StepLineChartProps = {
   // TODO: Add type for data
-  data: any[] | undefined;
+  firstLoadData: any[] | undefined;
   dataTypes: DataType[];
   height?: number;
+  metoken: any;
   // loading: boolean;
   setTimeframe: React.Dispatch<SetStateAction<string>>;
   timeframe: string;
@@ -40,7 +43,9 @@ type StepLineChartProps = {
 };
 
 const StepLineChart = ({
-  data,
+  // data,
+  firstLoadData,
+  metoken,
   height,
   xKey,
   yKey,
@@ -50,6 +55,35 @@ const StepLineChart = ({
   setTimeframe,
 }: StepLineChartProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<any>(firstLoadData);
+
+  const yAxisMargin = useMemo(() => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    if (ctx) {
+      ctx.font = '12px "Manrope"';
+    }
+    return (
+      data?.reduce((max: number, entry: any) => {
+        const width = ctx?.measureText(`$${formatNumber(entry[yKey])}`).width ?? 0;
+        return width > max ? width : max;
+      }, 0) + 18
+    );
+  }, [data, yKey]);
+
+  const handleChangeTimeframe = async (frame: string) => {
+    setLoading(true);
+    setTimeframe(frame);
+    const { data, error } = await fetchTokenHistory({
+      refresh: 0,
+      limit: 1000,
+      timeframe: frame,
+      metoken,
+    });
+    setData(data?.candles);
+    setLoading(false);
+  };
 
   const CustomTooltip = (props: {
     payload?: { payload?: { [key: string]: number } }[];
@@ -102,7 +136,7 @@ const StepLineChart = ({
             {timeframes.map((frame, i) => (
               <div
                 key={`${frame}-${i}`}
-                onClick={() => setTimeframe(frame)}
+                onClick={() => handleChangeTimeframe(frame)}
                 style={{
                   ...(frame === timeframe ? theme.typography.ui_text6 : theme.typography.ui_sm),
                   color: frame === timeframe ? theme.palette.glass900 : theme.palette.glass400,
@@ -147,7 +181,7 @@ const StepLineChart = ({
               }}
               tickFormatter={val => `$${formatNumber(val)}`}
               tickLine={false}
-              width={0}
+              width={yAxisMargin}
             />
           </LineChart>
         )}
