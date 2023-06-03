@@ -41,18 +41,23 @@ export const ResultLeft = styled("div")(({ theme }) => ({
   width: "30%",
 }));
 
+export const TvlContainer = styled("div")(({ theme }) => ({
+  display: "flex",
+  gap: "4px",
+}));
+
 export const SearchKey = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.glass900,
+}));
+
+export const StatusText = styled(Typography)<TypographyProps>(({ theme }) => ({
+  color: theme.palette.glass400,
+  padding: "16px 24px",
 }));
 
 export const Symbol = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.glass600,
   marginTop: "4px",
-}));
-
-export const TvlContainer = styled("div")(({ theme }) => ({
-  display: "flex",
-  gap: "4px",
 }));
 
 export const Tvl = styled(Typography)<TypographyProps>(({ theme }) => ({

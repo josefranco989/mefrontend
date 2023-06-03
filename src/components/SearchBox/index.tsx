@@ -7,6 +7,8 @@ import { ProfileLocation } from "Locations";
 import { formatAddress, formatNumber, parseIpfsImage } from "utilities/helpers";
 import { useDebounce } from "hooks/useDebounce";
 import { useSearchResults } from "hooks/useSearchResults";
+import { ShouldRender } from "components/ShoulRender";
+import { Spinner } from "components/Spinner";
 import * as Styled from "./styles";
 
 export default function SearchBox() {
@@ -45,12 +47,10 @@ export default function SearchBox() {
                   width={40}
                   image={parseIpfsImage(user.image)}
                 />
-                {/* <div> */}
                 <Styled.SearchKey variant="ui_text5">
                   {user.username || formatAddress(user.address, "")}
                 </Styled.SearchKey>
                 <Styled.Symbol variant="ui_sm">${user.symbol}</Styled.Symbol>
-                {/* </div> */}
               </Styled.ResultLeft>
               <Styled.TvlContainer>
                 <Styled.Tvl variant="ui_text5">${formatNumber(user.tvl)}</Styled.Tvl>
@@ -62,6 +62,14 @@ export default function SearchBox() {
           );
         })}
       </Styled.SearchResults>
+      <ShouldRender condition={loading}>
+        <Spinner />
+      </ShouldRender>
+      <ShouldRender
+        condition={searchResults.length === 0 && debouncedSearchItem !== "" && !loading}
+      >
+        <Styled.StatusText>No results</Styled.StatusText>
+      </ShouldRender>
     </>
   );
 }

@@ -10,6 +10,7 @@ import { breakpoints } from "styles/theme";
 import { ShouldRender } from "components/ShoulRender";
 import { Dropdown } from "components/Dropdown";
 import { ACTIVITY_COLUMNS, HOLDER_COLUMNS, TABLE_FILTERS } from "./data";
+import { Spinner } from "components/Spinner";
 import * as Styled from "./styles";
 
 interface CommunitySectionProps {
@@ -153,20 +154,7 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
       </ShouldRender>
       <ShouldRender condition={tableView !== "Activity"}>
         <Table columns={HOLDER_COLUMNS} rows={newHoldingState} />
-        {fetchingHoldingState && (
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              pt: 6,
-              pl: 6,
-              pr: 6,
-            }}
-          >
-            <CircularProgress sx={{ color: theme.palette.glass400 }} />
-          </Box>
-        )}
+        {fetchingHoldingState && <Spinner />}
       </ShouldRender>
     </Styled.CommunityWrapper>
   );
