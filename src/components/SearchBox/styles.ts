@@ -1,6 +1,16 @@
 import { TextField, TextFieldProps, Typography, TypographyProps, styled } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 
+export const SearchContainer = styled("div")(({ theme }) => ({
+  marginRight: "auto",
+  position: "relative",
+  width: "100%",
+  [`@media(min-width: ${Breakpoints.sm}px)`]: {
+    paddingLeft: "142px",
+    width: "50%",
+  },
+}));
+
 export const SearchTextField = styled(TextField)<TextFieldProps>(() => ({
   marginRight: 32,
   border: "none",
@@ -8,6 +18,21 @@ export const SearchTextField = styled(TextField)<TextFieldProps>(() => ({
   fontWeight: 400,
   fontSize: "16px",
   lineHeight: "24px",
+  zIndex: 999,
+}));
+
+export const SearchMenu = styled("div")(({ theme }) => ({
+  background: theme.palette.glass0,
+  boxShadow: "0px 0px .1px black",
+  marginLeft: "-16px",
+  overflowX: "auto",
+  position: "absolute",
+  top: "53.5px",
+  width: "100vw",
+  zIndex: 100,
+  [`@media(min-width: ${Breakpoints.sm}px)`]: {
+    width: "100%",
+  },
 }));
 
 export const SearchResults = styled("div")(({ theme }) => ({
