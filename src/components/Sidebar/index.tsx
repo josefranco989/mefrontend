@@ -27,7 +27,7 @@ export default function Sidebar(props: Props) {
 
   return (
     <>
-      <MeTokensAppBar />
+      {/* <MeTokensAppBar /> */}
 
       <Box
         sx={{

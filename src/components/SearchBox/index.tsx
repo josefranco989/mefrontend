@@ -18,7 +18,7 @@ export default function SearchBox() {
   const router = useRouter();
 
   return (
-    <>
+    <Styled.SearchContainer>
       <Styled.SearchTextField
         variant="standard"
         value={searchItem}
@@ -33,43 +33,46 @@ export default function SearchBox() {
           ),
         }}
       />
-      <Styled.SearchResults>
-        {searchResults.map(user => {
-          return (
-            <Styled.SearchResult
-              key={user.address}
-              onClick={() => router.push(ProfileLocation(user.address))}
-            >
-              <Styled.ResultLeft>
-                <Avatar
-                  address={user.address}
-                  height={40}
-                  width={40}
-                  image={parseIpfsImage(user.image)}
-                />
-                <Styled.SearchKey variant="ui_text5">
-                  {user.username || formatAddress(user.address, "")}
-                </Styled.SearchKey>
-                <Styled.Symbol variant="ui_sm">${user.symbol}</Styled.Symbol>
-              </Styled.ResultLeft>
-              <Styled.TvlContainer>
-                <Styled.Tvl variant="ui_text5">${formatNumber(user.tvl)}</Styled.Tvl>
-                <Styled.TvlChange positive={user.tvlChange >= 0}>
-                  {user.tvlChange >= 0 ? "+" : "-"} {formatNumber(user.tvlChange)}%
-                </Styled.TvlChange>
-              </Styled.TvlContainer>
-            </Styled.SearchResult>
-          );
-        })}
-      </Styled.SearchResults>
-      <ShouldRender condition={loading}>
-        <Spinner />
-      </ShouldRender>
-      <ShouldRender
-        condition={searchResults.length === 0 && debouncedSearchItem !== "" && !loading}
-      >
-        <Styled.StatusText>No results</Styled.StatusText>
-      </ShouldRender>
-    </>
+      <Styled.SearchMenu>
+        <Styled.SearchResults>
+          {searchResults.map(user => {
+            return (
+              <Styled.SearchResult
+                key={user.address}
+                onClick={() => router.push(ProfileLocation(user.address))}
+              >
+                <Styled.ResultLeft>
+                  <Avatar
+                    address={user.address}
+                    height={40}
+                    width={40}
+                    image={parseIpfsImage(user.image)}
+                  />
+                  <Styled.SearchKey variant="ui_text5">
+                    {user.username || formatAddress(user.address, "")}
+                  </Styled.SearchKey>
+                  <Styled.Symbol variant="ui_sm">${user.symbol}</Styled.Symbol>
+                </Styled.ResultLeft>
+                <Styled.TvlContainer>
+                  <Styled.Tvl variant="ui_text5">${formatNumber(user.tvl)}</Styled.Tvl>
+                  <Styled.TvlChange positive={user.tvlChange >= 0}>
+                    {user.tvlChange >= 0 ? "+" : "-"} {formatNumber(user.tvlChange)}%
+                  </Styled.TvlChange>
+                </Styled.TvlContainer>
+              </Styled.SearchResult>
+            );
+          })}
+        </Styled.SearchResults>
+
+        <ShouldRender condition={loading}>
+          <Spinner />
+        </ShouldRender>
+        <ShouldRender
+          condition={searchResults.length === 0 && debouncedSearchItem !== "" && !loading}
+        >
+          <Styled.StatusText>No results</Styled.StatusText>
+        </ShouldRender>
+      </Styled.SearchMenu>
+    </Styled.SearchContainer>
   );
 }
