@@ -32,8 +32,7 @@ type StepLineChartProps = {
   firstLoadData: any[] | undefined;
   dataTypes: DataType[];
   height?: number;
-  metoken: any;
-  // loading: boolean;
+  metoken?: any;
   setTimeframe: React.Dispatch<SetStateAction<string>>;
   timeframe: string;
   timeframes: string[];
