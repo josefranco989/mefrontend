@@ -1,5 +1,6 @@
 import { INavItem } from "utilities/types";
 import * as Locations from "utilities/constants/locations";
+import { MeToken } from "web3/types";
 
 export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
   return [
@@ -13,6 +14,7 @@ export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
     {
       name: "Create",
       location: Locations.CreateTokenLocation,
+      withAuth: false,
       withMeToken: false,
     },
     {
@@ -30,6 +32,8 @@ export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
     {
       name: "Docs",
       location: "NA",
+      withMeToken: false,
+      withAuth: false,
     },
   ];
 };

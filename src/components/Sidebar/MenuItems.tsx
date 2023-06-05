@@ -20,7 +20,8 @@ const MenuItems = () => {
   const navItems = useMemo(() => {
     const filterNavItems = (item: INavItem) => {
       if (item.withAuth && !isConnected) return false;
-      else if (item.withMeToken && metoken === undefined) return false;
+      else if (item.withMeToken === true && metoken === undefined) return false;
+      else if (item.withMeToken === false && metoken) return false;
       else return true;
     };
 
