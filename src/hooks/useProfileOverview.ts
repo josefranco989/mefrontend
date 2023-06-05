@@ -58,12 +58,14 @@ export const useProfileOverview = (
         token?.address || ADDRESS_ZERO,
         1,
       );
+
       // TODO: Add types to return
       // If user exists then parse necessary data
       if (profile.user) {
         const metoken = parseMetokenData(profile.user?.metoken, profile.before);
         const owners = await parseTokenOwners(profile.user?.holdings);
         // TODO: Add type
+
         let holdings = profile.user?.holdings
           ? await Promise.all(
               // TODO: Add type
@@ -186,6 +188,6 @@ const parseTokenOwners = async (holdings: any) => {
   // TODO: Add type
   const ownerAddresses = holdings.map((holding: any) => holding.token.owner.id);
   const res = await getUsers(ownerAddresses);
-  const data = await res.json();
-  return data.users;
+  // const data = await res.json();
+  return res.users;
 };
