@@ -1,13 +1,8 @@
-import { fetchUsers, getPublicProfile } from "api/users";
-import { CeramicProfile } from "contexts/Orbis/types";
+import { fetchUsers } from "api/users";
 import { getMetokens } from "graphql/getMetokens";
 import { getOrbisProfileByAddress } from "utilities/helpers";
-import { getSelfIdProfile } from "utilities/helpers/selfId";
 import { IOrbisProfile } from "utilities/types";
-import { SelfIdProfile } from "utils/selfId";
-// import { useHistory } from 'react-router';
 import { MeTokenCardNew } from "utils/types";
-// import { calculatePercentageChange } from 'utils/utils';
 import { MeToken2 } from "web3/types";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
@@ -35,11 +30,8 @@ export const fetchDiscoverMeTokens = async ({
       const { address, attributes } = current;
       if (attributes.hasMigrated) {
         const prof = await getOrbisProfileByAddress(address);
-        if (prof) _profs.push(prof);
-      } else {
-        const prof = await getPublicProfile(address);
-        if (prof) _profs.push(prof);
-      }
+        if (prof) _profs.push({ ...prof, address });
+      } else _profs.push(current.publicProfile);
       return _profs;
     }, Promise.resolve([]));
 
