@@ -340,7 +340,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           style={{
             width: "100%",
             marginTop: "24px",
-            backgroundColor: theme.palette.glass400,
+            backgroundColor: theme.palette.glass700,
             color: "white",
           }}
         />

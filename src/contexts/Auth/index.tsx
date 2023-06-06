@@ -91,14 +91,14 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         setFollowers(_followers);
         setFollowings(_followings);
         setHasMigrated(!!_hasMigrated);
-        setIsConnected(true);
       }
+      setIsConnected(true);
       setLoading(false);
     } catch (error) {
       console.log("There was an error: ", error);
       disconnectWallet();
-      setLoading(false);
       setIsConnected(false);
+      setLoading(false);
     }
   };
 
@@ -133,7 +133,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   };
 
   useEffect(() => {
-    if (!walletConencted || !address) return;
+    if (!walletConencted || !address || loading) return;
     (async () => {
       setLoading(true);
       try {
