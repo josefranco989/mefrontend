@@ -25,10 +25,12 @@ export type XmtpContextType = {
   client: Client | undefined;
   conversations: Conversation[];
   loadingConversations: boolean;
-  initXmtp: (passedWallet: Signer) => Promise<void>;
+  // FIXME: Fix Types
+  initXmtp: (passedWallet: any) => Promise<void>;
   getMessages: (peerAddress: string) => Message[];
   dispatchMessages?: Dispatch<MessageStoreEvent>;
-  connectXmtp: (wallet: Signer) => void;
+  // FIXME: Fix Types
+  connectXmtp: (wallet: any) => void;
   disconnectXmtp: () => void;
 };
 
@@ -93,9 +95,10 @@ export const XmtpProvider: FC<XmtpProviderProps> = ({ children }) => {
 
   const initXmtp = useCallback(async (passedWallet: Signer) => {
     type XMTPEnvironments = "dev" | "production";
-    const environment = process.env.REACT_APP_XMTP_ENV as XMTPEnvironments;
+    const environment = process.env.NEXT_PUBLIC_XMTP_ENV as XMTPEnvironments;
     try {
       // eslint-disable-next-line
+      console.log("initializing XMTP");
       const clnt = await Client.create(passedWallet as any, {
         env: environment,
       });
@@ -107,6 +110,7 @@ export const XmtpProvider: FC<XmtpProviderProps> = ({ children }) => {
   }, []);
 
   useEffect(() => {
+    console.log("Inside First useEffect <<<>>>", wallet);
     if (!wallet) return;
     initXmtp(wallet);
   }, [wallet, initXmtp]);
