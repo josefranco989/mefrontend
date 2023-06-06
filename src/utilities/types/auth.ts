@@ -1,9 +1,9 @@
 import { IMetokenConfig } from "./metoken";
 
 export enum IRole {
-  ADMIN,
-  USER,
-  GUEST,
+  ADMIN = "ADMIN",
+  USER = "USER",
+  GUEST = "GUEST",
 }
 
 export interface IPublicProfile {

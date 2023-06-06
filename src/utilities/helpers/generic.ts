@@ -141,3 +141,8 @@ export const calculateElapsedTime = (timestamp: number): string => {
     return `${formattedTime} year${singular} ago`;
   }
 };
+
+// eslint-disable-next-line
+export const arrayEquals = (arr1: any[], arr2: any[]): boolean => {
+  return JSON.stringify(arr1) === JSON.stringify(arr2);
+};
