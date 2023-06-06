@@ -17,6 +17,7 @@ export const PriorityUsersComponent = () => {
   const [newOrderOwners, setNewOrderOwners] = useState<IUser[]>([]);
   const [adding, setAdding] = useState(false);
   const [removing, setRemoving] = useState(false);
+  const [reordering, setReordering] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setPriorityAddress(e.target.value);
@@ -68,14 +69,21 @@ export const PriorityUsersComponent = () => {
   };
 
   const handleChangeOrder = async () => {
-    const newList = newOrderOwners.reduce<IUser[]>((acc, item, index) => {
-      if (priorityOwners[index]?.address === item.address) return acc;
-      item.priorityRank = priorityOwners.length - index;
-      acc.push(item);
-      return acc;
-    }, []);
-    await reOrderPriorityOwner(newList);
-    update();
+    try {
+      setReordering(true);
+      const newList = newOrderOwners.reduce<IUser[]>((acc, item, index) => {
+        if (priorityOwners[index]?.address === item.address) return acc;
+        item.priorityRank = priorityOwners.length - index;
+        acc.push(item);
+        return acc;
+      }, []);
+      await reOrderPriorityOwner(newList);
+      update();
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setReordering(false);
+    }
   };
 
   return (
@@ -137,7 +145,9 @@ export const PriorityUsersComponent = () => {
         <Spinner />
       </ShouldRender>
       {!arrayEquals(newOrderOwners, priorityOwners) && (
-        <Button onClick={handleChangeOrder}>Change order</Button>
+        <Button onClick={handleChangeOrder} loading={reordering}>
+          {reordering ? "Reordering" : "Change order"}
+        </Button>
       )}
     </Styled.PriorityUsersWrapper>
   );

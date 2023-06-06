@@ -11,6 +11,8 @@ import * as Styled from "./styles";
 export const AdminComponent = () => {
   const [adminAddress, setAdminAddress] = useState("");
   const { adminList, loading, update } = useAdminList();
+  const [addingAdmin, setAddingAdmin] = useState(false);
+  const [removingAdmin, setRemovingAdmin] = useState(false);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAdminAddress(e.target.value);
@@ -18,24 +20,30 @@ export const AdminComponent = () => {
 
   const handleAddAdmin = async () => {
     try {
+      setAddingAdmin(true);
       const addedAdmin = await addAdmin(adminAddress);
       if (addedAdmin) toast.info("Admin added successfully.");
       else toast.info("Could not add admin.");
+      update();
     } catch (error: any) {
       toast.warn(error.response.data.message);
+    } finally {
+      setAddingAdmin(false);
     }
-    update();
   };
 
   const handleDeleteAdmin = async (address: string) => {
     try {
+      setRemovingAdmin(true);
       const deletedAdmin = await deleteAdmin(address);
       if (deletedAdmin) toast.info("Admin removed successfully.");
       else toast.info("Could not remove admin.");
+      update();
     } catch (error: any) {
       toast.warn(error.response.data.message);
+    } finally {
+      setRemovingAdmin(false);
     }
-    update();
   };
 
   return (
@@ -48,7 +56,9 @@ export const AdminComponent = () => {
           placeholder="Admin's Address"
           onChange={handleInputChange}
         />
-        <Button onClick={handleAddAdmin}>Add</Button>
+        <Button onClick={handleAddAdmin} loading={addingAdmin}>
+          {addingAdmin ? "Adding" : "Add"}
+        </Button>
       </Styled.InterfacePill>
       <Styled.PillsContainer>
         {adminList.map((admin, index) => (
@@ -57,7 +67,9 @@ export const AdminComponent = () => {
               <Styled.PillText>{admin.publicProfile.username}</Styled.PillText>
               <Styled.PillText>{getShortenedAddress(admin.address)}</Styled.PillText>
             </div>
-            <Button onClick={() => handleDeleteAdmin(admin.address)}>Remove</Button>
+            <Button onClick={() => handleDeleteAdmin(admin.address)} loading={removingAdmin}>
+              {removingAdmin ? "Removing" : "Remove"}
+            </Button>
           </Styled.Pill>
         ))}
         <ShouldRender condition={loading}>
