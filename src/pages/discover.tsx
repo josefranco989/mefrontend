@@ -1,4 +1,4 @@
-import { Button, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 // DiscoverCards
 // ... Containers
 import {
@@ -14,7 +14,6 @@ import { DiscoverCardContentTopLeft } from "components/UI/Discover/DiscoverCardC
 import { DiscoverCardDescriptionText } from "components/UI/Discover/DiscoverCardDescriptionText";
 import { DiscoverCardCategoryChip } from "components/UI/Discover/DiscoverCardCategoryChip";
 // TestData
-import meTokens from "../components/discoverPageTokens.json";
 import MainLayout from "components/Layouts/MainLayout";
 // Utils
 import { ProfileLocation } from "Locations";
