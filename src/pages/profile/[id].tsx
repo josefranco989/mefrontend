@@ -1,100 +1,188 @@
+import { useMemo, useState } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
-import { styled } from "@mui/material/styles";
 import { breakpoints } from "styles/theme";
+import {
+  ProfilePageContainer,
+  ProfilePageContainerLeft,
+  ProfilePageContainerRight,
+  ProfilePageTokenSwapContainer,
+  ChartSection,
+} from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
-import TokenSwap from "components/TokenSwap";
-import { useMediaQuery } from "@mui/material";
-import ProfileSkeleton from "components/UI/Profile/ProfileSkeleton";
-// Test Data
-import selfIdProfile from "../../components/selfIdProfile.json";
-import metoken from "../../components/profileMeToken.json";
+import { TokenSwap } from "components/TokenSwap";
+import { Divider, useMediaQuery } from "@mui/material";
+import { fetchTokenHistory } from "hooks/useTokenHistory";
+import { getMetoken } from "web3/metoken";
+import dynamic from "next/dynamic";
+import ServicesComponent from "components/UI/Profile/ServicesSection";
+import { GetStaticPaths, GetStaticProps } from "next/types";
+import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
+import { getMetokens } from "graphql/getMetokens";
+import { MeToken2 } from "web3/types";
+import { IOrbisProfile } from "utilities/types";
+import { formatCurrency, getOrbisProfileByAddress } from "utilities/helpers";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { BigNumber } from "ethers";
+import { CommunitySection } from "components/UI/Profile/CommunitySection";
+import ProfileLayout from "components/Layouts/ProfileLayout";
 
-const ProfilePageContainer = styled("div")(({ theme }) => ({
-  alignItems: "flex-start",
-  display: "flex",
-  flexDirection: "column",
-  gap: "64px",
-  marginBottom: "40px",
-  [`@media(min-width: ${breakpoints.sm}px)`]: {
-    flexDirection: "row",
-    marginTop: "40px",
-  },
-}));
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
-const ProfilePageContainerLeft = styled("div")(({ theme }) => ({
-  width: "100%",
-  [`@media (min-width: ${breakpoints.sm}px)`]: {
-    width: "95%",
-  },
-  [`@media (min-width: ${breakpoints.lg}px)`]: {
-    width: "60%",
-  },
-}));
+const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
+  ssr: false,
+});
 
-const ProfilePageContainerRight = styled("div")(({ theme }) => ({
-  display: "none",
-  [`@media (min-width: ${breakpoints.sm}px)`]: {
-    display: "initial",
-    position: "sticky",
-    top: "120px",
-  },
-}));
+const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
 
-const ProfilePageTokenSwapContainer = styled("div")(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column-reverse",
-  gap: "40px",
-  marginBlock: "40px",
-  paddingInline: "16px",
-  width: "100%",
-  [`@media(min-width: ${breakpoints.sm}px)`]: {
-    flexDirection: "column",
-    gap: "24px",
-    margin: "0",
-    paddingInline: "0px",
-    width: "373px",
-  },
-}));
+interface ProfileProps {
+  meToken: IMetokenDetails | null;
+  data: any;
+  error: string;
+  profile: IOrbisProfile | null;
+}
 
-const Profile = () => {
+const Profile = (props: ProfileProps) => {
   const router = useRouter();
-  const { id } = router.query;
-
-  const isConnecting = false;
-  const isLoadingProfile = false;
-
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+  const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
+
+  const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
+
+  const { meToken, data, profile } = props;
+
+  const [tokenPrice, tvl] = useMemo(() => {
+    if (!meToken) return [0, 0];
+    const { symbol, balancePooled, balanceLocked, supply } = meToken;
+
+    const numBalancePooled = formatCurrency(balancePooled, symbol);
+    const numSupply = formatCurrency(supply, symbol);
+    const tokenPrice = Number(numBalancePooled) / 0.5 / Number(numSupply);
+
+    const tvl = BigNumber.from(balancePooled).add(BigNumber.from(balanceLocked));
+    const formattedTvl = formatCurrency(tvl.toString(), symbol);
+
+    return [tokenPrice, Number(formattedTvl)];
+  }, [meToken]);
+
+  if (!id) return;
 
   return (
     <MainLayout>
-      {!isConnecting && !isLoadingProfile ? (
-        <ProfilePageContainer>
-          <ProfilePageContainerLeft>
-            {/* <ProfileContainer
-              token={metoken}
-              profile={selfIdProfile}
-            /> */}
-            {!sm && (
-              <ProfilePageTokenSwapContainer>
-                <TokenSwap />
-              </ProfilePageTokenSwapContainer>
-            )}
-          </ProfilePageContainerLeft>
+      <ProfilePageContainer>
+        <ProfilePageContainerLeft>
+          <ProfileContainer token={meToken} profile={profile} id={id} />
 
-          <ProfilePageContainerRight>
-            {sm && (
-              <ProfilePageTokenSwapContainer>
-                <TokenSwap />
-              </ProfilePageTokenSwapContainer>
-            )}
-          </ProfilePageContainerRight>
-        </ProfilePageContainer>
-      ) : (
-        <ProfileSkeleton />
-      )}
+          {!sm && meToken && (
+            <ProfilePageTokenSwapContainer>
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
+            </ProfilePageTokenSwapContainer>
+          )}
+
+          <Divider style={{ marginBlock: "52px 40px" }} />
+
+          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
+
+          <ChartSection>
+            <StepLineChart
+              firstLoadData={data.candles}
+              metoken={meToken}
+              height={250}
+              xKey="date"
+              yKey="tvl"
+              setTimeframe={setTimeframe}
+              timeframe={timeframe}
+              timeframes={TIMEFRAMES}
+              dataTypes={[
+                {
+                  change: data.latestState?.tvl?.change,
+                  label: "Total Value Locked (TVL)",
+                  tooltip: "The total amount of collateral backing the meToken",
+                  value: tvl,
+                },
+                {
+                  change: data.latestState?.currentRate?.change,
+                  label: "Token Price",
+                  tooltip: "The current price of a meToken",
+                  value: tokenPrice,
+                },
+              ]}
+            />
+          </ChartSection>
+          <Divider style={{ marginBlock: "52px 40px" }} />
+          <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
+        </ProfilePageContainerLeft>
+        <ProfilePageContainerRight>
+          {sm && meToken && (
+            <ProfilePageTokenSwapContainer>
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
+            </ProfilePageTokenSwapContainer>
+          )}
+        </ProfilePageContainerRight>
+      </ProfilePageContainer>
     </MainLayout>
   );
+};
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const meTokensList = await fetchUsers(500, 0);
+  const ownerAddresses = meTokensList.map(user => user.address || "");
+
+  const subgraphTokens = await getMetokens(+chainId, 1000, "WEEK", ownerAddresses);
+  const subgraphTokenMap = new Map<string, MeToken2>(
+    subgraphTokens.meTokens.map(token => [token.owner.id, token]),
+  );
+
+  const parsedPaths = meTokensList.reduce<{ params: { id: string } }[]>((acc, curr) => {
+    const subgraphToken = subgraphTokenMap.get(curr.address || "");
+    if (!subgraphToken) return acc;
+    return [...acc, { params: { id: curr.address.toLowerCase() } }];
+  }, []);
+
+  return {
+    paths: parsedPaths,
+    fallback: true, // false or "blocking"
+  };
+};
+
+export const getStaticProps: GetStaticProps = async ({ params }) => {
+  const id = params?.id as string;
+
+  const meToken = await getMetoken(id);
+  const parsedMeToken = JSON.parse(JSON.stringify(meToken));
+
+  const refresh = 0;
+  const limit = 1000;
+  const timeframe = TIMEFRAMES[1];
+
+  const hasMigrated = await getMigrationStatus(id);
+
+  let profile: IOrbisProfile | undefined;
+
+  if (hasMigrated) {
+    profile = await getOrbisProfileByAddress(id);
+  } else {
+    profile = await getPublicProfile(id);
+  }
+
+  const { data, error } = await fetchTokenHistory({
+    refresh,
+    limit,
+    timeframe,
+    metoken: parsedMeToken,
+  });
+
+  const parsedData = JSON.parse(JSON.stringify(data));
+
+  return {
+    props: {
+      meToken: parsedMeToken,
+      data: parsedData,
+      error: error,
+      profile: profile || null,
+      revalidate: 300,
+    },
+  };
 };
 
 export default Profile;

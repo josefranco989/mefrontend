@@ -1,15 +1,11 @@
 import { Orbis } from "@orbisclub/orbis-sdk";
 import { useWallet } from "hooks/useWallet";
 import { ReactNode, createContext, useCallback, useContext, useEffect, useState } from "react";
-// import {
-//   getMigrationStatus,
-//   getOrbisDidByAddress,
-//   setMigrationStatus as setMigrationStatusApi,
-//   updateUserProfileInDb,
-// } from "utilities/helpers";
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
 
 import { IOrbisContext, IOrbisFollowers, IOrbisFollowing } from "./types";
+import { getMigrationStatus, setUserAttribute } from "api/users";
+import { getOrbisDidByAddress } from "utilities/helpers";
 
 export const OrbisContext = createContext<IOrbisContext>({
   connect: async () => undefined,
@@ -99,7 +95,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
 
   const updateOrbisPorifle = useCallback(
     async (newProfile: IOrbisProfile) => {
-      if (!isConnected || !address) return false;
+      if (!isConnected) return false;
       try {
         setIsUpdating(true);
         const updateResponse = await orbis.updateProfile(newProfile);
@@ -112,12 +108,12 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
           return false;
         }
         setProfile(newProfile);
-        // if (!migrationStatus) {
-        //   const status = await setMigrationStatusApi();
-        //   setMigrationStatus(status);
-        // } else {
-        //   await updateUserProfileInDb(newProfile);
-        // }
+        if (!migrationStatus) {
+          const status = await setUserAttribute<boolean>("hasMigrated", true);
+          setMigrationStatus(status);
+        } else {
+          // await updateUserProfileInDb(newProfile);
+        }
         setIsUpdating(false);
         return true;
       } catch (error) {
@@ -132,7 +128,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       }
     },
     // eslint-disable-next-line
-    [migrationStatus, address],
+    [migrationStatus],
   );
 
   // Gets did of the user being followed
@@ -149,7 +145,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       }
       return success;
     },
-    [userDid],
+    [userDid, isConnected],
   );
 
   // Gets did of the user being unfollowed
@@ -166,25 +162,23 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       }
       return status;
     },
-    [userDid],
+    [userDid, isConnected],
   );
 
   useEffect(() => {
     if (!address || !walletConnected) return;
     const load = async () => {
-      // const status = await getMigrationStatus(address);
-      // if (status) {
-      // await connect();
-      //   const did = await getOrbisDidByAddress(address);
-      //   setUserDid(did);
-      //   const { data: following, status: followingStatus } =
-      //     await orbis.getProfileFollowing(did);
-      //   const { data: followers, status: followersStatus } =
-      //     await orbis.getProfileFollowers(did);
-      //   if (followingStatus === 200) setFollowings(following);
-      //   if (followersStatus === 200) setFollowers(followers);
-      // }
-      // setMigrationStatus(status);
+      await connect();
+      const status = await getMigrationStatus(address);
+      setMigrationStatus(status);
+      if (!status) return;
+      await connect();
+      const did = await getOrbisDidByAddress(address);
+      setUserDid(did);
+      const { data: following, status: followingStatus } = await orbis.getProfileFollowing(did);
+      const { data: followers, status: followersStatus } = await orbis.getProfileFollowers(did);
+      if (followingStatus === 200) setFollowings(following);
+      if (followersStatus === 200) setFollowers(followers);
     };
     load();
     // eslint-disable-next-line

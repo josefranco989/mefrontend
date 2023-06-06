@@ -67,7 +67,7 @@ export const Footer = () => {
           <Typography
             key={text}
             onClick={() => action()}
-            variant="sm"
+            variant="ui_sm"
             color="glass0"
             sx={{ cursor: "pointer" }}
           >
@@ -75,7 +75,7 @@ export const Footer = () => {
           </Typography>
         ))}
       </FooterLinks>
-      <Typography variant="xs" color="glass400">
+      <Typography variant="ui_xs" color="glass400">
         Copyright meTokens Inc. 2022
       </Typography>
     </FooterWrapper>

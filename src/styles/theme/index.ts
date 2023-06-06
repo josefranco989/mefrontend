@@ -52,13 +52,13 @@ type ColorVariant =
   | "white";
 
 type TypographyVariant =
-  | "text1"
-  | "text2"
-  | "text3"
-  | "text4"
-  | "text5"
-  | "text6"
-  | "base"
+  | "ui_text1"
+  | "ui_text2"
+  | "ui_text3"
+  | "ui_text4"
+  | "ui_text5"
+  | "ui_text6"
+  | "ui_base"
   | "sm"
   | "xs";
 
@@ -118,49 +118,49 @@ export const color: ColorVariantMap = {
 };
 
 export const paragraph: TypographyVariantMap = {
-  text1: {
+  ui_text1: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "64px",
     fontWeight: 500,
     lineHeight: "140%",
   },
-  text2: {
+  ui_text2: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "40px",
     fontWeight: 500,
     lineHeight: "140%",
   },
-  text3: {
+  ui_text3: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "24px",
     fontWeight: 500,
     lineHeight: "140%",
   },
-  text4: {
+  ui_text4: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "20px",
     fontWeight: 600,
     lineHeight: "140%",
   },
-  text5: {
+  ui_text5: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "16px",
     fontWeight: 600,
     lineHeight: "20px",
   },
-  text6: {
+  ui_text6: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "14px",
     fontWeight: 600,
     lineHeight: "140%",
   },
-  base: {
+  ui_base: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "16px",
@@ -184,49 +184,49 @@ export const paragraph: TypographyVariantMap = {
 };
 
 export const ui: TypographyVariantMap = {
-  text1: {
+  ui_text1: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "64px",
     fontWeight: 500,
     lineHeight: "100%",
   },
-  text2: {
+  ui_text2: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "40px",
     fontWeight: 500,
     lineHeight: "100%",
   },
-  text3: {
+  ui_text3: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "24px",
     fontWeight: 500,
     lineHeight: "100%",
   },
-  text4: {
+  ui_text4: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "20px",
     fontWeight: 600,
     lineHeight: "100%",
   },
-  text5: {
+  ui_text5: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "16px",
     fontWeight: 600,
     lineHeight: "100%",
   },
-  text6: {
+  ui_text6: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "14px",
     fontWeight: 600,
     lineHeight: "100%",
   },
-  base: {
+  ui_base: {
     fontFamily: "Manrope",
     fontStyle: "normal",
     fontSize: "16px",

@@ -23,7 +23,7 @@ export const DiscoverCardCategoryChip = ({ categories }: DiscoverCardCategoryTex
   return (
     <DiscoverCardCategoriesContainer>
       {categories.map((category: string, i: number) => (
-        <DiscoverCardCategoryText key={i} variant="xs">
+        <DiscoverCardCategoryText key={i} variant="ui_xs">
           {category}
         </DiscoverCardCategoryText>
       ))}

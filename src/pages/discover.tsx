@@ -1,4 +1,4 @@
-import { Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 // DiscoverCards
 // ... Containers
 import {
@@ -57,13 +57,13 @@ const Discover = (props: DiscoverPageProps) => {
             <header>
               <DiscoverBoxHeader>
                 <section>
-                  <Typography variant="text2">
+                  <Typography variant="p_text2">
                     {"Discover tokenized builders & creators"}
                   </Typography>
                 </section>
                 <br />
                 <section>
-                  <Typography variant="sm" sx={{ fontSize: "1em" }}>
+                  <Typography variant="ui_sm" sx={{ fontSize: "1em" }}>
                     Browse a list of builders & creators who have issued their own personal token.
                     Personal tokens can be used to pay builders & creators for their work, or to
                     gain special access to their inbox and calendar.
@@ -75,16 +75,8 @@ const Discover = (props: DiscoverPageProps) => {
             <section>
               <DiscoverCardsBox>
                 {tokens.map((token: MeTokenCardNew, index: number) => {
-                  const {
-                    id,
-                    ownerAddress,
-                    ownerName,
-                    description,
-                    tags,
-                    metoken,
-                    image,
-                    background,
-                  } = token;
+                  const { id, ownerAddress, ownerName, description, tags, metoken, pfp, cover } =
+                    token;
 
                   const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
 
@@ -94,11 +86,11 @@ const Discover = (props: DiscoverPageProps) => {
                         key={`${id}-${index}`}
                         onClick={() => Router.push(ProfileLocation(ownerAddress))}
                       >
-                        <DiscoverCardBanner background={background} index={index}>
+                        <DiscoverCardBanner cover={cover} index={index}>
                           <Avatar
                             address={ownerAddress}
                             height={78}
-                            image={image?.original?.src || ""}
+                            image={pfp}
                             style={CARD_PROFILE_IMAGE_STYLES}
                             width={78}
                           />
@@ -134,7 +126,7 @@ const Discover = (props: DiscoverPageProps) => {
 };
 
 export async function getStaticProps() {
-  const first = 12;
+  const first = 500;
   const skip = 0;
   const timeframe = "WEEK";
 
@@ -149,7 +141,7 @@ export async function getStaticProps() {
       tokens: formattedTokens,
       error: error,
     },
-    revalidate: 60,
+    revalidate: 300,
   };
 }
 

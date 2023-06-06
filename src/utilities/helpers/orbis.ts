@@ -7,6 +7,7 @@ import { Orbis } from "@orbisclub/orbis-sdk";
 import { IOrbisProfile } from "utilities/types/orbis";
 import { providers } from "ethers";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
+import { getMigrationStatus as getMigrationStatusApi } from "api/users";
 
 const orbis = new Orbis();
 
@@ -90,6 +91,11 @@ export const connectOrbis = async (
 //   const result = await response.json();
 //   return result.success === true;
 // };
+
+export const getMigrationStatus = async (address: string): Promise<boolean> => {
+  const migrationStatus = await getMigrationStatusApi(address);
+  return migrationStatus;
+};
 
 // export const getMigrationStatus = async (address: string): Promise<boolean> => {
 //   const response = await getUserAttribute(address, 'hasMigrated');

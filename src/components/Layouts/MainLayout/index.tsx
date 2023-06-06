@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import Sidebar from "components/Sidebar";
+import MeTokensAppBar from "components/Navbar/index";
 
 const Breakpoints = {
   xs: 320,
@@ -17,6 +18,7 @@ const Container = styled("div")(({ theme }) => ({
 const Content = styled("div")(({ theme }) => ({
   minHeight: "calc(100vh - 378px)",
   padding: "80px 16px 320px 16px",
+  // padding: "80px 0px 320px 0px",
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     marginLeft: "235px",
     padding: "100px 32px 120px 32px",
@@ -27,6 +29,7 @@ const Content = styled("div")(({ theme }) => ({
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
     <Container>
+      <MeTokensAppBar />
       <Sidebar />
       <Content>{children}</Content>
     </Container>

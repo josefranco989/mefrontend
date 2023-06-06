@@ -81,7 +81,7 @@ const ProfileSkeleton = () => {
         <Divider />
         <Chart />
         <Divider />
-        <Typography variant="text3" color="glass800">
+        <Typography variant="ui_text3" color="glass800">
           {"Community"}
         </Typography>
         <Divider style={{ marginBlock: "24px" }} />

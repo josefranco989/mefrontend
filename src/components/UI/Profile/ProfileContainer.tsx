@@ -9,15 +9,32 @@ import ProfileActions from "./ProfileActions";
 import { SelfIdProfile } from "utils/selfId";
 import { CeramicProfile } from "contexts/Ceramic/types";
 import { MeToken } from "web3/types";
+//
+import { formatCurrency, getShortenedAddress, parseIpfsImage } from "utilities/helpers";
+import { PROFILE_BANNERS } from "utilities/constants/banners";
+import { ADDRESS_ZERO } from "web3/constants";
+import { IOrbisProfile } from "utilities/types";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { SendFundsModal } from "components/SendFundsModal";
+import { useEffect, useRef, useState } from "react";
+import { useWallet } from "hooks/useWallet";
+import { useMetokenContract } from "hooks/contracts/useMetokenContract";
+import { getTransactionUrl } from "web3/helpers";
+import { createSpendTransaction } from "api/transactions";
+import { completeTransaction } from "api/transactions";
+import { useXmtp } from "contexts/Xmtp";
+import ProfileSocialDetails from "./ProfileSocialDetails";
+
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
 interface ProfileHeaderProps {
-  profile: SelfIdProfile | CeramicProfile | undefined | null;
+  profile?: IOrbisProfile | null;
   // refresh: () => void;
   // socialLinks: Record<'github' | 'twitter', string | null>;
   // showHolders: () => void;
   // showHoldings: () => void;
-  token: MeToken | null;
-  // id: string;
+  token: IMetokenDetails | null;
+  id: string;
   // threshold?: string;
   // updateMeTokenState: () => Promise<void>;
 }
@@ -90,55 +107,197 @@ const TokenSymbol = styled(Typography)<TypographyProps>(({ theme }) => ({
   },
 }));
 
-const ProfileContainer = ({ profile, token }: ProfileHeaderProps) => {
+const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
+  const [balance, setBalance] = useState("0");
+  const [payment, setPayment] = useState("");
+  const [paymentDescription, setPaymentDescription] = useState("");
+  const [paymentTx, setPaymentTx] = useState("");
+  const [fundsModalStatus, setFundsModalStatus] = useState("");
+  const [modalMessage, setModalMessage] = useState("");
+
+  const [ensName, setEnsName] = useState<string | null>(null);
+
+  const { transfer, balanceOf } = useMetokenContract(token?.address || ADDRESS_ZERO);
+
+  const askedOnce = useRef(false);
+  const { address, provider, signer } = useWallet();
+  const { connected, connectXmtp, initXmtp } = useXmtp();
+
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  console.log(sm);
+  const onSendMeToken = async () => {
+    if (!(address && chainId && provider && token)) return;
+    try {
+      setModalMessage("Sending tokens");
+      const tx = await transfer(id, payment, token.symbol);
+
+      if (!tx) {
+        // toast.error("Error sending meToken");
+        return;
+      }
+      setPaymentTx(tx.hash);
+      setPaymentTx(getTransactionUrl(Number(chainId), tx.hash));
+
+      const dbTx = await createSpendTransaction({
+        from: address,
+        to: token.ownerAddress,
+        hash: tx.hash,
+      });
+      await tx.wait(2);
+
+      if (!dbTx) {
+        // eslint-disable-next-line no-console
+        console.error("Failed to email meToken owner");
+      }
+
+      const { status } = await tx.wait();
+
+      if (dbTx) {
+        const success = await completeTransaction({ hash: dbTx.hash });
+        if (!success) {
+          // eslint-disable-next-line no-console
+          console.error("Failed to email meToken owner");
+        }
+      }
+
+      // if (!connected) {
+      //   toast.error("Private memo could not be sent");
+      // } else if (Object.entries(errors).length === 0) {
+      //   await sendMessage(paymentDescription);
+      // } else {
+      //   toast.error(errors.invalidRecipient);
+      // }
+
+      if (status === 1) {
+        // await updateMeTokenState();
+        setPaymentTx("");
+        setFundsModalStatus("Success");
+        // toast.success("meToken successfully sent");
+        // refresh();
+      } else {
+        setPaymentTx("");
+        // toast.error("Error sending meToken");
+      }
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error(e);
+      setPaymentTx("");
+      setFundsModalStatus("");
+      // toast.error("Error sending meToken");
+    } finally {
+      setModalMessage("");
+      setPaymentTx("");
+    }
+  };
+
+  useEffect(() => {
+    if (!(address && token)) return;
+    (async () => {
+      const fetchedMetokenBalance = await balanceOf(address);
+      setBalance(formatCurrency(fetchedMetokenBalance.toString(), token.symbol));
+    })();
+  }, [token, address]);
+
+  useEffect(() => {
+    if (!connected && signer && fundsModalStatus !== "" && !askedOnce.current) {
+      (async () => {
+        connectXmtp(signer);
+        await initXmtp(signer);
+      })();
+      askedOnce.current = true;
+    }
+    //eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fundsModalStatus, connected, signer]);
+
+  useEffect(() => {
+    (async () => {
+      provider && setEnsName(await provider.lookupAddress(id));
+    })();
+  }, [id, provider]);
+
+  const redirectToTokenPage = () => {
+    const host = chainId === "5" ? "https://goerli.etherscan.io" : "https://etherscan.io";
+    window.open(`${host}/token/${token?.address}`, "_blank");
+  };
 
   return (
-    <>
-      <div>
-        <div>
-          <div style={{ position: "relative" }}>
-            <ProfileBanner
-              style={{
-                backgroundImage:
-                  "url(https://metokens.mypinata.cloud/ipfs/bafybeibl3hfnt3uszbnfp647ac7wj723mjwxhvvtvo6awp6h7iyccnxnay/banner/unnamed.png)",
-              }}
-            ></ProfileBanner>
-
-            <AvatarContainer>
-              <ProfileAvatar
-                image={
-                  "https://metokens.mypinata.cloud/ipfs/bafybeibl3hfnt3uszbnfp647ac7wj723mjwxhvvtvo6awp6h7iyccnxnay/profile/_LVX6HU9_400x400.png"
-                }
-              />
-            </AvatarContainer>
-          </div>
-
-          <ProfileInfoContainer>
-            <ProfileNameAndTokenContainer>
-              <Typography variant="text2" color="glass800">
-                {"CBobRobison"}
-              </Typography>
-              <TokenSymbol variant="base" color="glass600">
-                {"$CBOB"}
-              </TokenSymbol>
-            </ProfileNameAndTokenContainer>
-            {sm && (
-              <ProfileBio
-                bio={
-                  "Founder of meTokens. Former Hoard, Golem Foundation, OMG Network. Speaker & Contributor at ETHGlobal, NFT.NYC, Enterprise Ethereum Alliance, Ethereum Community Fund, DevCon, and more."
-                }
-              />
-            )}
-            <ProfileActionsAndSocialsContainer>
-              <ProfileActions />
-            </ProfileActionsAndSocialsContainer>
-          </ProfileInfoContainer>
-        </div>
+    <div>
+      <div style={{ position: "relative" }}>
+        <ProfileBanner
+          style={{
+            backgroundImage: profile?.cover
+              ? `url(${parseIpfsImage(profile?.cover)})`
+              : `url(${PROFILE_BANNERS.bannerOne})`,
+          }}
+        />
+        <AvatarContainer>
+          <ProfileAvatar address={id || ADDRESS_ZERO} image={profile?.pfp} />
+        </AvatarContainer>
       </div>
-    </>
+
+      <ProfileInfoContainer>
+        <ProfileNameAndTokenContainer>
+          <Typography variant="ui_text2" color="glass800">
+            {profile?.username || getShortenedAddress(id, 4)}
+          </Typography>
+          <TokenSymbol variant="ui_base" color="glass600" onClick={redirectToTokenPage}>
+            ${token?.symbol}
+          </TokenSymbol>
+        </ProfileNameAndTokenContainer>
+        {sm && <ProfileBio bio={profile?.description} />}
+
+        {profile && (
+          <>
+            {sm && (
+              <ProfileActionsAndSocialsContainer>
+                <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
+                <ProfileSocialDetails
+                  ensName={ensName}
+                  id={id}
+                  // socialLinks={socialLinks}
+                />
+              </ProfileActionsAndSocialsContainer>
+            )}
+
+            {!sm && (
+              <ProfileActionsAndSocialsContainer>
+                <ProfileSocialDetails
+                  ensName={ensName}
+                  id={id}
+                  // socialLinks={socialLinks}
+                />
+                <ProfileBio bio={profile?.description} />
+                <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
+              </ProfileActionsAndSocialsContainer>
+            )}
+          </>
+        )}
+      </ProfileInfoContainer>
+
+      {token && (
+        <SendFundsModal
+          amount={payment}
+          balance={balance}
+          balanceLocked={token.balanceLocked}
+          description={paymentDescription}
+          hubId={token.hubId}
+          open={!!fundsModalStatus}
+          onClose={() => setFundsModalStatus("")}
+          onFinish={onSendMeToken}
+          ownerAddress={id}
+          ownerImage={profile?.pfp || ""}
+          ownerName={profile?.username}
+          pooled={token.balancePooled}
+          sending={!!paymentTx}
+          setAmount={setPayment}
+          tokenAddress={token.address}
+          setDescription={setPaymentDescription}
+          success={fundsModalStatus === "Success"}
+          supply={token.supply}
+          tokenSymbol={token?.symbol}
+        />
+      )}
+    </div>
   );
 };
 

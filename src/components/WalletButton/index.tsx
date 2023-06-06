@@ -1,28 +1,31 @@
 import { useEffect, useState } from "react";
 import { Connector } from "wagmi";
 import { useWallet } from "hooks/useWallet";
-import { Fade, IconButton, Modal, Typography } from "@mui/material";
+import { CircularProgress, Fade, IconButton, Modal, Typography } from "@mui/material";
 import { CloseOutlined } from "@mui/icons-material";
 import { formatAddress } from "utilities/helpers";
 import { parseIpfsImage } from "utilities/helpers/web3";
-import { useOrbisContext } from "contexts/Orbis";
 import { useAuth } from "contexts/Auth";
 import * as Styled from "./styled";
 
-export default function ShowWalletButton() {
+export function WalletConnectButton({ text, style }: { text?: string; style?: any }) {
   const [open, setOpen] = useState(false);
   const [buttonText, setButtonText] = useState("Connecting...");
   const [avatarImg, setAvatarImg] = useState("");
+  const [triedConnectorId, setTriedConnectorId] = useState("");
   const handleClose = () => setOpen(false);
 
-  const { address, isConnected, connecting, connectAsync, disconnectAsync, connectors, ensName } =
-    useWallet();
-  const { connectWallet } = useAuth();
-
-  const { profile } = useOrbisContext();
+  const { address, connectors, ensName } = useWallet();
+  const {
+    connectWallet,
+    orbisProfile: profile,
+    loading,
+    disconnectWallet,
+    isConnected,
+  } = useAuth();
 
   useEffect(() => {
-    if (connecting) {
+    if (loading) {
       setButtonText("Connecting...");
       return;
     }
@@ -32,15 +35,16 @@ export default function ShowWalletButton() {
       setAvatarImg(parseIpfsImage(profile?.pfp || ""));
       return;
     }
-    setButtonText("Connect Wallet");
-  }, [isConnected, connecting, profile]);
+    setButtonText(text || "Connect Wallet");
+  }, [isConnected, loading, profile, address, ensName]);
 
   const handleWalletButtonClick = () => {
     if (!isConnected) {
       setOpen(true);
       return;
     }
-    disconnectAsync();
+    disconnectWallet();
+    setTriedConnectorId("");
     setAvatarImg("");
   };
 
@@ -49,6 +53,7 @@ export default function ShowWalletButton() {
       if (connector.id === "walletConnect") {
         handleClose();
       }
+      setTriedConnectorId(connector.id);
       await connectWallet(connector, 5);
       handleClose();
     } catch (error: any) {
@@ -58,12 +63,19 @@ export default function ShowWalletButton() {
 
   return (
     <>
-      <Styled.WalletButton variant="outlined" onClick={handleWalletButtonClick}>
+      <Styled.WalletButton
+        variant="outlined"
+        onClick={handleWalletButtonClick}
+        style={{
+          ...style,
+        }}
+      >
         {avatarImg !== "" && <Styled.Avatar src={avatarImg} />}
-        <Typography sx={{ textTransform: "none" }} variant="sm">
+        <Typography sx={{ textTransform: "none" }} variant="ui_sm">
           {buttonText}
         </Typography>
       </Styled.WalletButton>
+
       <Modal
         open={open}
         onClose={handleClose}
@@ -75,7 +87,7 @@ export default function ShowWalletButton() {
         <Fade in={open} timeout={100}>
           <Styled.ConnectorModalBox>
             <Styled.Header>
-              <Typography variant="text5" color="glass0">
+              <Typography variant="ui_text5" color="glass0">
                 Choose Wallet
               </Typography>
               <IconButton sx={{ color: "glass0" }} onClick={handleClose}>
@@ -90,9 +102,14 @@ export default function ShowWalletButton() {
                   key={connector.id}
                 >
                   {connector.name}
-                  <Styled.Avatar
-                    src={`/images/logos/${connector.name.toLowerCase()}_logo.svg`}
-                  ></Styled.Avatar>
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    {loading && triedConnectorId === connector.id && (
+                      <CircularProgress size={24} sx={{ mr: "12px", color: "#FFF" }} />
+                    )}
+                    <Styled.Avatar
+                      src={`/images/logos/${connector.name.toLowerCase()}_logo.svg`}
+                    ></Styled.Avatar>
+                  </div>
                 </Styled.ConnectButton>
               );
             })}

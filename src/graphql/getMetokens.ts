@@ -18,8 +18,7 @@ import {
   HourlyMeTokenDetails,
   MeTokenWeeklyDetails,
 } from "graphql/fragments";
-import { TIMEFRAME_TO_SECONDS } from "utils/utils";
-import { MeToken2 } from "web3/types";
+import { TIMEFRAME_TO_SECONDS } from "utilities/helpers";
 
 import { parseMeToken } from "./utils";
 
@@ -152,8 +151,6 @@ export const getMetokens = async (
   timeframe: string,
   users?: string[],
 ) => {
-  console.log("Inside GQL Hook: getMeTokens()");
-
   const startTime = TIMEFRAME_TO_SECONDS[timeframe];
   const { data, error } = await CLIENTS[chainId]
     .query<

@@ -29,7 +29,7 @@ const AvatarBackground = styled("div")(({ theme }) => ({
   userSelect: "none",
 }));
 
-const Avatar = ({ address, children, height, image, onChange, style, width }: IAvatar) => {
+export const Avatar = ({ address, children, height, image, onChange, style, width }: IAvatar) => {
   return children ? (
     <AvatarBackground
       style={{

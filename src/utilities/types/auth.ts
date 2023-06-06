@@ -1,13 +1,9 @@
-export enum IRole {
-  ADMIN,
-  USER,
-  GUEST,
-}
+import { IMetokenConfig } from "./metoken";
 
-export interface IMetokenConfig {
-  address: string;
-  name: string;
-  symbol: string;
+export enum IRole {
+  ADMIN = "ADMIN",
+  USER = "USER",
+  GUEST = "GUEST",
 }
 
 export interface IPublicProfile {
@@ -36,10 +32,16 @@ export interface IUser {
   gateToken: string;
   notifications: string[];
   oneTimeKey: string;
-  attrinutes: JSON;
+  attributes: Record<string, string | number | boolean>;
   createdAt: string;
   updatedAt: string;
   publicProfile: IPublicProfile;
+}
+
+export interface IListUser {
+  address: string;
+  publicProfile: IPublicProfile;
+  attributes: Record<string, string | number | boolean>;
 }
 
 export interface ITokens {
@@ -66,4 +68,12 @@ export interface ITypedData {
   value: {
     message: string;
   };
+}
+
+export interface INavItem {
+  name: string;
+  location: string;
+  withAuth?: boolean;
+  withMeToken?: boolean;
+  hasNotification?: boolean;
 }
