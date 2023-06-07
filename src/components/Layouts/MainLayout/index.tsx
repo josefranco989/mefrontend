@@ -29,7 +29,7 @@ const Content = styled("div")(({ theme }) => ({
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
     <Container>
-      <MeTokensAppBar />
+      {/* <MeTokensAppBar /> */}
       <Sidebar />
       <Content>{children}</Content>
     </Container>
