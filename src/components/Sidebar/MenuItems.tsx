@@ -31,7 +31,7 @@ const MenuItems = () => {
   }, [address, isConnected, metoken]);
 
   return (
-    <div>
+    <div style={{ paddingTop: "2em" }}>
       <Toolbar />
       <List>
         {navItems.map(navItem => {
