@@ -3,7 +3,7 @@ import { Breakpoints } from "styles/theme/breakpoints";
 
 export const TableContainer = styled("div")(() => ({
   overflowX: "auto",
-  width: "100vw",
+  width: "95vw",
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     width: "100%",
   },
