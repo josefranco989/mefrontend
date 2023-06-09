@@ -15,10 +15,14 @@ import { toast } from "react-toastify";
 import { useMetokenContract } from "hooks/contracts/useMetokenContract";
 import { ADDRESS_ZERO } from "web3/constants";
 import { completeTransaction, createSpendTransaction } from "api/transactions";
+import { formatCurrency } from "utilities/helpers";
+import { getMetoken } from "web3/metoken";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { IOrbisProfile } from "utilities/types";
 
 interface ChatProps {
   conversation: IFormattedConversation;
-  selfIdProfile?: SelfIdProfile;
+  selfIdProfile?: IOrbisProfile;
   onHideConversation: () => void;
 }
 
@@ -45,7 +49,7 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
   const [messageText, setMessageText] = useState("");
   const [peerGateToken, setPeerGateToken] = useState<string>("");
   const [daiEquivThreshold, setdaiEquivThreshold] = useState("");
-  const [peerMetoken, setPeerMetoken] = useState<MeToken | null>();
+  const [peerMetoken, setPeerMetoken] = useState<IMetokenDetails | null>();
   const [fetchingToken, setFetchingToken] = useState<boolean>(false);
 
   const { transfer } = useMetokenContract(peerMetoken?.address.toLowerCase() || ADDRESS_ZERO);
@@ -93,7 +97,7 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
 
       const transaction = await createSpendTransaction({
         from: address,
-        to: peerMetoken.owner.toLowerCase(),
+        to: peerMetoken.ownerAddress.toLowerCase(),
         hash: tx.hash,
       });
       if (!transaction) {
@@ -134,6 +138,57 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
     }
   };
 
+  useEffect(() => {
+    (async () => {
+      if (!(address && provider && peerAddress)) return;
+      setFetchingToken(true);
+      try {
+        const token = await getMetoken(peerAddress, address);
+        if (!token) {
+          setFetchingToken(false);
+          setPeerMetoken(null);
+          setBalance("");
+          setPeerGateToken("");
+          setTokenThreshold("");
+          setdaiEquivThreshold("");
+          return;
+        }
+        setPeerMetoken(token);
+        setBalance(
+          formatCurrency(token.balance ? token.balance.toString() : "0", token.symbol || ""),
+        );
+        setTokenAddress(token.address || "");
+        // const thresholdRes = await getTokenThreshold(peerAddress);
+        // const { message_token_threshold, gate_token } = await thresholdRes.json();
+        // if (message_token_threshold) {
+        //   let thresh = message_token_threshold as string;
+        //   if (thresh.includes(".")) {
+        //     const integers = thresh.split(".")[0];
+        //     const decimals = thresh.split(".")[1];
+        //     const trimmedDecimals = decimals.length > 2 ? decimals.substring(0, 2) : decimals;
+        //     thresh = integers + "." + trimmedDecimals;
+        //   }
+        //   setPeerGateToken(gate_token);
+        //   setTokenThreshold(thresh);
+        //   if (gate_token === "DAI") {
+        //     const equivThresh = await getMetokenEquivalentOfDAI(
+        //       provider,
+        //       token.address || "",
+        //       token.symbol || "",
+        //       message_token_threshold,
+        //     );
+        //     setdaiEquivThreshold(equivThresh || "");
+        //   }
+        // } else setTokenThreshold("");
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.log(error);
+      } finally {
+        setFetchingToken(false);
+      }
+    })();
+  }, [address, provider, peerAddress]);
+
   const isLoading = fetchingToken || loading;
 
   const peerHasToken = !!peerMetoken;
@@ -150,8 +205,8 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
         <Styled.InnerContainer>
           <ChatHeader
             peerAddress={conversation.peerAddress}
-            displayName={selfIdProfile?.name}
-            image={selfIdProfile?.image?.original?.src}
+            displayName={selfIdProfile?.username}
+            image={selfIdProfile?.pfp}
             metokenSymbol={peerMetoken?.symbol}
             onHideConversation={onHideConversation}
             setFundsModalStatus={setFundsModalStatus}
@@ -183,8 +238,8 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
           onFinish={onSendMeToken}
           open={!!fundsModalStatus}
           ownerAddress={peerAddress}
-          ownerImage={""}
-          ownerName={""}
+          ownerImage={selfIdProfile?.pfp}
+          ownerName={selfIdProfile?.username}
           pooled={peerMetoken.balancePooled}
           sending={!!paymentTx}
           setAmount={setAmount}

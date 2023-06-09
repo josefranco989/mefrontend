@@ -4,7 +4,7 @@ import { Typography, useMediaQuery } from "@mui/material";
 import Avatar from "components/Avatar";
 import Button from "components/Button";
 import { Breakpoints } from "styles/theme/breakpoints";
-import { parseIpfsImage } from "utilities/helpers";
+import { getShortenedAddress, parseIpfsImage } from "utilities/helpers";
 import { ProfileLocation } from "Locations";
 import * as Styled from "./styles";
 
@@ -51,30 +51,39 @@ const ChatHeader: FC<ChatHeaderProps> = ({
           />
         </Styled.AvatarWrapper>
         <Styled.NameAndSymbol>
-          <div>
-            <Typography variant="ui_text5" color="glass900">
-              {displayName ? displayName : peerAddress || ""}
+          <Typography variant="ui_text5" color="glass900">
+            {displayName ? displayName : getShortenedAddress(peerAddress || "")}
+          </Typography>
+          {metokenSymbol ? (
+            <Typography variant="ui_xs" color="glass600" style={{ marginTop: "4px" }}>
+              ${metokenSymbol}
             </Typography>
-          </div>
-
-          <div>
-            {metokenSymbol ? (
-              <Typography variant="ui_xs" color="glass600" style={{ marginTop: "4px" }}>
-                ${metokenSymbol}
-              </Typography>
-            ) : (
-              <Typography variant="ui_xs" color="glass600" style={{ marginTop: "4px" }}>
-                This user does not have a meToken, yet
-              </Typography>
-            )}
-          </div>
+          ) : (
+            <Typography variant="ui_xs" color="glass600" style={{ marginTop: "4px" }}>
+              This user does not have a meToken, yet
+            </Typography>
+          )}
         </Styled.NameAndSymbol>
       </Styled.HeaderLeft>
       <Styled.HeaderRight>
         {metokenSymbol ? (
-          <Button onClick={() => setFundsModalStatus("Open")}>Send ${metokenSymbol}</Button>
+          <Button
+            onClick={() => setFundsModalStatus("Open")}
+            variant="secondary"
+            rounded
+            style={{ padding: "10px", fontSize: "12px" }}
+          >
+            Send ${metokenSymbol}
+          </Button>
         ) : (
-          <Button onClick={handleSendInvite}>Invite to meTokens</Button>
+          <Button
+            onClick={handleSendInvite}
+            variant="secondary"
+            rounded
+            style={{ padding: "10px", fontSize: "12px" }}
+          >
+            Invite to meTokens
+          </Button>
         )}
       </Styled.HeaderRight>
     </Styled.Header>

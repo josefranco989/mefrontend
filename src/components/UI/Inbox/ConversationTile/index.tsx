@@ -1,31 +1,31 @@
 import { IFormattedConversation } from "contexts/Chat/types";
-import * as Styled from "./styles";
-import { SelfIdProfile } from "utilities/helpers/selfId";
 import { getRelativeTime, getShortenedAddress, parseIpfsImage } from "utilities/helpers";
 import Avatar from "components/Avatar";
 import { Typography, useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { truncateText } from "utilities/helpers/text";
+import { IOrbisProfile } from "utilities/types";
+import * as Styled from "./styles";
 
 interface ConversationTileProps {
   //FIXME: Content not present on Message
   conversation: IFormattedConversation | any;
   active: boolean;
   handleSelectConversation: (peerAddress: string) => void;
-  selfIdProfile: SelfIdProfile;
+  orbisProfile: IOrbisProfile;
 }
 
 const ConversationTile = ({
   conversation,
   handleSelectConversation,
   active,
-  selfIdProfile,
+  orbisProfile,
 }: ConversationTileProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   const { peerAddress, latestMessage } = conversation;
-  const name = selfIdProfile?.name || "";
-  const image = selfIdProfile?.image?.original?.src || "";
+  const name = orbisProfile?.username || "";
+  const image = orbisProfile?.pfp || "";
 
   const handleSelect = () => handleSelectConversation(peerAddress);
 

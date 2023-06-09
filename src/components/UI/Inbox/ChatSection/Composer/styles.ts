@@ -27,8 +27,8 @@ export const Option = styled("img")(() => ({
   width: "16px",
 }));
 
-export const TextArea = styled("input")(({ theme }) => ({
-  ...theme.typography.ui_sm,
+export const TextArea = styled("textarea")(({ theme }) => ({
+  ...theme.typography.ui_base,
   border: "none",
   borderRadius: "80px",
   color: theme.palette.glass800,
@@ -40,4 +40,13 @@ export const TextArea = styled("input")(({ theme }) => ({
   "&::placeholder": {
     color: theme.palette.glass400,
   },
+}));
+
+export const EmojiPickerWrapper = styled("div")(() => ({
+  position: "absolute",
+  left: "-350px",
+  top: "-350px",
+  width: "250px",
+  height: "350px",
+  zIndex: "1",
 }));

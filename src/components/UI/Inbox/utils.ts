@@ -9,7 +9,7 @@ export const getHoldersConversations = async (
   CHAIN_ID: string,
 ): Promise<IFormattedConversation[]> => {
   if (address && CHAIN_ID) {
-    const ownerMeToken = await getOwnersMetoken(+CHAIN_ID, address);
+    const ownerMeToken = await getOwnersMetoken(+CHAIN_ID, address.toLowerCase());
     if (!ownerMeToken) return [];
     const { id } = ownerMeToken;
     const { meToken } = await getMeTokenHolders(+CHAIN_ID, id);
@@ -30,7 +30,7 @@ export const getPortfolioConversations = async (
   CHAIN_ID: string,
 ): Promise<IFormattedConversation[]> => {
   if (!(address && CHAIN_ID)) return [];
-  const { user } = await getPortfolioHistory(+CHAIN_ID, 1000, address, "1W");
+  const { user } = await getPortfolioHistory(+CHAIN_ID, 1000, address.toLowerCase(), "1W");
   if (!user || !user.holdings) return [];
   const userMetokensOwners = await Promise.all(
     user.holdings.map(async item => {

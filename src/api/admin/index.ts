@@ -32,7 +32,6 @@ export const deletePriorityOwner = async (address: string) => {
 };
 
 export const reOrderPriorityOwner = async (newList: IUser[]) => {
-  console.log({ newList });
   const response = await axiosClient.patch<IUser[]>("/admin/priorityOwners/list", { newList });
   return response.data;
 };

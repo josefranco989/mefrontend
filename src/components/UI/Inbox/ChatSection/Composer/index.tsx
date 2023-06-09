@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
 import Button from "components/Button";
-import EmojiPicker from "emoji-picker-react";
-
-// import emojis from "../images/emojis.svg";
-import { useMediaQuery } from "@mui/material";
+import EmojiPicker, { EmojiStyle } from "emoji-picker-react";
+import InsertEmoticonIcon from "@mui/icons-material/InsertEmoticon";
+import { IconButton, useMediaQuery } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 import { useOutsideAlerter } from "hooks/useOutsideAlerter";
 import * as Styled from "./styles";
@@ -58,41 +57,31 @@ export const Composer: React.FC<ComposerProps> = ({
 
   return (
     <Styled.Container>
-      <CustomInput
-        textArea
-        name="message"
+      <Styled.TextArea
         onChange={e => setMessageText(e.target.value)}
         onKeyDown={e => handleRows(e)}
-        placeholder="Start typing..."
+        placeholder="Start typing"
+        ref={cursorRef}
         rows={rows}
         value={messageText}
       />
       <Styled.Options>
         {sm && (
           <div ref={emojiRef} style={{ position: "relative" }}>
-            <img
-              alt="Emojis"
-              onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-              //   src={emojis}
-              style={{ marginTop: "2px" }}
-            />
+            <IconButton onClick={() => setShowEmojiPicker(!showEmojiPicker)}>
+              <InsertEmoticonIcon />
+            </IconButton>
             {showEmojiPicker && (
-              <EmojiPicker
-                onEmojiClick={handleEmoji}
-                // pickerStyle={{
-                //   position: "absolute",
-                //   left: "-130px",
-                //   top: "-350px",
-                //   width: "250px",
-                //   zIndex: "1",
-                // }}
-              />
+              <Styled.EmojiPickerWrapper>
+                <EmojiPicker onEmojiClick={handleEmoji} emojiStyle={EmojiStyle.NATIVE} />
+              </Styled.EmojiPickerWrapper>
             )}
           </div>
         )}
         <Button
           disabled={sendButtonDisable}
           onClick={handleSend}
+          rounded
           style={{ padding: "10px 18px", marginRight: "10px" }}
         >
           Send

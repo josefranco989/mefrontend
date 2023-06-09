@@ -1,21 +1,15 @@
 import { useState, useEffect } from "react";
 import { useMediaQuery } from "@mui/material";
 import MainLayout from "components/Layouts/MainLayout";
-import * as Styled from "components/UI/Inbox/styles";
-import { breakpoints, theme } from "styles/theme";
-import { Conversation as ConversationType, IUserSearchResult } from "components/UI/Inbox/types";
+import { breakpoints } from "styles/theme";
+import { IUserSearchResult } from "components/UI/Inbox/types";
 import { useWallet } from "hooks/useWallet";
-import { useConversation } from "hooks/useConversations";
-import { ADDRESS_ZERO } from "web3/constants";
 import { useXmtp } from "contexts/Xmtp";
 import { useChats } from "contexts/Chat";
-import { useAccount } from "wagmi";
-import { useAuth } from "contexts/Auth";
 import Button from "components/Button";
 import { IFormattedConversation } from "contexts/Chat/types";
 import ConversationList from "components/UI/Inbox/ConversationList";
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
-import { SelfIdProfile } from "utilities/helpers/selfId";
 import { Breakpoints } from "styles/theme/breakpoints";
 import Chat from "components/UI/Inbox/ChatSection";
 import { getHoldersConversations, getPortfolioConversations } from "components/UI/Inbox/utils";
@@ -23,6 +17,9 @@ import { InboxSkeleton } from "components/UI/Inbox/InboxSkeleton";
 import { getMigrationStatus, getPublicProfile, getSearchResults } from "api/users";
 import { getOrbisProfileByAddress } from "utilities/helpers";
 import { useDebounce } from "hooks/useDebounce";
+import SearchIcon from "@mui/icons-material/Search";
+import * as Styled from "components/UI/Inbox/styles";
+import { NewConversationModal } from "components/UI/Inbox/NewMessageModal";
 
 const CHAIN_ID = process.env.NODE_PUBLIC_CHAIN_ID || "5";
 
@@ -44,7 +41,7 @@ const Inbox = () => {
   const [filtering, setFiltering] = useState(true);
   const debouncedSearchInput = useDebounce(searchInput, 700);
 
-  const [selfIdProfileMap, setSelfIdProfileMap] = useState<KeyValuePair<IOrbisProfile>>({});
+  const [orbisProfileMap, setOrbisProfileMap] = useState<KeyValuePair<IOrbisProfile>>({});
 
   let recipient = "";
 
@@ -104,7 +101,7 @@ const Inbox = () => {
         }),
       );
       const profileMap: KeyValuePair<IOrbisProfile> = Object.fromEntries(profileEntries);
-      setSelfIdProfileMap(profileMap);
+      setOrbisProfileMap(profileMap);
     })();
   }, [connected, conversations]);
 
@@ -164,7 +161,6 @@ const Inbox = () => {
       newConversations = await getPortfolioConversations(chats, address, CHAIN_ID);
     }
     if (filter === "all") newConversations = chats;
-    newConversations = chats;
     return newConversations;
   };
 
@@ -194,10 +190,11 @@ const Inbox = () => {
               <Styled.Interface>
                 <Styled.InterfaceTop>
                   <Styled.Search>
-                    <img src="/images/inbox/search.svg" />
                     <Styled.Input placeholder="Search inbox" style={{ border: "none" }} />
                   </Styled.Search>
-                  <Button>New Message</Button>
+                  <Button onClick={() => setOpenModal(true)} rounded size="small">
+                    New Message
+                  </Button>
                 </Styled.InterfaceTop>
               </Styled.Interface>
               <div style={{ width: "100%", padding: "40px" }}>
@@ -225,32 +222,42 @@ const Inbox = () => {
       <Styled.XmtpInboxContainer>
         <Styled.ConversationListSection>
           <Styled.ConversationTitle>{"Inbox"}</Styled.ConversationTitle>
-
           <Styled.Interface>
             <Styled.InterfaceTop>
               <Styled.Search>
-                <img
-                  src="/images/inbox/search.svg"
-                  style={{
-                    marginRight: "12px",
-                    fontSize: "16px",
-                    lineHeight: "24px",
-                  }}
+                <SearchIcon
+                  fontSize="inherit"
+                  sx={{ mr: "12px", fontSize: "24px", lineHeight: "24px" }}
                 />
-                <Styled.Input placeholder="Search inbox" />
+                <Styled.Input
+                  placeholder="Search inbox"
+                  value={searchInput}
+                  onChange={e => setSearchInput(e.target.value)}
+                />
               </Styled.Search>
-
-              <Button style={{ width: "fit-content" }}>New Message</Button>
+              <Button onClick={() => setOpenModal(true)} rounded size="small">
+                New Message
+              </Button>
             </Styled.InterfaceTop>
-
             <Styled.Filters>
-              <Styled.TextButton onClick={() => filterConversations("holders")}>
+              <Styled.TextButton
+                active={convFilter === "holders"}
+                onClick={() => filterConversations("holders")}
+              >
                 Holders
               </Styled.TextButton>
-              <Styled.TextButton onClick={() => filterConversations("portfolio")}>
+              <Styled.TextButton
+                active={convFilter === "portfolio"}
+                onClick={() => filterConversations("portfolio")}
+              >
                 Portfolio
               </Styled.TextButton>
-              <Styled.TextButton onClick={() => filterConversations("all")}>All</Styled.TextButton>
+              <Styled.TextButton
+                active={convFilter === "all"}
+                onClick={() => filterConversations("all")}
+              >
+                All
+              </Styled.TextButton>
             </Styled.Filters>
           </Styled.Interface>
 
@@ -261,7 +268,7 @@ const Inbox = () => {
               userConversations={userConversations}
               selectedConversation={selectedConv}
               handleSelectConversation={handleSelectConversation}
-              selfIdProfileMap={selfIdProfileMap}
+              orbisProfileMap={orbisProfileMap}
             />
           )}
         </Styled.ConversationListSection>
@@ -270,12 +277,13 @@ const Inbox = () => {
           <Styled.ChatSectionOuter>
             <Chat
               conversation={selectedConv}
-              selfIdProfile={selfIdProfileMap[selectedConv?.peerAddress || ""]}
+              selfIdProfile={orbisProfileMap[selectedConv?.peerAddress || ""]}
               onHideConversation={hideConversation}
             />
           </Styled.ChatSectionOuter>
         )}
       </Styled.XmtpInboxContainer>
+      <NewConversationModal open={openModal} onClose={() => setOpenModal(false)} />
     </MainLayout>
   );
 };

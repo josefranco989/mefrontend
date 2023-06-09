@@ -1,21 +1,20 @@
 import { IFormattedConversation } from "contexts/Chat/types";
-import * as Styled from "./styles";
-import { KeyValuePair } from "utilities/types";
-import { SelfIdProfile } from "utilities/helpers/selfId";
 import ConversationTile from "../ConversationTile";
+import { IOrbisProfile, KeyValuePair } from "utilities/types";
+import * as Styled from "./styles";
 
 interface ConversationListProps {
   userConversations: IFormattedConversation[];
   selectedConversation?: IFormattedConversation;
   handleSelectConversation: (peerAddress: string) => void;
-  selfIdProfileMap: KeyValuePair<SelfIdProfile>;
+  orbisProfileMap: KeyValuePair<IOrbisProfile>;
 }
 
 const ConversationList = ({
   userConversations,
   selectedConversation,
   handleSelectConversation,
-  selfIdProfileMap,
+  orbisProfileMap,
 }: ConversationListProps) => {
   const zeroConversations = userConversations.length === 0;
 
@@ -36,7 +35,7 @@ const ConversationList = ({
             key={conversation.peerAddress}
             active={active}
             conversation={conversation}
-            selfIdProfile={selfIdProfileMap[conversation.peerAddress]}
+            orbisProfile={orbisProfileMap[conversation.peerAddress]}
             handleSelectConversation={handleSelectConversation}
           />
         );

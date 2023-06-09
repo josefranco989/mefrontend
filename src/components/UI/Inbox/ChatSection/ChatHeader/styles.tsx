@@ -39,6 +39,8 @@ export const AvatarWrapper = styled("button")(({ theme }) => ({
 
 export const NameAndSymbol = styled("div")(({ theme }) => ({
   alignSelf: "center",
+  display: "flex",
+  flexDirection: "column",
 }));
 
 export const HeaderRight = styled("div")(({ theme }) => ({
