@@ -3,7 +3,7 @@ import { useMediaQuery } from "@mui/material";
 import MainLayout from "components/Layouts/MainLayout";
 import * as Styled from "components/UI/Inbox/styles";
 import { breakpoints, theme } from "styles/theme";
-import { Conversation as ConversationType } from "components/UI/Inbox/types";
+import { Conversation as ConversationType, IUserSearchResult } from "components/UI/Inbox/types";
 import { useWallet } from "hooks/useWallet";
 import { useConversation } from "hooks/useConversations";
 import { ADDRESS_ZERO } from "web3/constants";
@@ -14,48 +14,37 @@ import { useAuth } from "contexts/Auth";
 import Button from "components/Button";
 import { IFormattedConversation } from "contexts/Chat/types";
 import ConversationList from "components/UI/Inbox/ConversationList";
-import { KeyValuePair } from "utilities/types";
+import { IOrbisProfile, KeyValuePair } from "utilities/types";
 import { SelfIdProfile } from "utilities/helpers/selfId";
 import { Breakpoints } from "styles/theme/breakpoints";
 import Chat from "components/UI/Inbox/ChatSection";
+import { getHoldersConversations, getPortfolioConversations } from "components/UI/Inbox/utils";
+import { InboxSkeleton } from "components/UI/Inbox/InboxSkeleton";
+import { getMigrationStatus, getPublicProfile, getSearchResults } from "api/users";
+import { getOrbisProfileByAddress } from "utilities/helpers";
+import { useDebounce } from "hooks/useDebounce";
+
+const CHAIN_ID = process.env.NODE_PUBLIC_CHAIN_ID || "5";
 
 const Inbox = () => {
   const { connectXmtp, initXmtp, connected, conversations, loadingConversations } = useXmtp();
 
   const { address, provider, signer } = useWallet();
 
-  useEffect(() => {
-    handleConenctXmtp();
-  }, [provider]);
-
-  const handleConenctXmtp = async () => {
-    if (connected || !provider) return;
-    try {
-      connectXmtp(signer);
-      await initXmtp(signer);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   const { chats } = useChats();
-
-  console.log("CHATS: >>> ", chats);
-
-  console.log(conversations);
 
   const [userConversations, setUserConversations] = useState<IFormattedConversation[]>(chats);
 
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
-  const [selectedConversation, setSelectedConversation] = useState<ConversationType | null>(null);
 
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [convFilter, setConvFilter] = useState<string>("holders");
   const [searchInput, setSearchInput] = useState<string>("");
   const [showMobileConv, setShowMobileConv] = useState<boolean>(false);
   const [filtering, setFiltering] = useState(true);
+  const debouncedSearchInput = useDebounce(searchInput, 700);
 
-  const [selfIdProfileMap, setSelfIdProfileMap] = useState<KeyValuePair<SelfIdProfile>>({});
+  const [selfIdProfileMap, setSelfIdProfileMap] = useState<KeyValuePair<IOrbisProfile>>({});
 
   let recipient = "";
 
@@ -79,6 +68,76 @@ const Inbox = () => {
     getSelectedConv,
   );
 
+  useEffect(() => {
+    handleConenctXmtp();
+    //eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [provider]);
+
+  const handleConenctXmtp = async () => {
+    if (connected || !provider) return;
+    try {
+      connectXmtp(signer);
+      await initXmtp(signer);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    if (!connected) return;
+    (async () => {
+      const profileEntries = await Promise.all(
+        conversations.map(async conversation => {
+          const { peerAddress } = conversation;
+          const hasMigrated = await getMigrationStatus(peerAddress.toLowerCase());
+          let profile: IOrbisProfile | undefined;
+          if (hasMigrated) {
+            profile = await getOrbisProfileByAddress(peerAddress.toLowerCase());
+          } else {
+            profile = await getPublicProfile(peerAddress.toLowerCase());
+          }
+          if (!profile) {
+            const ens = await provider.lookupAddress(peerAddress);
+            return [[peerAddress], { username: ens }];
+          }
+          return [[peerAddress], profile];
+        }),
+      );
+      const profileMap: KeyValuePair<IOrbisProfile> = Object.fromEntries(profileEntries);
+      setSelfIdProfileMap(profileMap);
+    })();
+  }, [connected, conversations]);
+
+  useEffect(() => {
+    (async () => {
+      const filteredConversation = await getFilteredConversations(convFilter);
+      if (debouncedSearchInput === "") {
+        setUserConversations(filteredConversation);
+        return;
+      }
+      let users: IUserSearchResult[];
+      if (debouncedSearchInput.indexOf(".eth") > -1 && provider) {
+        const address = await provider.resolveName(debouncedSearchInput);
+        if (address) users = await getSearchResults(address);
+        else users = [];
+      } else users = await getSearchResults(debouncedSearchInput);
+
+      const searchedConversations = filteredConversation.filter(
+        conversation =>
+          users.findIndex(
+            user => user.address.toLowerCase() === conversation.peerAddress.toLowerCase(),
+          ) !== -1,
+      );
+      setUserConversations(searchedConversations);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearchInput]);
+
+  useEffect(() => {
+    filterConversations(convFilter, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chats]);
+
   const filterConversations = async (
     filter: string,
     calledAfter = false,
@@ -89,7 +148,6 @@ const Inbox = () => {
       setFiltering(false);
       return [];
     }
-
     const newConversations: IFormattedConversation[] = await getFilteredConversations(filter);
     setUserConversations(newConversations);
     setFiltering(false);
@@ -99,23 +157,14 @@ const Inbox = () => {
   const getFilteredConversations = async (filter: string) => {
     let newConversations: IFormattedConversation[] = [];
     if (!(address && process.env.NEXT_PUBLIC_CHAIN_ID)) return newConversations;
-    // if (filter === 'holders') {
-    //   newConversations = await getHoldersConversations(
-    //     chats,
-    //     address,
-    //     CHAIN_ID,
-    //   );
-    // }
-    // if (filter === 'portfolio') {
-    //   newConversations = await getPortfolioConversations(
-    //     chats,
-    //     address,
-    //     CHAIN_ID,
-    //   );
-    // }
-    // if (filter === 'all') newConversations = chats;
+    if (filter === "holders") {
+      newConversations = await getHoldersConversations(chats, address, CHAIN_ID);
+    }
+    if (filter === "portfolio") {
+      newConversations = await getPortfolioConversations(chats, address, CHAIN_ID);
+    }
+    if (filter === "all") newConversations = chats;
     newConversations = chats;
-    console.log(newConversations);
     return newConversations;
   };
 
@@ -206,7 +255,7 @@ const Inbox = () => {
           </Styled.Interface>
 
           {loading ? (
-            <>Loading...</>
+            <InboxSkeleton />
           ) : (
             <ConversationList
               userConversations={userConversations}

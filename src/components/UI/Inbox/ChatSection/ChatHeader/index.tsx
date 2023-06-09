@@ -1,11 +1,12 @@
-import { Typography, useMediaQuery } from "@mui/material";
-import { Breakpoints } from "styles/theme/breakpoints";
-import * as Styled from "./styles";
-import Avatar from "components/Avatar";
-import { parseIpfsImage } from "utilities/helpers";
+import { FC } from "react";
 import { useRouter } from "next/router";
-import { ProfileLocation } from "Locations";
+import { Typography, useMediaQuery } from "@mui/material";
+import Avatar from "components/Avatar";
 import Button from "components/Button";
+import { Breakpoints } from "styles/theme/breakpoints";
+import { parseIpfsImage } from "utilities/helpers";
+import { ProfileLocation } from "Locations";
+import * as Styled from "./styles";
 
 interface ChatHeaderProps {
   peerAddress?: string;
@@ -14,18 +15,18 @@ interface ChatHeaderProps {
   metokenSymbol?: string;
   onHideConversation: () => void;
   setFundsModalStatus: React.Dispatch<React.SetStateAction<string>>;
-  // handleSendInvite: () => void;
+  handleSendInvite: () => void;
 }
 
-const ChatHeader = ({
+const ChatHeader: FC<ChatHeaderProps> = ({
   peerAddress,
   displayName,
   image,
   metokenSymbol,
   onHideConversation,
   setFundsModalStatus,
-}: // handleSendInvite,
-ChatHeaderProps) => {
+  handleSendInvite,
+}) => {
   const sm = useMediaQuery(`(min-width: ${Breakpoints.sm}px)`);
   const router = useRouter();
 
@@ -71,9 +72,9 @@ ChatHeaderProps) => {
       </Styled.HeaderLeft>
       <Styled.HeaderRight>
         {metokenSymbol ? (
-          <Button>Send ${metokenSymbol}</Button>
+          <Button onClick={() => setFundsModalStatus("Open")}>Send ${metokenSymbol}</Button>
         ) : (
-          <Button>Invite to meTokens</Button>
+          <Button onClick={handleSendInvite}>Invite to meTokens</Button>
         )}
       </Styled.HeaderRight>
     </Styled.Header>

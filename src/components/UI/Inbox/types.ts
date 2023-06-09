@@ -1,3 +1,5 @@
+import { Message as TMessage } from "@xmtp/xmtp-js";
+
 export type Conversation = {
   id: string;
   last_sent: LastSent;
@@ -22,3 +24,15 @@ type With = {
   name: string;
   image: string;
 };
+
+export interface IFormattedConversation {
+  peerAddress: string;
+  messages: TMessage[];
+  latestMessage: TMessage;
+  lastSentOn: Date;
+  sendMessage?: (message: string) => Promise<void>;
+}
+
+export interface IUserSearchResult {
+  address: string;
+}

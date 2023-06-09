@@ -12,6 +12,7 @@ type InputProps = {
   name: string;
   value: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
   optional?: boolean;
   optionalText?: string;
   error?: string;
@@ -44,6 +45,7 @@ const CustomInput = ({
   style = {},
   subText,
   prependedLabel,
+  onKeyDown,
 }: InputProps) => {
   const hasError = error !== "";
   const hasOptionalText = optional || optionalText !== "Optional";
@@ -88,6 +90,7 @@ const CustomInput = ({
           name={name}
           placeholder={placeholder}
           onChange={e => onChange && onChange(e)}
+          onKeyDown={onKeyDown}
           value={value}
           rows={rows}
         />
