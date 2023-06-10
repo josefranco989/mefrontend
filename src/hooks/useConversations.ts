@@ -27,11 +27,9 @@ export const useConversation = (
 
   useEffect(() => {
     const getConvo = async () => {
-      console.log("Inside getConvo", client);
       if (!client) return;
       try {
         const conv = await client.conversations.newConversation(peerAddress);
-        console.log("CONV INSIDE TRY");
         setConversation(conv);
         setErrors({});
         // eslint-disable-next-line

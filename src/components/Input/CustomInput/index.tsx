@@ -1,5 +1,4 @@
 import Button from "components/Button";
-import { formatNumber } from "utilities/helpers";
 import dai from "@public/images/logos/dai.png";
 import * as Styled from "./styles";
 import { CSSProperties } from "react";
@@ -12,6 +11,7 @@ type InputProps = {
   name: string;
   value: string | number;
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
   optional?: boolean;
   optionalText?: string;
   error?: string;
@@ -21,6 +21,8 @@ type InputProps = {
   balance?: string;
   rightComponent?: () => JSX.Element;
   style?: CSSProperties;
+  inputStyles?: CSSProperties;
+  textAreaStyles?: CSSProperties;
   subText?: string;
   prependedLabel?: string;
 };
@@ -44,6 +46,9 @@ const CustomInput = ({
   style = {},
   subText,
   prependedLabel,
+  onKeyDown,
+  inputStyles,
+  textAreaStyles,
 }: InputProps) => {
   const hasError = error !== "";
   const hasOptionalText = optional || optionalText !== "Optional";
@@ -63,6 +68,7 @@ const CustomInput = ({
         <Styled.InputWrapper>
           {prependedLabel && <Styled.PrependLabel>{prependedLabel}</Styled.PrependLabel>}
           <Styled.Input
+            style={inputStyles}
             id={name}
             name={name}
             placeholder={placeholder}
@@ -84,10 +90,12 @@ const CustomInput = ({
         </Styled.InputWrapper>
       ) : (
         <Styled.TextArea
+          style={textAreaStyles}
           id={name}
           name={name}
           placeholder={placeholder}
           onChange={e => onChange && onChange(e)}
+          onKeyDown={onKeyDown}
           value={value}
           rows={rows}
         />

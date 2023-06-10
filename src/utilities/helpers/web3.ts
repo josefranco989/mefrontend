@@ -253,3 +253,16 @@ const targetPrice = (
   const exp = 1 / reserveWeight - 1;
   return (baseY / baseX ** exp) * targetSupply ** exp;
 };
+
+export const getMetokenEquivalentOfDAI = async (
+  metokenAddress: string,
+  metokenSymbol: string,
+  dai: string,
+): Promise<string | null> => {
+  if (!dai || dai === "") return null;
+  if (!(metokenAddress && metokenSymbol)) return null;
+  const bigNumber = parseCurrencyAsBigNumber(dai, "DAI");
+  const res = await calculateMeTokensMinted(metokenAddress, bigNumber);
+  const formattedCurrency = formatCurrency(res.toString(), "DAI");
+  return formattedCurrency;
+};

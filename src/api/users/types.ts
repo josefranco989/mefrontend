@@ -17,3 +17,8 @@ export enum Role {
   USER,
   GUEST,
 }
+
+export interface TokenThresholdResponse {
+  gateToken: string;
+  messageThreshold: number;
+}

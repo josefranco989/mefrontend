@@ -19,7 +19,7 @@ export const ButtonContainer = styled("button")(({ theme }) => ({
 
   "&.small": {
     fontSize: "12px",
-    padding: "8px",
+    padding: "10px",
   },
 
   "&.rounded": {

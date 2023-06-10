@@ -13,6 +13,8 @@ import { useOrbisContext } from "contexts/Orbis";
 import { toast } from "react-toastify";
 import { useAuth } from "contexts/Auth";
 import { useWallet } from "hooks/useWallet";
+import { ProfileChatModal } from "../Inbox/ChatSection/ProfileChatModal";
+import { WalletsModal } from "components/WalletButton/WalletsModal";
 
 const ActionsContainer = styled("div")(({ theme }) => ({
   display: "flex",
@@ -40,9 +42,12 @@ interface PrfileActions {
 const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => {
   const { address: ownerAddress } = profile;
   const [migraed, setMigrated] = useState(false);
+  const [openWalletsModal, setOpenWalletsModal] = useState(false);
   const { onFollow, onUnfollow, followings, connect } = useOrbisContext();
   const { signer } = useWallet();
-  const { hasMigrated, loading, orbisProfile } = useAuth();
+  const { hasMigrated, loading, orbisProfile, isConnected } = useAuth();
+
+  const [openXmtpNewMessage, setOpenXmtpNewMessage] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -52,6 +57,11 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
   }, []);
 
   const sm = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+
+  const handleOpenNewXmtpMessage = () => {
+    if (isConnected) setOpenXmtpNewMessage(true);
+    else setOpenWalletsModal(true);
+  };
 
   const handleUnFollow = async () => {
     const did = await getOrbisDidByAddress(ownerAddress);
@@ -124,12 +134,21 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
       </MeTokenActionButton>
       <MeTokenActionButton>
         <Tooltip title="Message">
-          <IconButton>
+          <IconButton onClick={() => handleOpenNewXmtpMessage()}>
             <RxEnvelopeClosed fontSize={"medium"} color={theme.palette.glass900} />
           </IconButton>
         </Tooltip>
         {sm && <div>Message</div>}
       </MeTokenActionButton>
+      {openXmtpNewMessage && profile && (
+        <ProfileChatModal
+          open={openXmtpNewMessage}
+          peerAddress={ownerAddress}
+          peerProfile={profile}
+          onClose={() => setOpenXmtpNewMessage(false)}
+        />
+      )}
+      <WalletsModal open={openWalletsModal} onClose={() => setOpenWalletsModal(false)} />
     </ActionsContainer>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { FC, useCallback, useEffect, useRef, useState } from "react";
 import { useChats } from "contexts/Chat";
 import { IFormattedConversation } from "contexts/Chat/types";
 import { useConversation } from "hooks/useConversations";
@@ -8,14 +8,28 @@ import { MeToken } from "web3/types";
 import * as Styled from "./styles";
 import ChatHeader from "./ChatHeader";
 import MessageList from "./MessageList";
+import { Composer } from "./Composer";
+import { SendFundsModal } from "components/SendFundsModal";
+import { getTransactionUrl } from "web3/helpers";
+import { toast } from "react-toastify";
+import { useMetokenContract } from "hooks/contracts/useMetokenContract";
+import { ADDRESS_ZERO } from "web3/constants";
+import { completeTransaction, createSpendTransaction } from "api/transactions";
+import { formatCurrency, getMetokenEquivalentOfDAI } from "utilities/helpers";
+import { getMetoken } from "web3/metoken";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { IOrbisProfile } from "utilities/types";
+import { getTokenThreshold } from "api/users";
 
 interface ChatProps {
   conversation: IFormattedConversation;
-  selfIdProfile?: SelfIdProfile;
+  selfIdProfile?: IOrbisProfile;
   onHideConversation: () => void;
 }
 
-const Chat = ({ conversation, selfIdProfile, onHideConversation }: ChatProps) => {
+const CHAIN_ID = process.env.NODE_PUBLIC_CHAIN_ID || "5";
+
+const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }) => {
   const { peerAddress } = conversation;
   const { sendMessage, messages, loading } = useConversation(peerAddress);
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
@@ -36,8 +50,10 @@ const Chat = ({ conversation, selfIdProfile, onHideConversation }: ChatProps) =>
   const [messageText, setMessageText] = useState("");
   const [peerGateToken, setPeerGateToken] = useState<string>("");
   const [daiEquivThreshold, setdaiEquivThreshold] = useState("");
-  const [peerMetoken, setPeerMetoken] = useState<MeToken | null>();
+  const [peerMetoken, setPeerMetoken] = useState<IMetokenDetails | null>();
   const [fetchingToken, setFetchingToken] = useState<boolean>(false);
+
+  const { transfer } = useMetokenContract(peerMetoken?.address.toLowerCase() || ADDRESS_ZERO);
 
   useEffect(() => {
     setMessageText("");
@@ -54,7 +70,131 @@ const Chat = ({ conversation, selfIdProfile, onHideConversation }: ChatProps) =>
     });
   };
 
+  const handleSendMessage = async () => {
+    if (messageText.trim() !== "") {
+      await sendMessage(messageText);
+      setMessageText("");
+      updateChats(peerAddress);
+      scrollToBottom();
+    }
+  };
+
+  const handleSendInvite = () => {
+    const inviteMessage =
+      "Hey! You should create a meToken. I’d love to invest in you! https://meTokens.com/create-token";
+    setMessageText(messageText + inviteMessage);
+  };
+
+  const onSendMeToken = async () => {
+    if (!(address && chainId && provider && peerMetoken && conversation)) return;
+    try {
+      setModalMessage("Sending tokens");
+      const tx = await transfer(conversation.peerAddress, amount, peerMetoken.symbol);
+      if (!tx) {
+        toast.error("Error sending meToken");
+        return;
+      }
+      setPaymentTx(getTransactionUrl(Number(CHAIN_ID), tx.hash));
+
+      const transaction = await createSpendTransaction({
+        from: address,
+        to: peerMetoken.ownerAddress.toLowerCase(),
+        hash: tx.hash,
+      });
+      if (!transaction) {
+        // eslint-disable-next-line no-console
+        console.error("Failed to email meToken owner");
+      }
+
+      const { status } = await tx.wait();
+
+      if (transaction) {
+        const success = await completeTransaction({ hash: tx.hash });
+        if (!success) {
+          // eslint-disable-next-line no-console
+          console.error("Failed to email meToken owner");
+        }
+      }
+
+      await sendMessage(description);
+
+      if (status === 1) {
+        setPaymentTx("");
+        setFundsModalStatus("Success");
+        toast.success("meToken successfully sent");
+        // refresh();
+      } else {
+        setPaymentTx("");
+        toast.error("Error sending meToken");
+      }
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error(e);
+      setFundsModalStatus("");
+      setPaymentTx("");
+      toast.error("Error sending meToken");
+    } finally {
+      setModalMessage("");
+      setPaymentTx("");
+    }
+  };
+
+  useEffect(() => {
+    (async () => {
+      if (!(address && provider && peerAddress)) return;
+      setFetchingToken(true);
+      try {
+        const token = await getMetoken(peerAddress, address);
+        if (!token) {
+          setFetchingToken(false);
+          setPeerMetoken(null);
+          setBalance("");
+          setPeerGateToken("");
+          setTokenThreshold("");
+          setdaiEquivThreshold("");
+          return;
+        }
+        setPeerMetoken(token);
+        setBalance(
+          formatCurrency(token.balance ? token.balance.toString() : "0", token.symbol || ""),
+        );
+        setTokenAddress(token.address || "");
+        const { gateToken, messageThreshold } = await getTokenThreshold(peerAddress);
+        if (messageThreshold) {
+          let thresh = messageThreshold.toString();
+          if (thresh.includes(".")) {
+            const integers = thresh.split(".")[0];
+            const decimals = thresh.split(".")[1];
+            const trimmedDecimals = decimals.length > 2 ? decimals.substring(0, 2) : decimals;
+            thresh = integers + "." + trimmedDecimals;
+          }
+          setPeerGateToken(gateToken);
+          setTokenThreshold(thresh);
+          if (gateToken === "DAI") {
+            const equivThresh = await getMetokenEquivalentOfDAI(
+              token.address || "",
+              token.symbol || "",
+              messageThreshold.toString(0),
+            );
+            setdaiEquivThreshold(equivThresh || "");
+          }
+        } else setTokenThreshold("");
+      } catch (error) {
+        // eslint-disable-next-line no-console
+        console.log(error);
+      } finally {
+        setFetchingToken(false);
+      }
+    })();
+  }, [address, provider, peerAddress]);
+
   const isLoading = fetchingToken || loading;
+
+  const peerHasToken = !!peerMetoken;
+  const hasEnoughBalance =
+    peerGateToken === "DAI"
+      ? Number(daiEquivThreshold) === 0 || Number(balance) > Number(daiEquivThreshold)
+      : Number(tokenThreshold) === 0 || Number(balance) > Number(tokenThreshold);
 
   return (
     <Styled.ChatContainer>
@@ -64,20 +204,50 @@ const Chat = ({ conversation, selfIdProfile, onHideConversation }: ChatProps) =>
         <Styled.InnerContainer>
           <ChatHeader
             peerAddress={conversation.peerAddress}
-            displayName={selfIdProfile?.name}
-            image={selfIdProfile?.image?.original?.src}
+            displayName={selfIdProfile?.username}
+            image={selfIdProfile?.pfp}
             metokenSymbol={peerMetoken?.symbol}
             onHideConversation={onHideConversation}
             setFundsModalStatus={setFundsModalStatus}
-            // handleSendInvite={handleSendInvite}
+            handleSendInvite={handleSendInvite}
           />
           <Styled.ChatSection>
             <MessageList messages={messages} messagesEndRef={messagesEndRef} />
-            AA
           </Styled.ChatSection>
 
-          <div style={{ background: "#F8FAFC", paddingBottom: "12px" }}></div>
+          <div style={{ background: "#F8FAFC", paddingBottom: "12px" }}>
+            <Composer
+              peerHasToken={peerHasToken}
+              hasEnoughBalance={hasEnoughBalance}
+              messageText={messageText}
+              setMessageText={setMessageText}
+              handleSendMessage={handleSendMessage}
+            />
+          </div>
         </Styled.InnerContainer>
+      )}
+      {peerMetoken && (
+        <SendFundsModal
+          amount={amount}
+          balance={balance}
+          balanceLocked={peerMetoken.balanceLocked}
+          hubId={peerMetoken.hubId}
+          description={description}
+          onClose={() => setFundsModalStatus("")}
+          onFinish={onSendMeToken}
+          open={!!fundsModalStatus}
+          ownerAddress={peerAddress}
+          ownerImage={selfIdProfile?.pfp}
+          ownerName={selfIdProfile?.username}
+          pooled={peerMetoken.balancePooled}
+          sending={!!paymentTx}
+          setAmount={setAmount}
+          setDescription={setDescription}
+          success={fundsModalStatus === "Success"}
+          supply={peerMetoken.supply}
+          tokenAddress={tokenAddress}
+          tokenSymbol={peerMetoken.symbol || ""}
+        />
       )}
     </Styled.ChatContainer>
   );

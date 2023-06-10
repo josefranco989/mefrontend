@@ -56,24 +56,22 @@ export const Filters = styled("div")(({ theme }) => ({
   gridGap: "12px",
 }));
 
-export const TextButton = styled("button")(({ theme }) => ({
-  fontWeight: "500",
+interface TextButtonprops {
+  active: boolean;
+}
+
+export const TextButton = styled("button", {
+  shouldForwardProp: prop => prop !== "active",
+})<TextButtonprops>(({ theme, active }) => ({
+  fontWeight: active ? "700" : "500",
   fontSize: "16px",
   lineHeight: "20px",
-  color: theme.palette.gray5,
+  color: active ? theme.palette.black : theme.palette.gray5,
   backgroundColor: "transparent",
   border: "none",
   cursor: "pointer",
   "&:hover": {
-    color: theme.palette.gray2,
-  },
-  "&.selected": {
-    fontWeight: "700",
-    color: theme.palette.black,
-    "&:hover": {
-      fontWeight: "700",
-      color: theme.palette.black,
-    },
+    color: active ? theme.palette.black : theme.palette.gray2,
   },
 }));
 
@@ -126,6 +124,7 @@ export const Input = styled("input")(({ theme }) => ({
   border: "none",
   color: theme.palette.glass900,
   width: "100%",
+  outline: "none",
   "&::placeholder": {
     color: theme.palette.glass400,
   },

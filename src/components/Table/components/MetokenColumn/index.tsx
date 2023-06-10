@@ -21,7 +21,6 @@ export default function MeTokenColumn({
   ownerName,
   symbol,
 }: MeTokenColumnProps): JSX.Element {
-  console.log({ address, image });
   return (
     <ColumnWrapper>
       <Avatar address={address} height={40} image={image} width={40} />

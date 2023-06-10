@@ -22,8 +22,6 @@ const Message = ({ message, dateHasChanged }: MessageProps) => {
 
   const you = message.senderAddress?.toLowerCase() === address?.toLowerCase();
 
-  console.log("INSIDE MSG>>> ", message.senderAddress?.toLowerCase(), address);
-
   return (
     <Styled.Container>
       {dateHasChanged && (

@@ -1,7 +1,7 @@
 import { axiosClient } from "api";
 import { IListUser, IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
-import { IUpdateUserArgs } from "./types";
+import { IUpdateUserArgs, TokenThresholdResponse } from "./types";
 import { IOrbisProfile } from "utilities/types";
 import axios from "axios";
 
@@ -40,6 +40,13 @@ export const getMigrationStatus = async (address: string) => {
   return response.data;
 };
 
+export const getTokenThreshold = async (address: string) => {
+  const response = await axiosClient.get<TokenThresholdResponse>(
+    `/user/message-threshold/${address}`,
+  );
+  return response.data;
+};
+
 export async function setUserAttribute<T>(attrName: string, attrValue: T): Promise<boolean> {
   const response = await axiosClient.patch(`/user/attribute`, {
     key: attrName,
@@ -65,35 +72,6 @@ export const getProfile = async () => {
   const response = await axiosClient.get<IUser>("/user/profile");
   return response.data;
 };
-
-interface IUserInitialize {
-  address: string;
-  email?: string;
-  ens?: string | null | undefined;
-  description?: string;
-  name: string;
-  metoken?: {
-    address: string | undefined;
-    name: string;
-    symbol: string;
-  };
-  image?: {
-    original: {
-      src: string;
-      mimeType: string;
-      height: number;
-      width: number;
-    };
-  };
-  background?: {
-    original: {
-      src: string;
-      mimeType: string;
-      height: number;
-      width: number;
-    };
-  };
-}
 
 export const initializeProfile = async (payload: IUpdateUserArgs) => {
   // initializeProfile -> Patch Request to /user/profile
