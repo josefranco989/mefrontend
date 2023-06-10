@@ -15,10 +15,11 @@ import { toast } from "react-toastify";
 import { useMetokenContract } from "hooks/contracts/useMetokenContract";
 import { ADDRESS_ZERO } from "web3/constants";
 import { completeTransaction, createSpendTransaction } from "api/transactions";
-import { formatCurrency } from "utilities/helpers";
+import { formatCurrency, getMetokenEquivalentOfDAI } from "utilities/helpers";
 import { getMetoken } from "web3/metoken";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { IOrbisProfile } from "utilities/types";
+import { getTokenThreshold } from "api/users";
 
 interface ChatProps {
   conversation: IFormattedConversation;
@@ -158,28 +159,26 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
           formatCurrency(token.balance ? token.balance.toString() : "0", token.symbol || ""),
         );
         setTokenAddress(token.address || "");
-        // const thresholdRes = await getTokenThreshold(peerAddress);
-        // const { message_token_threshold, gate_token } = await thresholdRes.json();
-        // if (message_token_threshold) {
-        //   let thresh = message_token_threshold as string;
-        //   if (thresh.includes(".")) {
-        //     const integers = thresh.split(".")[0];
-        //     const decimals = thresh.split(".")[1];
-        //     const trimmedDecimals = decimals.length > 2 ? decimals.substring(0, 2) : decimals;
-        //     thresh = integers + "." + trimmedDecimals;
-        //   }
-        //   setPeerGateToken(gate_token);
-        //   setTokenThreshold(thresh);
-        //   if (gate_token === "DAI") {
-        //     const equivThresh = await getMetokenEquivalentOfDAI(
-        //       provider,
-        //       token.address || "",
-        //       token.symbol || "",
-        //       message_token_threshold,
-        //     );
-        //     setdaiEquivThreshold(equivThresh || "");
-        //   }
-        // } else setTokenThreshold("");
+        const { gateToken, messageThreshold } = await getTokenThreshold(peerAddress);
+        if (messageThreshold) {
+          let thresh = messageThreshold.toString();
+          if (thresh.includes(".")) {
+            const integers = thresh.split(".")[0];
+            const decimals = thresh.split(".")[1];
+            const trimmedDecimals = decimals.length > 2 ? decimals.substring(0, 2) : decimals;
+            thresh = integers + "." + trimmedDecimals;
+          }
+          setPeerGateToken(gateToken);
+          setTokenThreshold(thresh);
+          if (gateToken === "DAI") {
+            const equivThresh = await getMetokenEquivalentOfDAI(
+              token.address || "",
+              token.symbol || "",
+              messageThreshold.toString(0),
+            );
+            setdaiEquivThreshold(equivThresh || "");
+          }
+        } else setTokenThreshold("");
       } catch (error) {
         // eslint-disable-next-line no-console
         console.log(error);

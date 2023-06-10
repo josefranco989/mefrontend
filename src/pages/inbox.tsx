@@ -106,6 +106,7 @@ const Inbox = () => {
   }, [connected, conversations]);
 
   useEffect(() => {
+    if (connected) return;
     (async () => {
       const filteredConversation = await getFilteredConversations(convFilter);
       if (debouncedSearchInput === "") {
@@ -190,9 +191,17 @@ const Inbox = () => {
               <Styled.Interface>
                 <Styled.InterfaceTop>
                   <Styled.Search>
-                    <Styled.Input placeholder="Search inbox" style={{ border: "none" }} />
+                    <SearchIcon
+                      fontSize="inherit"
+                      sx={{ mr: "12px", fontSize: "24px", lineHeight: "24px" }}
+                    />
+                    <Styled.Input
+                      placeholder="Search inbox"
+                      value={searchInput}
+                      onChange={e => setSearchInput(e.target.value)}
+                    />
                   </Styled.Search>
-                  <Button onClick={() => setOpenModal(true)} rounded size="small">
+                  <Button onClick={handleConenctXmtp} rounded size="small">
                     New Message
                   </Button>
                 </Styled.InterfaceTop>
