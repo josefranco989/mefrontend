@@ -12,6 +12,7 @@ import { IconButton, Typography, useMediaQuery } from "@mui/material";
 import { CloseOutlined } from "@mui/icons-material";
 import * as Styled from "./styles";
 import { breakpoints } from "styles/theme";
+import { useRouter } from "next/router";
 
 interface INewConversationModal {
   onClose: () => void;
@@ -28,6 +29,8 @@ export const NewConversationModal = ({
   const [recipient, setRecipient] = useState<string>(prefilledAddress);
   const [isSendingMessage, setIsSendingMessage] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  const router = useRouter();
 
   const checkSumAddress = useMemo(() => {
     const isValid = ethers.utils.isAddress(recipient);
@@ -46,7 +49,7 @@ export const NewConversationModal = ({
       await sendMessage(message);
       toast.success("Message sent");
       if (location.pathname !== InboxLocation) {
-        // history.push(InboxLocation, { recipient });
+        router.push({ pathname: InboxLocation, query: { recipient } });
       }
     } catch (e) {
       // eslint-disable-next-line no-console
@@ -67,7 +70,6 @@ export const NewConversationModal = ({
     if (connected || !signer) return;
     setLoading(true);
     try {
-      // const signer = provider.getSigner();
       connectXmtp(signer);
       await initXmtp(signer);
       setLoading(false);
