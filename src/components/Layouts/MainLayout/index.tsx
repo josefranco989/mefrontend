@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
 import Sidebar from "components/Sidebar";
 import MeTokensAppBar from "components/Navbar/index";
+import Footer from "./Footer";
 
 const Breakpoints = {
   xs: 320,
@@ -32,6 +33,7 @@ const MainLayout = ({ children }: { children: ReactNode }) => {
       {/* <MeTokensAppBar /> */}
       <Sidebar />
       <Content>{children}</Content>
+      <Footer />
     </Container>
   );
 };
