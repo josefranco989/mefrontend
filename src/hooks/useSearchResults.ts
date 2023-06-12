@@ -26,7 +26,6 @@ const handleSearchResults = async (query: string) => {
     sanitizedQuery = await infuraProvider.resolveName(query);
   }
   const dbUsers = await getSearchResults(sanitizedQuery || query);
-  console.log({ dbUsers });
   const addresses = dbUsers.map(item => item.address);
   const { meTokens } = await getMetokens(+chainId, 1000, "1W", addresses);
   const metokenMap = new Map<string, TokenDetails>(

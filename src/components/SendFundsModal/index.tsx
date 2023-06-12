@@ -1,34 +1,25 @@
-import { getPublicProfile } from "api/users";
+import { useEffect, useMemo, useState } from "react";
+import { BigNumber, utils } from "ethers";
+import { Box, IconButton, Tooltip, Typography, useMediaQuery } from "@mui/material";
+import { CloseOutlined, InfoOutlined } from "@mui/icons-material";
+import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import { useDebounce } from "hooks/useDebounce";
+import { useWallet } from "hooks/useWallet";
 import Button from "components/Button";
 import CustomInput from "components/Input/CustomInput";
 import TokenInput from "components/Input/TokenInput";
-import closeIcon from "components/Modal/images/exit.svg";
-import { useWallet } from "hooks/useWallet";
-import { BigNumber, utils } from "ethers";
-// import { useDebounce } from "hooks/useDebounce";
-import { Box, IconButton, Tooltip, Typography, useMediaQuery } from "@mui/material";
-import openInNew from "images/openInNew.svg";
-import { useEffect, useMemo, useState } from "react";
-// import { createUseStyles, useTheme } from "react-jss";
-// import Spinner from 'components/Spinner';
-// import { MeTokensTheme } from "theme";
-import { SelfIdProfile } from "utils/selfId";
-import { formatCurrency, formatNumber, parseCurrencyAsBigNumber } from "utilities/helpers";
-// import { Breakpoints, formatCurrency, formatNumber, parseCurrencyAsBigNumber } from "utils/utils";
-import { getHubDetails } from "web3/hub";
-// import { calculateAssetsReturned } from "web3/metoken";
-
 import { Modal } from "components/Modal";
+import openInNew from "images/openInNew.svg";
+import {
+  formatCurrency,
+  formatNumber,
+  getShortenedAddress,
+  parseCurrencyAsBigNumber,
+} from "utilities/helpers";
+import { getHubDetails } from "web3/hub";
 import { breakpoints } from "styles/theme";
-import { useFoundryContract } from "hooks/contracts/useFoundryContract";
-import { useDebounce } from "hooks/useDebounce";
 import theme from "styles/theme/theme";
-
 import * as Styled from "./styles";
-import { CloseOutlined, InfoOutlined } from "@mui/icons-material";
-import { IOrbisProfile } from "utilities/types";
-
-const { REACT_APP_DIAMOND_CONTRACT } = process.env;
 
 type ISendFundsModal = {
   amount: string;
@@ -56,56 +47,32 @@ export function SendFundsModal({
   amount,
   balance,
   description,
-  hubId,
   onClose,
   onFinish,
   open,
   ownerAddress,
   ownerImage,
   ownerName,
-  pooled,
   sending,
   setAmount,
   setDescription,
   success,
-  supply,
   tokenAddress,
   tokenSymbol,
 }: ISendFundsModal): JSX.Element {
   const { address, provider } = useWallet();
-  //   const styles = useStyles();
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
   const debouncedAmount = useDebounce(amount, 500);
 
   const [bonus, setBonus] = useState<BigNumber>(BigNumber.from("0"));
   const [spendValue, setSpendValue] = useState<BigNumber>(BigNumber.from("0"));
   const [tokenValue, setTokenValue] = useState<BigNumber>(BigNumber.from("0"));
-  const [ownerProfile, setOwnerProfile] = useState<IOrbisProfile>();
 
   const { calculateAssetsReturned } = useFoundryContract();
 
   useEffect(() => {
-    if (!ownerAddress) return;
     (async () => {
-      const ownerSelfIdProfie = await getPublicProfile(ownerAddress);
-      setOwnerProfile(ownerSelfIdProfie);
-    })();
-  }, [ownerAddress]);
-
-  useEffect(() => {
-    (async () => {
-      if (
-        !(
-          ownerAddress &&
-          pooled &&
-          provider &&
-          REACT_APP_DIAMOND_CONTRACT &&
-          supply &&
-          tokenAddress &&
-          address
-        )
-      )
-        return;
+      if (!(ownerAddress && provider && tokenAddress && address)) return;
       if (!debouncedAmount) {
         setTokenValue(BigNumber.from("0"));
         setBonus(BigNumber.from("0"));
@@ -144,17 +111,7 @@ export function SendFundsModal({
         }
       }
     })();
-  }, [
-    debouncedAmount,
-    hubId,
-    pooled,
-    provider,
-    address,
-    tokenAddress,
-    ownerAddress,
-    supply,
-    tokenSymbol,
-  ]);
+  }, [debouncedAmount, provider, address, tokenAddress, ownerAddress, tokenSymbol]);
 
   useEffect(() => {
     setAmount("");
@@ -193,14 +150,16 @@ export function SendFundsModal({
             color={theme.palette.glass900}
             style={{ marginBottom: "4px" }}
           >
-            {`Send ${tokenSymbol} to ${ownerProfile?.username}`}
+            {`Send ${tokenSymbol} to ${ownerName || getShortenedAddress(ownerAddress || "")}`}
           </Typography>
           <Typography
             variant="p_sm"
             color={theme.palette.glass400}
             style={{ marginInline: "auto" }}
           >
-            {`Do you need to pay ${ownerProfile?.username} for some goods or services? Pay
+            {`Do you need to pay ${
+              ownerName || getShortenedAddress(ownerAddress || "")
+            } for some goods or services? Pay
             them in their meToken!`}
           </Typography>
         </Box>

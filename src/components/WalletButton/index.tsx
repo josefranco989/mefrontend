@@ -6,6 +6,8 @@ import { CloseOutlined } from "@mui/icons-material";
 import { formatAddress } from "utilities/helpers";
 import { parseIpfsImage } from "utilities/helpers/web3";
 import { useAuth } from "contexts/Auth";
+import makeBlockie from "ethereum-blockies-base64";
+import { ADDRESS_ZERO } from "web3/constants";
 import * as Styled from "./styled";
 
 export function WalletConnectButton({ text, style }: { text?: string; style?: any }) {
@@ -29,13 +31,13 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
       setButtonText("Connecting...");
       return;
     }
-    if (isConnected) {
-      const formattedAddress = formatAddress(address, ensName);
-      setButtonText(formattedAddress);
-      setAvatarImg(parseIpfsImage(profile?.pfp || ""));
+    if (!isConnected) {
+      setButtonText("Connect Wallet");
       return;
     }
-    setButtonText(text || "Connect Wallet");
+    const formattedAddress = formatAddress(address, ensName);
+    setButtonText(formattedAddress);
+    setAvatarImg(parseIpfsImage(profile?.pfp || "") || makeBlockie(address || ADDRESS_ZERO));
   }, [isConnected, loading, profile, address, ensName]);
 
   const handleWalletButtonClick = () => {
@@ -72,7 +74,7 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
       >
         {avatarImg !== "" && <Styled.Avatar src={avatarImg} />}
         <Typography sx={{ textTransform: "none" }} variant="ui_sm">
-          {buttonText}
+          {text || buttonText}
         </Typography>
       </Styled.WalletButton>
 

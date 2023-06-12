@@ -44,3 +44,23 @@ export const TIMEFRAME_TO_SECONDS: { [key: string]: number } = {
   // TODO: Figure out urql pagination technique to include all. Make all same as year for now
   ALL: Math.round((Date.now() - MILLISECONDS_YEAR) / 1000),
 };
+
+export const getRelativeTime = (timestamp: number): string => {
+  timestamp = Number(timestamp);
+  if (isNaN(timestamp)) return "";
+
+  const msInMinute = 60 * 1000;
+  const msInHour = msInMinute * 60;
+  const msInDay = msInHour * 24;
+  const msInMonth = msInDay * 30;
+  const msInYear = msInDay * 365;
+
+  const elapsed = new Date().getTime() - timestamp;
+
+  if (elapsed < msInMinute) return Math.floor(elapsed / 1000) + "s ago";
+  if (elapsed < msInHour) return Math.floor(elapsed / msInMinute) + "m ago";
+  if (elapsed < msInDay) return Math.floor(elapsed / msInHour) + "h ago";
+  if (elapsed < msInMonth) return Math.floor(elapsed / msInDay) + "d ago";
+  if (elapsed < msInYear) return Math.floor(elapsed / msInMonth) + "mo ago";
+  return Math.floor(elapsed / msInYear) + "y ago";
+};

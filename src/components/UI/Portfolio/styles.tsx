@@ -7,6 +7,7 @@ export const Content = styled("div")(({ theme }) => ({
 
 export const Section = styled("div")(({ theme }) => ({
   paddingInline: "16px",
+  width: "90vw",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
     paddingInline: "0px",
   },

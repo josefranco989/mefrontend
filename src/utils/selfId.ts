@@ -72,8 +72,6 @@ import { providers } from "ethers";
 const { NEXT_PUBLIC_CHAIN_ID, NEXT_PUBLIC_CERAMIC_NODE_URL, NEXT_PUBLIC_CERAMIC_NETWORK } =
   process.env;
 
-console.log({ NEXT_PUBLIC_CHAIN_ID, NEXT_PUBLIC_CERAMIC_NODE_URL, NEXT_PUBLIC_CERAMIC_NETWORK });
-
 const ceramicNodeUrl = NEXT_PUBLIC_CERAMIC_NODE_URL || "";
 const ceramicNetwork =
   (NEXT_PUBLIC_CERAMIC_NETWORK as ConnectNetwork) || ("testnet-clay" as ConnectNetwork);

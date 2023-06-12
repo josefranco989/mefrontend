@@ -4,6 +4,8 @@ import CssBaseline from "@mui/material/CssBaseline";
 import Drawer from "@mui/material/Drawer";
 import MeTokensAppBar from "components/Navbar/index";
 import MenuItems from "./MenuItems";
+import MenuItemsMobile from "./MenuItemsMobile";
+import { WalletConnectButton } from "components/WalletButton";
 
 const drawerWidth = 240;
 
@@ -19,6 +21,13 @@ export default function Sidebar(props: Props) {
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
+  const [state, setState] = React.useState({
+    top: false,
+    left: false,
+    bottom: false,
+    right: true,
+  });
+
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
@@ -27,7 +36,7 @@ export default function Sidebar(props: Props) {
 
   return (
     <>
-      {/* <MeTokensAppBar /> */}
+      <MeTokensAppBar handleDrawerToggle={handleDrawerToggle} />
 
       <Box
         sx={{
@@ -52,6 +61,7 @@ export default function Sidebar(props: Props) {
             container={container}
             variant="temporary"
             open={mobileOpen}
+            anchor={"right"}
             onClose={handleDrawerToggle}
             ModalProps={{
               keepMounted: true, // Better open performance on mobile.
@@ -60,10 +70,16 @@ export default function Sidebar(props: Props) {
               zIndex: 1,
               border: 0,
               display: { xs: "block", sm: "none" },
-              "& .MuiDrawer-paper": { boxSizing: "border-box", width: drawerWidth, border: 0 },
+              "& .MuiDrawer-paper": { boxSizing: "border-box", width: 300, border: 0 },
             }}
           >
-            <MenuItems />
+            <div style={{ height: "100%", position: "relative" }}>
+              <MenuItemsMobile />
+
+              <div style={{ position: "absolute", bottom: "16px", paddingLeft: "16px" }}>
+                <WalletConnectButton />
+              </div>
+            </div>
           </Drawer>
 
           <Drawer

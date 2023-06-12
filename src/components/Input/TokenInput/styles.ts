@@ -14,7 +14,6 @@ export const Input = styled("input")(({ theme }) => ({
   border: "none",
   color: theme.palette.glass900,
   outline: "none",
-  maxWidth: "60px",
   "&::placeholder": {
     color: theme.palette.glass400,
   },
