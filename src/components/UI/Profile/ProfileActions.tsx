@@ -114,7 +114,9 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
   return (
     <ActionsContainer>
       <ShouldRender condition={ownProfile}>
-        <Button onClick={() => router.push("/settings?tab=profile")}>Edit Profile</Button>
+        <Button onClick={() => router.push("/settings?tab=profile")} rounded size="small">
+          Edit Profile
+        </Button>
       </ShouldRender>
       <ShouldRender condition={!ownProfile}>
         <>

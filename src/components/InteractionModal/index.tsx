@@ -22,20 +22,30 @@ export const InteractionModal: FC<ITokenOwnershipModal> = ({ onClose, open, text
         width: "90%",
       }}
     >
-      <Spinner />
-      <Styled.CreatingText variant="ui_text3">{text}</Styled.CreatingText>
-      {txUrl ? (
-        <Styled.Caption variant="ui_sm">
-          View transaction on etherscan{" "}
-          <a href={txUrl} rel="noreferrer" target="_blank">
-            <OpenInNew />
-          </a>
-        </Styled.Caption>
-      ) : (
-        <Styled.Caption variant="ui_sm">
-          Please wait - this can take a couple of minutes
-        </Styled.Caption>
-      )}
+      <Styled.CenterDiv>
+        <Spinner style={{ padding: "0" }} />
+        <Styled.CreatingText variant="ui_text3">{text}</Styled.CreatingText>
+        {txUrl ? (
+          <Styled.Caption variant="ui_sm">
+            View transaction on etherscan{" "}
+            <a
+              href={txUrl}
+              rel="noreferrer"
+              target="_blank"
+              style={{
+                margin: "2px 0px 0px 8px",
+                width: "18px",
+              }}
+            >
+              <OpenInNew />
+            </a>
+          </Styled.Caption>
+        ) : (
+          <Styled.Caption variant="ui_sm">
+            Please wait - this can take a couple of minutes
+          </Styled.Caption>
+        )}
+      </Styled.CenterDiv>
     </Modal>
   );
 };
