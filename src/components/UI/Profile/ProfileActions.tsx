@@ -15,6 +15,9 @@ import { useAuth } from "contexts/Auth";
 import { useWallet } from "hooks/useWallet";
 import { ProfileChatModal } from "../Inbox/ChatSection/ProfileChatModal";
 import { WalletsModal } from "components/WalletButton/WalletsModal";
+import { ShouldRender } from "components/ShoulRender";
+import Button from "components/Button";
+import { useRouter } from "next/router";
 
 const ActionsContainer = styled("div")(({ theme }) => ({
   display: "flex",
@@ -47,7 +50,11 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
   const { signer } = useWallet();
   const { hasMigrated, loading, orbisProfile, isConnected } = useAuth();
 
+  const { address: currentUserAddress } = useWallet();
+
   const [openXmtpNewMessage, setOpenXmtpNewMessage] = useState(false);
+
+  const router = useRouter();
 
   useEffect(() => {
     (async () => {
@@ -102,44 +109,53 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
 
   const showFollowButton = !loading && !!orbisProfile;
 
+  const ownProfile = currentUserAddress?.toLowerCase() === ownerAddress?.toLowerCase();
+
   return (
     <ActionsContainer>
-      {showFollowButton &&
-        (isFollowing ? (
+      <ShouldRender condition={ownProfile}>
+        <Button onClick={() => router.push("/settings?tab=profile")}>Edit Profile</Button>
+      </ShouldRender>
+      <ShouldRender condition={!ownProfile}>
+        <>
+          {showFollowButton &&
+            (isFollowing ? (
+              <MeTokenActionButton>
+                <Tooltip title="Unfollow">
+                  <IconButton onClick={handleUnFollow}>
+                    <RiUserUnfollowLine fontSize={"medium"} color={theme.palette.glass900} />
+                  </IconButton>
+                </Tooltip>
+                {sm && <div>Unfollow</div>}
+              </MeTokenActionButton>
+            ) : (
+              <MeTokenActionButton>
+                <Tooltip title="Follow">
+                  <IconButton onClick={handleFollow}>
+                    <RiUserFollowLine fontSize={"medium"} color={theme.palette.glass900} />
+                  </IconButton>
+                </Tooltip>
+                {sm && <div>Follow</div>}
+              </MeTokenActionButton>
+            ))}
           <MeTokenActionButton>
-            <Tooltip title="Unfollow">
-              <IconButton onClick={handleUnFollow}>
-                <RiUserUnfollowLine fontSize={"medium"} color={theme.palette.glass900} />
+            <Tooltip title="Send">
+              <IconButton onClick={() => setFundsModalStatus("Open")}>
+                <FiDollarSign fontSize={"medium"} color={theme.palette.glass900} />
               </IconButton>
             </Tooltip>
-            {sm && <div>Unfollow</div>}
+            {sm && <div>Send</div>}
           </MeTokenActionButton>
-        ) : (
           <MeTokenActionButton>
-            <Tooltip title="Follow">
-              <IconButton onClick={handleFollow}>
-                <RiUserFollowLine fontSize={"medium"} color={theme.palette.glass900} />
+            <Tooltip title="Message">
+              <IconButton onClick={() => handleOpenNewXmtpMessage()}>
+                <RxEnvelopeClosed fontSize={"medium"} color={theme.palette.glass900} />
               </IconButton>
             </Tooltip>
-            {sm && <div>Follow</div>}
+            {sm && <div>Message</div>}
           </MeTokenActionButton>
-        ))}
-      <MeTokenActionButton>
-        <Tooltip title="Send">
-          <IconButton onClick={() => setFundsModalStatus("Open")}>
-            <FiDollarSign fontSize={"medium"} color={theme.palette.glass900} />
-          </IconButton>
-        </Tooltip>
-        {sm && <div>Send</div>}
-      </MeTokenActionButton>
-      <MeTokenActionButton>
-        <Tooltip title="Message">
-          <IconButton onClick={() => handleOpenNewXmtpMessage()}>
-            <RxEnvelopeClosed fontSize={"medium"} color={theme.palette.glass900} />
-          </IconButton>
-        </Tooltip>
-        {sm && <div>Message</div>}
-      </MeTokenActionButton>
+        </>
+      </ShouldRender>
       {openXmtpNewMessage && profile && (
         <ProfileChatModal
           open={openXmtpNewMessage}
