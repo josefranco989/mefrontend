@@ -6,6 +6,7 @@ import MeTokensAppBar from "components/Navbar/index";
 import MenuItems from "./MenuItems";
 import MenuItemsMobile from "./MenuItemsMobile";
 import { WalletConnectButton } from "components/WalletButton";
+import Banner from "components/Banner";
 
 const drawerWidth = 240;
 
@@ -28,8 +29,15 @@ export default function Sidebar(props: Props) {
     right: true,
   });
 
+  const [showBanner, setShowBanner] = React.useState(true);
+
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
+  };
+
+  const onCloseBanner = () => {
+    setShowBanner(false);
+    sessionStorage.setItem("showBanner", "false");
   };
 
   const container = window !== undefined ? () => window().document.body : undefined;
@@ -37,6 +45,8 @@ export default function Sidebar(props: Props) {
   return (
     <>
       <MeTokensAppBar handleDrawerToggle={handleDrawerToggle} />
+
+      {showBanner && <Banner onCloseBanner={onCloseBanner} />}
 
       <Box
         sx={{
@@ -90,7 +100,7 @@ export default function Sidebar(props: Props) {
             }}
             open
           >
-            <MenuItems />
+            <MenuItems showBanner={showBanner} />
           </Drawer>
         </Box>
       </Box>
