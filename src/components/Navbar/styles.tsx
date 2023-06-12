@@ -12,7 +12,8 @@ export const Container = styled("div")(({ theme }) => ({
   paddingInline: "16px",
   position: "fixed",
   top: 0,
-  width: "100%",
+  // width: "100%",
+  width: "100vw",
   zIndex: 100,
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     paddingInline: "32px",
