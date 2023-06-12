@@ -41,6 +41,12 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
   const { ref, inView } = useInView();
 
   useEffect(() => {
+    setSkipTransactions(0);
+    setFetchedTransaction([]);
+    setTableFilter(TABLE_FILTERS[0]);
+  }, [metoken]);
+
+  useEffect(() => {
     if (fetchingTransaction) return;
     if (inView) setSkipTransactions(skipTransactions + 12);
     // eslint-disable-next-line react-hooks/exhaustive-deps
