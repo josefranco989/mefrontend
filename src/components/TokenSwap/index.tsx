@@ -27,10 +27,14 @@ import { ArrowForward, InfoOutlined } from "@mui/icons-material";
 import SwapVertOutlinedIcon from "@mui/icons-material/SwapVertOutlined";
 import daiLog from "@public/images/logos/dai.png";
 import theme from "styles/theme/theme";
+import { useRouter } from "next/router";
+import { InteractionModal } from "components/InteractionModal";
+import { getTransactionUrl } from "web3/helpers";
 import * as Styled from "./styles";
 
 const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO;
 const VAULT_CONTRACT = process.env.NEXT_PUBLIC_VAULT_CONTRACT || ADDRESS_ZERO;
+const CHAIN_ID = process.env.CHAIN_ID || 5;
 
 // Dinamic Components (with no SSR)
 const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
@@ -80,6 +84,17 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
 
   const isSourceDai = sourceToken.symbol === "DAI";
 
+  const { pathname } = useRouter();
+
+  useEffect(() => {
+    setSourceToken(liquidTokens[0]);
+    setTargetToken({
+      address: metoken.address,
+      image: metoken.image || "",
+      symbol: metoken.symbol,
+    });
+  }, [pathname, metoken]);
+
   useEffect(() => {
     if (!provider || !address) return;
     if (!isConnected) return;
@@ -123,17 +138,23 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
     if (!(address && provider)) return;
     // Approve DAI allowance if not already
     try {
-      if (!hasApprovedDai) await daiContract.approve(VAULT_CONTRACT);
+      if (!hasApprovedDai) {
+        setModalMessage("Approving DAI");
+        await daiContract.approve(VAULT_CONTRACT);
+      }
     } catch (error) {
+      setModalMessage("");
       toast.error("Error approving DAI");
     }
     // Mint metokens
     try {
+      setModalMessage("Minting meTokens");
       const tx = await mint(metoken.address, sourceInput, address);
       if (!tx) {
         toast.error("Mint transaction failed");
         return;
       }
+      setTransactionUrl(getTransactionUrl(Number(CHAIN_ID), tx.hash));
       const dbPendingTx = await createBuyTransaction({
         to: metoken.ownerAddress,
         from: address,
@@ -152,6 +173,9 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
       // eslint-disable-next-line no-console
       console.log(error);
       toast.error(`Error minting ${metoken.symbol}`);
+    } finally {
+      setModalMessage("");
+      setTransactionUrl("");
     }
   };
 
@@ -159,11 +183,13 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
     if (!(address && provider)) return;
     // Burn metokens
     try {
+      setModalMessage("Burning meTokens");
       const tx = await burn(metoken.address, address, sourceInput);
       if (!tx) {
         toast.error("Burn transaction failed");
         return;
       }
+      setTransactionUrl(getTransactionUrl(Number(CHAIN_ID), tx.hash));
       const dbPendingTx = await createSellTransaction({
         to: metoken.ownerAddress,
         from: address,
@@ -181,6 +207,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
     } catch (error) {
       // eslint-disable-next-line no-console
       console.log(error);
+      setModalMessage("");
+      setTransactionUrl("");
       toast.error(`Error burning ${metoken.symbol}`);
     }
   };
@@ -403,6 +431,12 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           This user has not created a metoken yet
         </Typography>
       </ShouldRender>
+      <InteractionModal
+        open={!!modalMessage}
+        onClose={() => setModalMessage("")}
+        text={modalMessage}
+        txUrl={transactionUrl}
+      />
     </Styled.TokenSwapContainer>
   );
 };

@@ -12,6 +12,8 @@ import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
 import ServicesSettings from "components/UI/Settings/ServicesSettings";
 import { withAuth } from "hoc";
+import { AppsSettings } from "components/UI/Settings/Apps";
+import { NotificationsSettings } from "components/UI/Settings/Notifications";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -51,6 +53,8 @@ const Settings = () => {
           <ComponentWrapper>
             {step === 1 && <ProfileSettings />}
             {step === 2 && <ServicesSettings />}
+            {step === 3 && <AppsSettings />}
+            {step === 4 && <NotificationsSettings />}
           </ComponentWrapper>
         </ComponentSection>
       </Content>

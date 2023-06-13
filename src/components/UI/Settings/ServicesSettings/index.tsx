@@ -10,6 +10,7 @@ import { KeyValuePair } from "utilities/types";
 import dai from "@public/images/logos/dai.png";
 import { IJsxDropdownOption } from "components/JsxDropdown";
 import { generateRandomString } from "utilities/helpers";
+import { toast } from "react-toastify";
 
 const EMPTY_SERVICE: IServiceInput = {
   name: "",
@@ -20,7 +21,7 @@ const EMPTY_SERVICE: IServiceInput = {
 
 const ServicesSettings = () => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
-  const { orbisProfile } = useAuth();
+  const { orbisProfile, updateProfile } = useAuth();
   const metoken = orbisProfile?.metoken;
 
   const [serviceInput, setServiceInput] = useState<IServiceInput>(EMPTY_SERVICE);
@@ -85,10 +86,10 @@ const ServicesSettings = () => {
       },
     ];
     try {
-      // await updateCeramicPorifle({ ...profile, services: updatedServices });
+      await updateProfile({ ...orbisProfile, services: updatedServices });
       setServices(updatedServices);
       setServiceInput(EMPTY_SERVICE);
-      // toast.info("Service added successfully");
+      toast.info("Service added successfully");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
@@ -101,9 +102,9 @@ const ServicesSettings = () => {
     try {
       setDeletingService(true);
       const updatedServices = services.filter(service => service.id !== id);
-      // await updateCeramicPorifle({ ...profile, services: updatedServices });
+      await updateProfile({ ...orbisProfile, services: updatedServices });
       setServices(updatedServices);
-      // toast.info("Service deleted successfully");
+      toast.info("Service deleted successfully");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
@@ -129,11 +130,11 @@ const ServicesSettings = () => {
           token,
         },
       ];
-      // await updateCeramicPorifle({ ...profile, services: updatedServices });
+      await updateProfile({ ...orbisProfile, services: updatedServices });
       setServices(updatedServices);
       setServiceToUpdate(undefined);
       setServiceInput(EMPTY_SERVICE);
-      // toast.info("Service updated successfully");
+      toast.info("Service updated successfully");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);

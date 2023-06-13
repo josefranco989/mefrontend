@@ -8,6 +8,7 @@ import { calculateAssetsReturned, calculateMeTokensMinted } from "utilities/help
 import { IServiceRowProps } from "./types";
 import caret from "@public/images/icons/caret.svg";
 import * as Styled from "./styles";
+import { useFoundryContract } from "hooks/contracts/useFoundryContract";
 
 const { REACT_APP_DIAMOND_CONTRACT: DIAMOND_CONTRACT } = process.env;
 
@@ -24,27 +25,22 @@ export const ServiceRow: FC<IServiceRowProps> = ({
   const [open, setOpen] = useState(false);
   const [collateralAmount, setCollateralAmount] = useState("");
 
+  const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
+
   useEffect(() => {
-    if (!DIAMOND_CONTRACT || !metoken || !provider) return;
-    // (async () => {
-    //   const res =
-    //     token === "DAI"
-    //       ? await calculateMeTokensMinted(
-    //           provider,
-    //           DIAMOND_CONTRACT,
-    //           metoken.address,
-    //           parseCurrencyAsBigNumber(cost, "DAI"),
-    //         )
-    //       : await calculateAssetsReturned(
-    //           provider,
-    //           DIAMOND_CONTRACT,
-    //           metoken.address,
-    //           parseCurrencyAsBigNumber(cost, metoken.symbol),
-    //           address || ADDRESS_ZERO,
-    //         );
-    //   const formattedCurrency = formatCurrency(res.toString(), token);
-    //   setCollateralAmount(formattedCurrency);
-    // })();
+    if (!metoken || !provider) return;
+    (async () => {
+      const res =
+        token === "DAI"
+          ? await calculateMeTokensMinted(metoken.address, parseCurrencyAsBigNumber(cost, "DAI"))
+          : await calculateAssetsReturned(
+              metoken.address,
+              parseCurrencyAsBigNumber(cost, metoken.symbol),
+              address || ADDRESS_ZERO,
+            );
+      const formattedCurrency = formatCurrency(res.toString(), token);
+      setCollateralAmount(formattedCurrency);
+    })();
   }, [metoken, provider, cost, token, address]);
 
   return (

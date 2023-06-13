@@ -24,13 +24,13 @@ import { breakpoints } from "styles/theme";
 import { HubDetails } from "web3/types";
 import { useWallet } from "hooks/useWallet";
 import { getHubDetails, getHubDetailsFromServer } from "web3/hub";
-import { updateProfile } from "api/users";
+import { initializeProfile, updateProfile } from "api/users";
 import { createMetoken, getMetoken } from "web3/metoken";
 import { useOrbisContext } from "contexts/Orbis";
 import { toast } from "react-toastify";
 import { getTransactionUrl } from "web3/helpers";
 import { getBalance } from "web3/balance";
-import { IUpdateUserArgs } from "api/users/types";
+import { IInitializeUserArgs, IUpdateUserArgs } from "api/users/types";
 
 const CreateToken = (props: any) => {
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
@@ -167,8 +167,6 @@ const CreateToken = (props: any) => {
         hub.id,
       );
 
-      console.log("1) Created METOKEN: ", tx);
-
       if (!tx) {
         setShowModal(false);
         setCreating(false);
@@ -193,7 +191,7 @@ const CreateToken = (props: any) => {
       if (!metoken) return;
       console.log("METOKEN: ", metoken);
 
-      const updateProfileArgs: IUpdateUserArgs = {
+      const updateProfileArgs: IInitializeUserArgs = {
         address: address,
         description: "",
         email,
@@ -205,14 +203,7 @@ const CreateToken = (props: any) => {
         metokenName: tokenName,
         metokenSymbol: tokenSymbol,
       };
-
-      console.log("PAYLOAD: ", updateProfileArgs);
-
-      const serverResponse = await updateProfile(updateProfileArgs);
-
-      console.log("SERVER RESPONSE: ", serverResponse);
-
-      console.log(tx);
+      await initializeProfile(updateProfileArgs);
     } catch (e) {
       console.log("Error on: ", e);
     }
