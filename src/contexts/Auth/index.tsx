@@ -65,7 +65,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [isAdmin, setIsAdmin] = useState(false);
   // FIXME: Experimental
   const [unreadMessages, setUnreadMessages] = useState(0);
-  // const { connectXmtp, initXmtp, conversations } = useXmtp();
+  const { connectXmtp, initXmtp, conversations } = useXmtp();
 
   const connectWallet = async (connector: Connector, chainId: number) => {
     try {
@@ -92,11 +92,11 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       const data = await getOrbisData(address);
       const { hasMigrated: _hasMigrated } = user.attributes;
       // FIXME: Experiment
-      // if (signer) {
-      //   connectXmtp(signer);
-      //   await initXmtp(signer);
-      //   setUnreadMessages(conversations.length);
-      // }
+      if (signer) {
+        connectXmtp(signer);
+        await initXmtp(signer);
+        setUnreadMessages(conversations.length);
+      }
       if (data && _hasMigrated) {
         const { profile: _profile, followings: _followings, followers: _followers } = data;
         setOrbisProfile(_profile);
