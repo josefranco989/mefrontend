@@ -135,7 +135,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       await connect(signer);
       return;
     }
-    if (!orbisProfile || !orbisConnected) return;
+    if (!orbisProfile || !orbisConnected || !publicProfile) return;
     const data: IOrbisProfile = {
       ...orbisProfile,
       address: newProfile.address || orbisProfile?.address || "",
@@ -148,7 +148,20 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     };
     await updateOrbisPorifle(data);
     await updateProfileApi(data);
-    // TODO Update orbis profile
+    setOrbisProfile(data);
+    setPublicProfile({
+      ...publicProfile,
+      id: publicProfile.id || "",
+      userId: publicProfile.userId || "",
+      address: publicProfile.address || "",
+      username: data.username || "",
+      description: data.description || "",
+      pfp: data.pfp || "",
+      cover: data.cover || "",
+      services: data.services || [],
+      ens: data.ens || "",
+      metoken: publicProfile?.metoken,
+    });
   };
 
   const updateSettings = async (payload: IUpdateSettingsArgs) => {

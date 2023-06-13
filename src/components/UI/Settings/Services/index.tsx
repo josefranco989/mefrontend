@@ -10,6 +10,7 @@ import { IService, IServiceInput } from "./types";
 import { useAuth } from "contexts/Auth";
 import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
+import { toast } from "react-toastify";
 import * as Styled from "./styles";
 
 const EMPTY_SERVICE: IServiceInput = {
@@ -20,7 +21,7 @@ const EMPTY_SERVICE: IServiceInput = {
 };
 
 export const ServicesSettings: FC = () => {
-  const { orbisProfile } = useAuth();
+  const { orbisProfile, updateProfile } = useAuth();
   const metoken = orbisProfile?.metoken;
 
   const [serviceInput, setServiceInput] = useState<IServiceInput>(EMPTY_SERVICE);
@@ -85,13 +86,14 @@ export const ServicesSettings: FC = () => {
       },
     ];
     try {
-      // await updateCeramicPorifle({ ...profile, services: updatedServices });
+      await updateProfile({ ...orbisProfile, services: updatedServices });
       setServices(updatedServices);
       setServiceInput(EMPTY_SERVICE);
-      // toast.info('Service added successfully');
+      toast.success("Service added successfully");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
+      toast.error("Could not add service.");
     } finally {
       setAddingService(false);
     }
@@ -101,12 +103,13 @@ export const ServicesSettings: FC = () => {
     try {
       setDeletingService(true);
       const updatedServices = services.filter(service => service.id !== id);
-      // await updateCeramicPorifle({ ...profile, services: updatedServices });
+      await updateProfile({ ...orbisProfile, services: updatedServices });
       setServices(updatedServices);
-      // toast.info('Service deleted successfully');
+      toast.success("Service added successfully");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
+      toast.error("Could not add service.");
     } finally {
       setDeletingService(false);
     }
@@ -129,14 +132,15 @@ export const ServicesSettings: FC = () => {
           token,
         },
       ];
-      // await updateCeramicPorifle({ ...profile, services: updatedServices });
+      await updateProfile({ ...orbisProfile, services: updatedServices });
       setServices(updatedServices);
       setServiceToUpdate(undefined);
       setServiceInput(EMPTY_SERVICE);
-      // toast.info('Service updated successfully');
+      toast.success("Service added successfully");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
+      toast.error("Could not add service.");
     } finally {
       setUpdatingService(false);
     }

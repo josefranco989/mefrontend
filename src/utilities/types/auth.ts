@@ -1,4 +1,5 @@
 import { IMetokenConfig } from "./metoken";
+import { IService } from "./orbis";
 
 export enum IRole {
   ADMIN = "ADMIN",
@@ -15,7 +16,7 @@ export interface IPublicProfile {
   description: string;
   pfp: string;
   cover: string;
-  services: any[];
+  services: IService[];
   metoken: IMetokenConfig;
   createdAt: string;
   updatedAt: string;

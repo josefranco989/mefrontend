@@ -1,7 +1,7 @@
 import { axiosClient } from "api";
 import { IListUser, IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
-import { ISettings, IUpdateSettingsArgs, IUpdateUserArgs } from "./types";
+import { IInitializeUserArgs, ISettings, IUpdateSettingsArgs, IUpdateUserArgs } from "./types";
 import { IOrbisProfile } from "utilities/types";
 import axios from "axios";
 
@@ -78,14 +78,14 @@ export const getProfile = async () => {
   return response.data;
 };
 
-export const initializeProfile = async (payload: IUpdateUserArgs) => {
+export const initializeProfile = async (payload: IInitializeUserArgs) => {
   // initializeProfile -> Patch Request to /user/profile
-  const response = await axiosClient.patch<IUser>("/user/profile", payload);
+  const response = await axiosClient.patch<IUser>("/user/initialize-profile", payload);
   return response.data;
 };
 
 export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
-  const response = await axiosClient.patch<IUser>("/user/profile", updateProfileArgs);
+  const response = await axiosClient.patch<IUser>("/user/update-profile", updateProfileArgs);
   return response.data;
 };
 

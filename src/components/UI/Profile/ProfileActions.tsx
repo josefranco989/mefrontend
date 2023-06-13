@@ -82,7 +82,7 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
 
   const isFollowing = useMemo(() => {
     const found = followings.find(
-      following => following.details.metadata.address.toLowerCase() === ownerAddress.toLowerCase(),
+      following => following.details.metadata.address.toLowerCase() === ownerAddress?.toLowerCase(),
     );
     return !!found;
   }, [followings, ownerAddress]);

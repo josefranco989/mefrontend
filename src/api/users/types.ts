@@ -1,11 +1,23 @@
+import { IService } from "utilities/types";
+
+export interface IInitializeUserArgs {
+  address: string;
+  email: string;
+  username: string;
+  metokenAddress: string;
+  metokenName: string;
+  metokenSymbol: string;
+  ens?: string;
+  pfp?: string;
+  cover?: string;
+  description?: string;
+}
+
 export interface IUpdateUserArgs {
-  address?: string;
   email?: string;
   username?: string;
-  metokenAddress?: string;
-  metokenName?: string;
-  metokenSymbol?: string;
   ens?: string;
+  services?: IService[];
   pfp?: string;
   cover?: string;
   description?: string;
