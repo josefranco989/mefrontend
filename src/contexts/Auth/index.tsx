@@ -1,6 +1,11 @@
 import { getTypedData, login } from "api/auth";
 import { TokenService } from "api/token";
-import { getProfile } from "api/users";
+import {
+  getProfile,
+  updateProfile as updateProfileApi,
+  updateSettings as updateSettingsApi,
+} from "api/users";
+import { ISettings, IUpdateSettingsArgs } from "api/users/types";
 import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
 import { useWallet } from "hooks/useWallet";
@@ -13,6 +18,7 @@ interface IAuthContext {
   connectWallet: (connector: Connector, chainId: number) => Promise<void>;
   disconnectWallet: () => Promise<void>;
   updateProfile: (newProfile: Partial<IOrbisProfile>) => Promise<void>;
+  updateSettings: (payload: IUpdateSettingsArgs) => Promise<boolean>;
   publicProfile: IPublicProfile | undefined;
   orbisProfile: IOrbisProfile | undefined;
   loading: boolean;
@@ -21,12 +27,16 @@ interface IAuthContext {
   hasMigrated: boolean;
   followers: IOrbisFollowers[] | undefined;
   followings: IOrbisFollowing[] | undefined;
+  settings: ISettings | undefined;
 }
 
 export const AuthContext = createContext<IAuthContext>({
   connectWallet: async (connector: Connector) => {},
   disconnectWallet: async () => {},
   updateProfile: async (newProfile: Partial<IOrbisProfile>) => {},
+  updateSettings: async (payload: IUpdateSettingsArgs) => {
+    return false;
+  },
   publicProfile: undefined,
   orbisProfile: undefined,
   loading: false,
@@ -35,6 +45,7 @@ export const AuthContext = createContext<IAuthContext>({
   hasMigrated: false,
   followers: undefined,
   followings: undefined,
+  settings: undefined,
 });
 
 interface AuthProviderProps {
@@ -55,6 +66,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [isConnected, setIsConnected] = useState(false);
   const [publicProfile, setPublicProfile] = useState<IPublicProfile>();
   const [orbisProfile, setOrbisProfile] = useState<IOrbisProfile>();
+  const [settings, setSettings] = useState<ISettings>();
   const [followers, setFollowers] = useState<IOrbisFollowers[]>([]);
   const [followings, setFollowings] = useState<IOrbisFollowing[]>([]);
   const [hasMigrated, setHasMigrated] = useState(false);
@@ -83,6 +95,12 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
       setPublicProfile(user.publicProfile);
+      setSettings({
+        messageThreshold: user.messageThreshold,
+        gateToken: user.gateToken,
+        email: user.email,
+        notifications: user.notifications,
+      });
       const data = await getOrbisData(address);
       const { hasMigrated: _hasMigrated } = user.attributes;
       if (data && _hasMigrated) {
@@ -129,7 +147,19 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       services: newProfile.services || orbisProfile?.services || [],
     };
     await updateOrbisPorifle(data);
+    await updateProfileApi(data);
     // TODO Update orbis profile
+  };
+
+  const updateSettings = async (payload: IUpdateSettingsArgs) => {
+    try {
+      const updatedSettings = await updateSettingsApi(payload);
+      setSettings(updatedSettings);
+      return true;
+    } catch (error) {
+      console.log(error);
+      return false;
+    }
   };
 
   useEffect(() => {
@@ -158,8 +188,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     })();
   }, [walletConencted, address]);
 
-  console.log();
-
   return (
     <AuthContext.Provider
       value={{
@@ -167,6 +195,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         disconnectWallet,
         updateProfile,
         orbisProfile,
+        updateSettings,
         publicProfile,
         isConnected,
         isAdmin,
@@ -174,6 +203,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         hasMigrated,
         followers,
         followings,
+        settings,
       }}
     >
       {children}

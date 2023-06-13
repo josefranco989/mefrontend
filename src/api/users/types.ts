@@ -1,14 +1,14 @@
 export interface IUpdateUserArgs {
-  address: string;
+  address?: string;
   email?: string;
-  username: string;
-  metokenAddress: string;
-  metokenName: string;
-  metokenSymbol: string;
+  username?: string;
+  metokenAddress?: string;
+  metokenName?: string;
+  metokenSymbol?: string;
   ens?: string;
   pfp?: string;
   cover?: string;
-  description: string;
+  description?: string;
   role?: Role;
 }
 
@@ -18,7 +18,11 @@ export enum Role {
   GUEST,
 }
 
-export interface TokenThresholdResponse {
+export interface ISettings {
   gateToken: string;
   messageThreshold: number;
+  email: string;
+  notifications: string[];
 }
+
+export interface IUpdateSettingsArgs extends Partial<ISettings> {}
