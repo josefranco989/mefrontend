@@ -3,6 +3,7 @@ import { TokenService } from "api/token";
 import { getProfile } from "api/users";
 import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
+import { useXmtp } from "contexts/Xmtp";
 import { useWallet } from "hooks/useWallet";
 import { FC, ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { clearLocalStorage, getOrbisData } from "utilities/helpers";
@@ -21,6 +22,7 @@ interface IAuthContext {
   hasMigrated: boolean;
   followers: IOrbisFollowers[] | undefined;
   followings: IOrbisFollowing[] | undefined;
+  unreadMessages: number | undefined;
 }
 
 export const AuthContext = createContext<IAuthContext>({
@@ -35,6 +37,7 @@ export const AuthContext = createContext<IAuthContext>({
   hasMigrated: false,
   followers: undefined,
   followings: undefined,
+  unreadMessages: undefined,
 });
 
 interface AuthProviderProps {
@@ -60,6 +63,9 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [hasMigrated, setHasMigrated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  // FIXME: Experimental
+  const [unreadMessages, setUnreadMessages] = useState(0);
+  // const { connectXmtp, initXmtp, conversations } = useXmtp();
 
   const connectWallet = async (connector: Connector, chainId: number) => {
     try {
@@ -85,6 +91,12 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       setPublicProfile(user.publicProfile);
       const data = await getOrbisData(address);
       const { hasMigrated: _hasMigrated } = user.attributes;
+      // FIXME: Experiment
+      // if (signer) {
+      //   connectXmtp(signer);
+      //   await initXmtp(signer);
+      //   setUnreadMessages(conversations.length);
+      // }
       if (data && _hasMigrated) {
         const { profile: _profile, followings: _followings, followers: _followers } = data;
         setOrbisProfile(_profile);
@@ -174,6 +186,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         hasMigrated,
         followers,
         followings,
+        unreadMessages,
       }}
     >
       {children}
