@@ -44,17 +44,11 @@ function ResponsiveAppBar({ handleDrawerToggle }: { handleDrawerToggle: any }) {
   const router = useRouter();
   const sm = useMediaQuery(`(min-width: ${Breakpoints.sm}px)`);
 
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showMobileSearchbar, setShowMobileSearchbar] = useState(false);
 
   const handleSearchInMobile = () => {
     setShowMobileSearchbar(!showMobileSearchbar);
   };
-
-  useEffect(() => {
-    setShowMobileMenu(false);
-    setShowMobileSearchbar(false);
-  }, [sm]);
 
   return (
     <Styled.Container>
