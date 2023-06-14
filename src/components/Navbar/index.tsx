@@ -23,6 +23,7 @@ import { useRouter } from "next/router";
 import { DiscoverLocation, InboxLocation } from "Locations";
 import MenuIcon from "@mui/icons-material/Menu";
 import SearchIcon from "@mui/icons-material/Search";
+import { useAuth } from "contexts/Auth";
 
 const settings = ["Profile", "Account", "Dashboard", "Logout"];
 
@@ -38,22 +39,16 @@ const MeTokensNavbarContainer = styled(Container)<ContainerProps>(({ theme }) =>
 
 function ResponsiveAppBar({ handleDrawerToggle }: { handleDrawerToggle: any }) {
   const { isConnected } = useWallet();
-  const { conversations } = useXmtp();
+  const { unreadMessages } = useAuth();
 
   const router = useRouter();
   const sm = useMediaQuery(`(min-width: ${Breakpoints.sm}px)`);
 
-  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [showMobileSearchbar, setShowMobileSearchbar] = useState(false);
 
   const handleSearchInMobile = () => {
     setShowMobileSearchbar(!showMobileSearchbar);
   };
-
-  useEffect(() => {
-    setShowMobileMenu(false);
-    setShowMobileSearchbar(false);
-  }, [sm]);
 
   return (
     <Styled.Container>
@@ -74,7 +69,7 @@ function ResponsiveAppBar({ handleDrawerToggle }: { handleDrawerToggle: any }) {
             <Styled.Inbox onClick={() => router.push(InboxLocation)}>
               <img alt="Inbox" src={"/images/icons/mail.svg"} width={25} />
 
-              {conversations.length > 0 && <Styled.Unread>{conversations.length}</Styled.Unread>}
+              {unreadMessages != 0 && <Styled.Unread>{unreadMessages}</Styled.Unread>}
             </Styled.Inbox>
           )}
 

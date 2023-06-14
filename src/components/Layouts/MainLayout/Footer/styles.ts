@@ -9,9 +9,11 @@ export const Wrapper = styled("div")(({ theme }) => ({
   flexDirection: "column",
   gap: "32px",
   height: "auto",
+  position: "absolute",
+  bottom: 0,
   padding: "16px 24px",
   width: "100%",
-  zIndex: 10,
+  zIndex: 999,
   [`@media(min-width: calc(${Breakpoints.sm}px - 125px))`]: {
     alignItems: "center",
     flexDirection: "row",

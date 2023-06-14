@@ -26,6 +26,7 @@ import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
 import { CommunitySection } from "components/UI/Profile/CommunitySection";
 import ProfileLayout from "components/Layouts/ProfileLayout";
+import { ChartComponent } from "components/UI/Profile/ChartsSection";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
@@ -72,18 +73,23 @@ const Profile = (props: ProfileProps) => {
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
           <ProfileContainer token={meToken} profile={profile} id={id} />
-
           {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
               <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
             </ProfilePageTokenSwapContainer>
           )}
-
           <Divider style={{ marginBlock: "52px 40px" }} />
-
           <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
-
-          <ChartSection>
+          <ChartComponent
+            data={data}
+            metoken={meToken}
+            tvl={data.latestState?.tvl?.change}
+            tokenPrice={data.latestState?.currentRate?.change}
+            fetchingTokenHistory={false}
+            setTimeframe={setTimeframe}
+            timeframe={timeframe}
+          />
+          {/* <ChartSection>
             <StepLineChart
               firstLoadData={data.candles}
               metoken={meToken}
@@ -108,7 +114,7 @@ const Profile = (props: ProfileProps) => {
                 },
               ]}
             />
-          </ChartSection>
+          </ChartSection> */}
           <Divider style={{ marginBlock: "52px 40px" }} />
           <div
             style={{
