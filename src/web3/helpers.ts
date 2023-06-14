@@ -29,6 +29,12 @@ export const getResolvedAddress = async (ensOrAddress: string): Promise<string> 
 export const getTransactionUrl = (chainId: number, hash: string): string =>
   `${EXPLORER_URLS[chainId]}/tx/${hash}`;
 
+export const getChecksumAddress = (address: string): string => {
+  const isValid = ethers.utils.isAddress(address);
+  if (!isValid) return "";
+  else return ethers.utils.getAddress(address);
+};
+
 export const hasApprovedDaiAllowance = async (
   // provider: providers.Web3Provider,
   provider: any,

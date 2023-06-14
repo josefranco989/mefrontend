@@ -39,7 +39,7 @@ import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
 import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
 import PriceStep from "components/UI/CreateToken/Steps/PriceStep";
 import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
-import { IUpdateUserArgs } from "api/users/types";
+import { IInitializeUserArgs, IUpdateUserArgs } from "api/users/types";
 import Button from "components/Button";
 import { onApprove } from "web3/approve";
 
@@ -245,7 +245,7 @@ const CreateToken = () => {
       if (!metoken) return;
       console.log("> created meToken: ", metoken);
 
-      const updateProfileArgs: IUpdateUserArgs = {
+      const updateProfileArgs: IInitializeUserArgs = {
         address: address,
         description: "",
         email,
@@ -260,7 +260,7 @@ const CreateToken = () => {
 
       console.log("> updating metoken with attrs: ", updateProfileArgs);
 
-      const serverResponse = await updateProfile(updateProfileArgs);
+      const serverResponse = await initializeProfile(updateProfileArgs);
 
       console.log("> updated: ", serverResponse);
 
