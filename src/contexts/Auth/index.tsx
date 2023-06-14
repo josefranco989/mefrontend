@@ -230,7 +230,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         followings,
         unreadMessages,
         settings,
-        staging
       }}
     >
       {children}
