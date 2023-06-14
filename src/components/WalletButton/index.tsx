@@ -9,12 +9,16 @@ import { useAuth } from "contexts/Auth";
 import makeBlockie from "ethereum-blockies-base64";
 import { ADDRESS_ZERO } from "web3/constants";
 import * as Styled from "./styled";
+import theme from "styles/theme/theme";
 
 export function WalletConnectButton({ text, style }: { text?: string; style?: any }) {
   const [open, setOpen] = useState(false);
   const [buttonText, setButtonText] = useState("Connecting...");
   const [avatarImg, setAvatarImg] = useState("");
   const [triedConnectorId, setTriedConnectorId] = useState("");
+
+  const [showPopover, setShowPopover] = useState(false);
+
   const handleClose = () => setOpen(false);
 
   const { address, connectors, ensName } = useWallet();
@@ -45,6 +49,11 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
       setOpen(true);
       return;
     }
+    setShowPopover(!showPopover);
+  };
+
+  const handleDisconnectWallet = () => {
+    setShowPopover(false);
     disconnectWallet();
     setTriedConnectorId("");
     setAvatarImg("");
@@ -68,6 +77,7 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
       <Styled.WalletButton
         variant="outlined"
         onClick={handleWalletButtonClick}
+        // onClick={() => setShowPopover(!showPopover)}
         style={{
           ...style,
         }}
@@ -77,6 +87,28 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
           {text || buttonText}
         </Typography>
       </Styled.WalletButton>
+
+      <div
+        style={{
+          ...theme.typography.ui_sm,
+          backgroundColor: theme.palette.glass100,
+          border: `1px solid ${theme.palette.glass300}`,
+          borderRadius: "8px",
+          bottom: "-38px",
+          color: theme.palette.glass400,
+          cursor: "pointer",
+          opacity: showPopover ? 1 : 0,
+          padding: "8px",
+          position: "absolute",
+          textAlign: "center",
+          transform: !showPopover ? "translateY(-20px) scale(0)" : "",
+          transition: ".3s transform",
+          width: "100%",
+        }}
+        onClick={handleDisconnectWallet}
+      >
+        Logout
+      </div>
 
       <Modal
         open={open}
