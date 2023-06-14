@@ -101,6 +101,16 @@ const formatLatestState = (latestState: any, earliestState: any) => {
   );
   const sellRateChange = calculatePercentageChange(latestState.sellRate, earliestState?.sellRate);
   const tvlChange = calculatePercentageChange(latestState.tvl, earliestState?.tvl);
+
+  const supplyChange = calculatePercentageChange(latestState.supply, earliestState?.supply);
+  const balancePooledChange = calculatePercentageChange(
+    latestState.balancePooled,
+    earliestState?.balancePooled,
+  );
+  const balanceLockedChange = calculatePercentageChange(
+    latestState.balanceLocked,
+    earliestState?.balanceLocked,
+  );
   return {
     currentRate: {
       change: currentRateChange,
@@ -113,6 +123,18 @@ const formatLatestState = (latestState: any, earliestState: any) => {
     tvl: {
       change: tvlChange,
       current: latestState.tvl,
+    },
+    supply: {
+      change: supplyChange,
+      current: latestState.supply,
+    },
+    balanceLocked: {
+      change: balanceLockedChange,
+      current: latestState.balanceLocked,
+    },
+    balancePooled: {
+      change: balancePooledChange,
+      current: latestState.balancePooled,
     },
   };
 };

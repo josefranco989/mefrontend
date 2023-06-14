@@ -42,8 +42,6 @@ export const useTransactions = (
   const [transactions, setTransactions] = useState<Array<any>>([]);
   const [error, setError] = useState<Error | null>(null);
 
-  console.log(metoken);
-
   const fetchData = useCallback(async () => {
     if (!chainId || !metoken) return;
     try {

@@ -95,12 +95,8 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
     >
       <Styled.HeaderSection>
         <Styled.HeaderInfo>
-          <Styled.InfoHeading>Kay wears your TAG</Styled.InfoHeading>
-          <Styled.InfoDescription>
-            When you please this order, send Kay a private memo with your gamer tag ID. Upon
-            receiving payment, Kay will get back to you within 2 business days to confirm your order
-            and service details.
-          </Styled.InfoDescription>
+          <Styled.InfoHeading>{service.name}</Styled.InfoHeading>
+          <Styled.InfoDescription>{service.description} </Styled.InfoDescription>
         </Styled.HeaderInfo>
         <IconButton onClick={onClose}>
           <CloseOutlined />

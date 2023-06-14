@@ -25,8 +25,6 @@ export const calculateMeTokensMinted = async (
     "function getOwnerMeToken(address) external view returns(address)",
   ]);
 
-  console.log("Fetching Value");
-
   const foundry = new Contract(DIAMOND_CONTRACT, abi, provider);
   return await foundry.calculateMeTokensMinted(meTokenAddress, amountDeposited);
 };
