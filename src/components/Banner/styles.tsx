@@ -5,7 +5,7 @@ export const Banner = styled("div")(({ theme }) => ({
   background: theme.palette.electric100,
   display: "flex",
   height: "40px",
-  justifyContent: "flex-start",
+  justifyContent: "center",
   left: 0,
   position: "fixed",
   top: "80px",
@@ -19,6 +19,11 @@ export const Banner = styled("div")(({ theme }) => ({
       textDecoration: "underline",
     },
   },
+}));
+
+export const Link = styled("a")(({ theme }) => ({
+  ...theme.typography.ui_text5,
+  textDecoration: "none",
 }));
 
 export const CloseContainer = styled("div")(({ theme }) => ({

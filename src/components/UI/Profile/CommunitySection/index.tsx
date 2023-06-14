@@ -40,6 +40,7 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
   );
   const { ref, inView } = useInView();
 
+  // Set all values to original state
   useEffect(() => {
     setSkipTransactions(0);
     setFetchedTransaction([]);
