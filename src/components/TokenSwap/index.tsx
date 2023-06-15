@@ -2,7 +2,7 @@
 // No SSR
 import dynamic from "next/dynamic";
 import { FC, useEffect, useMemo, useState } from "react";
-import { BigNumber, utils } from "ethers";
+import { BigNumber, Signer, utils } from "ethers";
 import { useWallet } from "hooks/useWallet";
 import { useMetokenContract } from "hooks/contracts/useMetokenContract";
 import { ADDRESS_ZERO } from "web3/constants";
@@ -31,6 +31,8 @@ import { useRouter } from "next/router";
 import { InteractionModal } from "components/InteractionModal";
 import { getTransactionUrl } from "web3/helpers";
 import * as Styled from "./styles";
+import makeBlockie from "ethereum-blockies-base64";
+import { IUseBalances } from "hooks/contracts/useBalances";
 
 const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO;
 const VAULT_CONTRACT = process.env.NEXT_PUBLIC_VAULT_CONTRACT || ADDRESS_ZERO;
@@ -43,6 +45,7 @@ const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
 
 interface TokenSwapProps {
   metoken: IMetokenDetails;
+  balances: IUseBalances;
 }
 
 interface ISwappingToken extends Omit<IMetokenConfig, "name"> {
@@ -57,9 +60,7 @@ const liquidTokens: ISwappingToken[] = [
   },
 ];
 
-export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
-  const [sourceBalance, setSourceBalance] = useState(BigNumber.from("0"));
-  const [targetBalance, setTargetBalance] = useState(BigNumber.from("0"));
+export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
   const [sourceInput, setSourceInput] = useState("0");
   const [targetInput, setTargetInput] = useState("0");
   const [spendableHoldings, setSpendingHoldings] = useState("0");
@@ -68,11 +69,12 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
   const [swapped, setSwapped] = useState(false);
   const [transactionUrl, setTransactionUrl] = useState("");
   const [hasApprovedDai, setHasApprovedDai] = useState(false);
+  const { daiBalance, meTokenBalance, updateBalances } = balances;
 
   const { isConnected } = useAuth();
-  const { address, provider } = useWallet();
-  const daiContract = useMetokenContract(DAI_CONTRACT);
-  const metokenContract = useMetokenContract(metoken.address);
+  const { address, provider, signer } = useWallet();
+  const daiContract = useMetokenContract(DAI_CONTRACT, signer as Signer);
+  const metokenContract = useMetokenContract(metoken.address, signer as Signer);
   const { calculateMeTokensMinted, calculateAssetsReturned, mint, burn } = useFoundryContract();
 
   const [sourceToken, setSourceToken] = useState<ISwappingToken>(liquidTokens[0]);
@@ -99,15 +101,12 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
     if (!provider || !address) return;
     if (!isConnected) return;
     (async () => {
-      const [daiAllowance, daiBalance, metokenBalance] = await Promise.all([
+      const [daiAllowance, metokenBalance] = await Promise.all([
         daiContract.allowance(address, VAULT_CONTRACT),
-        daiContract.balanceOf(address),
         metokenContract.balanceOf(address),
       ]);
       const hasApproved = daiAllowance !== "0";
       setHasApprovedDai(hasApproved);
-      setSourceBalance(daiBalance);
-      setTargetBalance(metokenBalance);
       const sellableHoldingsUSD = await calculateAssetsReturned(
         metoken.address,
         metokenBalance,
@@ -166,7 +165,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
         const dbCompleteTx = await completeTransaction({ hash: dbPendingTx.hash });
         if (!dbCompleteTx) console.log("Failed to update pending transaction in db");
       }
-      // TODO Update global metoken state
+      await updateBalances();
       toast.success(`Minted ${sourceInput} ${metoken.symbol}`);
       setSourceInput("0");
     } catch (error) {
@@ -201,7 +200,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
         const dbCompleteTx = await completeTransaction({ hash: dbPendingTx.hash });
         if (!dbCompleteTx) console.log("Failed to update pending transaction in db");
       }
-      // TODO Update global metoken state
+      await updateBalances();
       toast.success(`Burned ${sourceInput} ${metoken.symbol}`);
       setSourceInput("0");
     } catch (error) {
@@ -265,42 +264,38 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
       image: metoken.image || "",
       symbol: metoken.symbol,
     };
-    const [daiBalance, metokenBalance] = await Promise.all([
-      daiContract.balanceOf(address || ADDRESS_ZERO),
-      metokenContract.balanceOf(address || ADDRESS_ZERO),
-    ]);
     if (isSourceDai) {
       setSourceToken(swappingToken);
       setTargetToken(liquidTokens[0]);
-      setSourceBalance(metokenBalance);
-      setTargetBalance(daiBalance);
     } else {
       setTargetToken(swappingToken);
       setSourceToken(liquidTokens[0]);
-      setSourceBalance(daiBalance);
-      setTargetBalance(metokenBalance);
     }
   };
 
   const handleOnMax = () => {
-    handleSourceInput(utils.formatEther(sourceBalance));
+    handleSourceInput(utils.formatEther(isSourceDai ? daiBalance : meTokenBalance));
   };
 
   const insufficientBalance = useMemo(() => {
     if (!sourceInput) return false;
     const parsedAmount = parseCurrencyAsBigNumber(sourceInput);
-    return parsedAmount.gt(sourceBalance);
-  }, [sourceInput, sourceBalance, swapped]);
+    return parsedAmount.gt(isSourceDai ? daiBalance : meTokenBalance);
+  }, [sourceInput, swapped]);
 
   const formattedSourceTokenBalance = useMemo(() => {
-    if (!sourceBalance) return "0";
-    return formatCurrency(sourceBalance.toString(), sourceToken.symbol);
-  }, [sourceBalance, sourceToken]);
+    return formatCurrency(
+      isSourceDai ? daiBalance.toString() : meTokenBalance.toString(),
+      sourceToken.symbol,
+    );
+  }, [sourceToken, daiBalance, meTokenBalance, isSourceDai]);
 
   const formattedTargetTokenBalance = useMemo(() => {
-    if (!targetBalance) return "0";
-    return formatCurrency(targetBalance.toString(), targetToken.symbol);
-  }, [targetBalance, targetToken]);
+    return formatCurrency(
+      !isSourceDai ? daiBalance.toString() : meTokenBalance.toString(),
+      targetToken.symbol,
+    );
+  }, [targetToken, daiBalance, meTokenBalance, isSourceDai]);
 
   const isDisabled = useMemo(() => {
     if (!sourceInput || sourceInput === "0") return true;
@@ -325,7 +320,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           onMax={handleOnMax}
           isCollateral={isSourceDai}
           symbol={sourceToken.symbol}
-          tokenImage={parseIpfsImage(sourceToken.image)}
+          tokenImage={
+            targetToken.image
+              ? parseIpfsImage(sourceToken.image)
+              : makeBlockie(address || ADDRESS_ZERO)
+          }
           style={{ borderBottom: "none", borderRadius: "12px 12px 0px 0px" }}
           value={sourceInput}
           disabled={false}
@@ -336,7 +335,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken }) => {
           onChange={e => handleTargetInput(e.target.value)}
           isCollateral={isSourceDai}
           symbol={targetToken.symbol}
-          tokenImage={parseIpfsImage(targetToken.image)}
+          tokenImage={
+            targetToken.image
+              ? parseIpfsImage(targetToken.image)
+              : makeBlockie(address || ADDRESS_ZERO)
+          }
           style={{ borderRadius: "0px 0px 12px 12px" }}
           value={targetInput}
           disabled={false}

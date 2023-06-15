@@ -16,15 +16,18 @@ import { useXmtp } from "contexts/Xmtp";
 import { IMetokenDetails } from "utilities/types/metoken";
 import * as Styled from "./styles";
 import { BookServiceModal } from "components/BookServiceModal";
+import { Signer } from "ethers";
+import { IUseBalances } from "hooks/contracts/useBalances";
 
 const { REACT_APP_DIAMOND_CONTRACT: DIAMOND_CONTRACT } = process.env;
-const chainId = process.env.CHAIN_ID;
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
 interface ServiceRowProps {
   ownProfile: boolean;
   metoken: IMetokenDetails;
   profile: IOrbisProfile;
   service: IService;
+  balances: IUseBalances;
   // refreshProfie: () => void;
   // updateMeTokenState: () => Promise<void>;
 }
@@ -34,6 +37,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
   ownProfile,
   metoken,
   profile,
+  balances,
   // refreshProfie,
   // updateMeTokenState,
 }) => {
@@ -48,7 +52,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
   const [txUrl, setTxUrl] = useState("");
 
   const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
-  const { transfer } = useMetokenContract(metoken.address);
+  const { transfer } = useMetokenContract(metoken.address, signer as Signer);
 
   const onEdit = () => {
     router.push("/settings?tab=services");
@@ -184,6 +188,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
         service={service}
         loadingMessage={loadingMessage}
         txUrl={txUrl}
+        balances={balances}
       />
     </Styled.ServiceRow>
   );

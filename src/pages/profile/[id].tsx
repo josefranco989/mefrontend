@@ -24,6 +24,8 @@ import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
 import { CommunitySection } from "components/UI/Profile/CommunitySection";
 import { ChartComponent } from "components/UI/Profile/ChartsSection";
+import { useBalances } from "hooks/contracts/useBalances";
+import { ADDRESS_ZERO } from "web3/constants";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
@@ -44,6 +46,7 @@ const Profile = (props: ProfileProps) => {
   const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
 
   const { meToken, data, profile } = props;
+  const balances = useBalances(meToken?.address || ADDRESS_ZERO);
 
   const [tokenPrice, tvl] = useMemo(() => {
     if (!meToken) return [0, 0];
@@ -68,11 +71,16 @@ const Profile = (props: ProfileProps) => {
           <ProfileContainer token={meToken} profile={profile} id={id} />
           {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
             </ProfilePageTokenSwapContainer>
           )}
           <Divider style={{ marginBlock: "52px 40px" }} />
-          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
+          <ServicesComponent
+            profileAddress={id}
+            metoken={meToken}
+            orbisProfile={profile}
+            balances={balances}
+          />
           <ChartComponent
             data={data}
             metoken={meToken}
@@ -94,7 +102,7 @@ const Profile = (props: ProfileProps) => {
         <ProfilePageContainerRight>
           {sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
             </ProfilePageTokenSwapContainer>
           )}
         </ProfilePageContainerRight>

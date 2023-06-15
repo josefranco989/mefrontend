@@ -6,16 +6,18 @@ import { ServiceRow } from "./ServiceRow";
 import { useWallet } from "hooks/useWallet";
 import { useRouter } from "next/router";
 import * as Styled from "./styles";
+import { IUseBalances } from "hooks/contracts/useBalances";
 
 interface ServiceComponentProps {
   profileAddress: string;
   metoken: IMetokenDetails | null;
   orbisProfile: IOrbisProfile | null;
+  balances: IUseBalances;
   // refreshProfie: () => void;
   // updateMeTokenState: () => Promise<void>;
 }
 
-const ServicesComponent = ({ metoken, orbisProfile }: ServiceComponentProps) => {
+const ServicesComponent = ({ metoken, orbisProfile, balances }: ServiceComponentProps) => {
   const renderServices = orbisProfile?.services && orbisProfile?.services.length > 0;
   const { address } = useWallet();
   const router = useRouter();
@@ -39,6 +41,7 @@ const ServicesComponent = ({ metoken, orbisProfile }: ServiceComponentProps) => 
               ownProfile={ownProfile}
               profile={orbisProfile}
               metoken={metoken}
+              balances={balances}
               // refreshProfie={refreshProfie}
               // updateMeTokenState={updateMeTokenState}
             />

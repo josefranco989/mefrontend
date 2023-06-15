@@ -18,7 +18,11 @@ export const createTransaction = async (args: IAddTransactionArgs) => {
 };
 
 export const completeTransaction = async (args: ICompleteTransactionArgs) => {
-  const response = await axiosClient.post<ITransaction>("/transactions/complete", args);
+  const payload = {
+    ...args,
+    chainId: CHAIN_ID,
+  };
+  const response = await axiosClient.post<ITransaction>("/transactions/complete", payload);
   return response.data;
 };
 
