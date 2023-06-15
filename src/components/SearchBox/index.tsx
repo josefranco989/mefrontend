@@ -1,7 +1,7 @@
 import InputAdornment from "@mui/material/InputAdornment";
 import SearchIcon from "@mui/icons-material/Search";
 import Avatar from "components/Avatar";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/router";
 import { ProfileLocation } from "Locations";
 import { formatAddress, formatNumber, parseIpfsImage } from "utilities/helpers";
@@ -9,6 +9,7 @@ import { useDebounce } from "hooks/useDebounce";
 import { useSearchResults } from "hooks/useSearchResults";
 import { ShouldRender } from "components/ShoulRender";
 import { Spinner } from "components/Spinner";
+import { useOutsideAlerter } from "hooks/useOutsideAlerter";
 import * as Styled from "./styles";
 
 export default function SearchBox() {
@@ -17,8 +18,16 @@ export default function SearchBox() {
   const { searchResults, loading } = useSearchResults(debouncedSearchItem);
   const router = useRouter();
 
+  const searchRef = useRef<HTMLDivElement>(null);
+
+  const clearAndCloseSearch = () => {
+    setSearchItem("");
+  };
+
+  useOutsideAlerter(searchRef, clearAndCloseSearch);
+
   return (
-    <Styled.SearchContainer>
+    <Styled.SearchContainer ref={searchRef}>
       <Styled.SearchTextField
         variant="standard"
         value={searchItem}

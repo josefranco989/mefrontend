@@ -3,21 +3,18 @@ import { Button } from "components/Button";
 import CustomInput from "components/Input/CustomInput";
 import { Modal } from "components/Modal";
 import { useWallet } from "hooks/useWallet";
-import { BigNumber, utils } from "ethers";
+import { utils } from "ethers";
 import daiLogo from "images/dai-logo.svg";
 import { FC, useEffect, useState } from "react";
 import { formatNumber, parseCurrencyAsBigNumber } from "utilities/helpers";
 import { IOrbisProfile, IService } from "utilities/types";
 import { CloseOutlined, OpenInNew } from "@mui/icons-material";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
-import { useMetokenContract } from "hooks/contracts/useMetokenContract";
-import { ADDRESS_ZERO } from "web3/constants";
 import { Spinner } from "components/Spinner";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { IconButton } from "@mui/material";
+import { IUseBalances, useBalances } from "hooks/contracts/useBalances";
 import * as Styled from "./styles";
-
-const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT;
 
 interface BookServiceModalProps {
   open: boolean;
@@ -28,6 +25,7 @@ interface BookServiceModalProps {
   service: IService;
   loadingMessage: string;
   txUrl: string;
+  balances: IUseBalances;
 }
 
 export const BookServiceModal: FC<BookServiceModalProps> = ({
@@ -39,13 +37,14 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
   service,
   loadingMessage,
   txUrl,
+  balances,
 }) => {
   const { address } = useWallet();
 
   const [metokenValue, setMetokenValue] = useState("");
-  const [daiBalance, setDaiBalance] = useState(BigNumber.from("0"));
   const { calculateAssetsReturned } = useFoundryContract();
-  const daiContract = useMetokenContract(DAI_CONTRACT || ADDRESS_ZERO);
+
+  const { daiBalance, meTokenBalance, updateBalances } = balances;
 
   useEffect(() => {
     if (!address) return;
@@ -61,16 +60,8 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
     })();
   }, []);
 
-  useEffect(() => {
-    (async () => {
-      const daiBalance = await daiContract.balanceOf(address as string);
-      setDaiBalance(daiBalance);
-    })();
-  }, []);
-
-  const meTokenBalance = Number(utils.formatEther(metoken.balance.toString())).toFixed(2);
-
-  // const daiBalance = balances.DAI && formatNumber(utils.formatEther(balances.DAI), 2);
+  const formattedMeTokenBalance = formatNumber(utils.formatEther(meTokenBalance.toString()), 2);
+  const formattedDaiBalance = formatNumber(utils.formatEther(daiBalance.toString()), 2);
 
   const [memo, setMemo] = useState("");
 
@@ -79,9 +70,14 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
     setMemo(value);
   };
 
-  const notEnoughBalance = Number(meTokenBalance) < service.cost;
+  const notEnoughBalance = Number(formattedMeTokenBalance) < service.cost;
 
   const isLoading = loadingMessage !== "";
+
+  const handleBookService = async () => {
+    await onBookService(memo);
+    await updateBalances();
+  };
 
   return (
     <Modal
@@ -110,9 +106,7 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
           </Styled.CostLeft>
           <Styled.CostRight>
             <Styled.RightCost>{service.cost.toFixed(2)}</Styled.RightCost>
-            <Styled.RightBalance>
-              Balance: {formatNumber(utils.formatEther(daiBalance), 2)}
-            </Styled.RightBalance>
+            <Styled.RightBalance>Balance: {formattedDaiBalance}</Styled.RightBalance>
           </Styled.CostRight>
         </Styled.CostSection>
       ) : (
@@ -124,7 +118,7 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
             </Styled.CostLeft>
             <Styled.CostRight>
               <Styled.RightCost>{service.cost.toFixed(2)}</Styled.RightCost>
-              <Styled.RightBalance>Balance: {meTokenBalance}</Styled.RightBalance>
+              <Styled.RightBalance>Balance: {formattedMeTokenBalance}</Styled.RightBalance>
             </Styled.CostRight>
           </Styled.CostSection>
           <Styled.ValueSection>
@@ -148,7 +142,7 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
         <Button
           rounded
           style={{ width: "100%" }}
-          onClick={() => onBookService(memo)}
+          onClick={handleBookService}
           disabled={notEnoughBalance}
           loading={isLoading}
         >

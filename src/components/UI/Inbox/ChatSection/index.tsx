@@ -18,6 +18,7 @@ import { IMetokenDetails } from "utilities/types/metoken";
 import { IOrbisProfile } from "utilities/types";
 import { getSettings } from "api/users";
 import * as Styled from "./styles";
+import { Signer } from "ethers";
 
 interface ChatProps {
   conversation: IFormattedConversation;
@@ -51,7 +52,10 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
   const [peerMetoken, setPeerMetoken] = useState<IMetokenDetails | null>();
   const [fetchingToken, setFetchingToken] = useState<boolean>(false);
 
-  const { transfer } = useMetokenContract(peerMetoken?.address.toLowerCase() || ADDRESS_ZERO);
+  const { transfer } = useMetokenContract(
+    peerMetoken?.address.toLowerCase() || ADDRESS_ZERO,
+    signer as Signer,
+  );
 
   useEffect(() => {
     setMessageText("");

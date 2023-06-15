@@ -20,6 +20,7 @@ import { useDebounce } from "hooks/useDebounce";
 import SearchIcon from "@mui/icons-material/Search";
 import * as Styled from "components/UI/Inbox/styles";
 import { NewConversationModal } from "components/UI/Inbox/NewMessageModal";
+import { withAuth } from "hoc";
 
 const CHAIN_ID = process.env.NODE_PUBLIC_CHAIN_ID || "5";
 
@@ -297,4 +298,4 @@ const Inbox = () => {
   );
 };
 
-export default Inbox;
+export default withAuth(Inbox);

@@ -5,11 +5,6 @@ import { Typography, TypographyProps, useMediaQuery } from "@mui/material";
 import ProfileBio from "./ProfileBio";
 import { breakpoints } from "styles/theme";
 import ProfileActions from "./ProfileActions";
-// Types
-import { SelfIdProfile } from "utils/selfId";
-import { CeramicProfile } from "contexts/Ceramic/types";
-import { MeToken } from "web3/types";
-//
 import { formatCurrency, getShortenedAddress, parseIpfsImage } from "utilities/helpers";
 import { PROFILE_BANNERS } from "utilities/constants/banners";
 import { ADDRESS_ZERO } from "web3/constants";
@@ -24,19 +19,14 @@ import { createSpendTransaction } from "api/transactions";
 import { completeTransaction } from "api/transactions";
 import { useXmtp } from "contexts/Xmtp";
 import ProfileSocialDetails from "./ProfileSocialDetails";
+import { Signer } from "ethers";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
 interface ProfileHeaderProps {
   profile?: IOrbisProfile | null;
-  // refresh: () => void;
-  // socialLinks: Record<'github' | 'twitter', string | null>;
-  // showHolders: () => void;
-  // showHoldings: () => void;
   token: IMetokenDetails | null;
   id: string;
-  // threshold?: string;
-  // updateMeTokenState: () => Promise<void>;
 }
 
 const ProfileBanner = styled("div")(({ theme }) => ({
@@ -115,13 +105,16 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
   const [fundsModalStatus, setFundsModalStatus] = useState("");
   const [modalMessage, setModalMessage] = useState("");
 
-  const [ensName, setEnsName] = useState<string | null>(null);
-
-  const { transfer, balanceOf } = useMetokenContract(token?.address || ADDRESS_ZERO);
-
   const askedOnce = useRef(false);
   const { address, provider, signer } = useWallet();
   const { connected, connectXmtp, initXmtp } = useXmtp();
+
+  const [ensName, setEnsName] = useState<string | null>(null);
+
+  const { transfer, balanceOf } = useMetokenContract(
+    token?.address || ADDRESS_ZERO,
+    signer as Signer,
+  );
 
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 

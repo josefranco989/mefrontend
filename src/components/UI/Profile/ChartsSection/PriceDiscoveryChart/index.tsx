@@ -82,8 +82,6 @@ export default function AreaChartComponent({
     buyRate: "Buy Rate",
   };
 
-  console.log(data, currentValues.supply.toFixed(2));
-
   const CustomTooltip = (props: {
     payload?: { payload?: { [key: string]: number } }[];
   }): JSX.Element => {
