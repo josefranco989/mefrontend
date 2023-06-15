@@ -1,6 +1,6 @@
 // TODO: All token amounts should be BigNumber or string, not number
 
-import { fillMissingCandles } from "components/Charts/helpers";
+import { fillMissingCandles } from "components/UI/Profile/ChartsSection/TvlChart/helpers";
 import { getMeTokenHistory } from "graphql/getMetokenHistory";
 import { calculatePercentageChange } from "utilities/helpers";
 import { TIMEFRAME_TO_SECONDS } from "utilities/helpers";

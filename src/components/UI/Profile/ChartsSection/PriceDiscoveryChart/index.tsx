@@ -6,7 +6,7 @@ import AutoSizer from "react-virtualized-auto-sizer";
 import { CartesianGrid, Line, LineChart, ReferenceLine, Tooltip, XAxis, YAxis } from "recharts";
 import logo from "images/me.svg";
 import theme from "styles/theme/theme";
-import { useMediaQuery } from "@mui/material";
+import { IconButton, useMediaQuery, Tooltip as MuiTooltip } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { formatNumber, formatSupplyTick } from "utilities/helpers";
 import { getMockChartData } from "../utils";
@@ -82,6 +82,8 @@ export default function AreaChartComponent({
     buyRate: "Buy Rate",
   };
 
+  console.log(data, currentValues.supply.toFixed(2));
+
   const CustomTooltip = (props: {
     payload?: { payload?: { [key: string]: number } }[];
   }): JSX.Element => {
@@ -156,14 +158,11 @@ export default function AreaChartComponent({
                   <Styled.LegendColor style={{ background: dataType.legendColor }} />
                 )}
                 <div>{dataType.label}</div>
-                {/* <img
-                  alt="Info"
-                  className={styles.info}
-                  data-tooltip-id="chart-information-tooltip"
-                  data-tooltip-content={dataType.tooltip}
-                  src={info}
-                /> */}
-                <InfoOutlined />
+                <MuiTooltip title={dataType.tooltip}>
+                  <IconButton sx={{ p: "0", ml: "6px" }}>
+                    <InfoOutlined fontSize="small" />
+                  </IconButton>
+                </MuiTooltip>
               </Styled.DataLabel>
             </Styled.DataType>
           ))}

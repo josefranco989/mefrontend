@@ -1,6 +1,6 @@
 import { Dispatch, FC, SetStateAction, useState } from "react";
 import { TIMEFRAMES } from "../CommunitySection/data";
-import LineChartComponent from "./AreaChart";
+import LineChartComponent from "./PriceDiscoveryChart";
 import { ILineChartData } from "./types";
 import { transformPriceDiscoverData } from "./utils";
 import theme from "styles/theme/theme";
@@ -8,7 +8,7 @@ import { IMetokenDetails } from "utilities/types/metoken";
 import * as Styled from "./styles";
 import dynamic from "next/dynamic";
 
-const StepLineChart = dynamic(() => import("../../../Charts/index"), {
+const StepLineChart = dynamic(() => import("./TvlChart/index"), {
   ssr: false,
 });
 
@@ -110,31 +110,31 @@ export const ChartComponent: FC<ChartSectionProps> = ({
           yKey3="sellRate"
           dataTypes={[
             {
-              change: data.latestState?.tvl?.change,
+              change: currentRate?.change,
               label: "Buy rate",
               tooltip: "The total amount of collateral backing the meToken",
-              value: Number(tokenPrice),
+              value: Number(currentRate.current),
               legendColor: theme.palette.electric400,
             },
             {
-              change: data.latestState?.currentRate?.change,
+              change: data.latestState?.sellRate?.change,
               label: "Sell rate",
               tooltip: "The current price of a meToken",
-              value: Number(tokenPrice * (80 / 100)),
+              value: Number(data.latestState?.sellRate?.current),
               legendColor: theme.palette.red400,
             },
             {
-              change: data.latestState?.tvl?.change,
+              change: data.latestState?.balanceLocked?.change,
               label: "Spend rate",
               tooltip: "The total amount of collateral backing the meToken",
               value: Number(currentSpendRate),
               legendColor: theme.palette.green400,
             },
             {
-              change: data.latestState?.currentRate?.change,
+              change: supply?.change,
               label: "Supply",
               tooltip: "The current price of a meToken",
-              value: tokenPrice,
+              value: Number(supply.current),
             },
           ]}
         />

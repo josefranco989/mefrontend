@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Typography } from "@mui/material";
-import StepLineChart from "components/Charts";
+import StepLineChart from "components/UI/Profile/ChartsSection/TvlChart";
 import MainLayout from "components/Layouts/MainLayout";
 import Table from "components/Table";
 import { PORTFOLIO_COLUMNS } from "components/UI/Portfolio/data";

@@ -7,14 +7,12 @@ import {
   ProfilePageContainerLeft,
   ProfilePageContainerRight,
   ProfilePageTokenSwapContainer,
-  ChartSection,
 } from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import { TokenSwap } from "components/TokenSwap";
 import { Divider, useMediaQuery } from "@mui/material";
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
-import dynamic from "next/dynamic";
 import ServicesComponent from "components/UI/Profile/ServicesSection";
 import { GetStaticPaths, GetStaticProps } from "next/types";
 import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
@@ -25,14 +23,9 @@ import { formatCurrency, getOrbisProfileByAddress } from "utilities/helpers";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
 import { CommunitySection } from "components/UI/Profile/CommunitySection";
-import ProfileLayout from "components/Layouts/ProfileLayout";
 import { ChartComponent } from "components/UI/Profile/ChartsSection";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
-
-const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
-  ssr: false,
-});
 
 const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
 
@@ -89,32 +82,6 @@ const Profile = (props: ProfileProps) => {
             setTimeframe={setTimeframe}
             timeframe={timeframe}
           />
-          {/* <ChartSection>
-            <StepLineChart
-              firstLoadData={data.candles}
-              metoken={meToken}
-              height={250}
-              xKey="date"
-              yKey="tvl"
-              setTimeframe={setTimeframe}
-              timeframe={timeframe}
-              timeframes={TIMEFRAMES}
-              dataTypes={[
-                {
-                  change: data.latestState?.tvl?.change,
-                  label: "Total Value Locked (TVL)",
-                  tooltip: "The total amount of collateral backing the meToken",
-                  value: tvl,
-                },
-                {
-                  change: data.latestState?.currentRate?.change,
-                  label: "Token Price",
-                  tooltip: "The current price of a meToken",
-                  value: tokenPrice,
-                },
-              ]}
-            />
-          </ChartSection> */}
           <Divider style={{ marginBlock: "52px 40px" }} />
           <div
             style={{
