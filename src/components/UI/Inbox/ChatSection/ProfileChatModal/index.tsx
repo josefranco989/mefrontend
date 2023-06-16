@@ -16,6 +16,7 @@ import { IMetokenDetails } from "utilities/types/metoken";
 import MessageList from "../MessageList";
 import { Composer } from "../Composer";
 import * as Styled from "./styles";
+import { ChatSkeleton } from "../ChatSkeleton";
 
 interface IProfileChatModal {
   onClose: () => void;
@@ -169,7 +170,7 @@ export const ProfileChatModal = ({
           {zeroMessages ? (
             <ZeroMessagesInfo />
           ) : isLoading ? (
-            <>Loading...</>
+            <ChatSkeleton onlyMessages={true} />
           ) : (
             <MessageList messages={messages} messagesEndRef={messagesEndRef} />
           )}
