@@ -19,6 +19,7 @@ import { IOrbisProfile } from "utilities/types";
 import { getSettings } from "api/users";
 import * as Styled from "./styles";
 import { Signer } from "ethers";
+import { ChatSkeleton } from "./ChatSkeleton";
 
 interface ChatProps {
   conversation: IFormattedConversation;
@@ -201,7 +202,7 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
   return (
     <Styled.ChatContainer>
       {isLoading ? (
-        <>Loading...</>
+        <ChatSkeleton />
       ) : (
         <Styled.InnerContainer>
           <ChatHeader
