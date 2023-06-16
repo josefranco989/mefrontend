@@ -1,4 +1,4 @@
-import { getTokenThreshold } from "api/users";
+import { getMessageSettings } from "api/users";
 import { Modal } from "components/Modal";
 import { ethers } from "ethers";
 import { useConversation } from "hooks/useConversations";
@@ -16,6 +16,7 @@ import { IMetokenDetails } from "utilities/types/metoken";
 import MessageList from "../MessageList";
 import { Composer } from "../Composer";
 import * as Styled from "./styles";
+import { ChatSkeleton } from "../ChatSkeleton";
 
 interface IProfileChatModal {
   onClose: () => void;
@@ -82,7 +83,7 @@ export const ProfileChatModal = ({
         setBalance(
           formatCurrency(token.balance ? token.balance.toString() : "0", token.symbol || ""),
         );
-        const { gateToken, messageThreshold } = await getTokenThreshold(peerAddress);
+        const { gateToken, messageThreshold } = await getMessageSettings(peerAddress);
         if (messageThreshold) {
           let thresh = messageThreshold.toString();
           if (thresh.includes(".")) {
@@ -169,7 +170,7 @@ export const ProfileChatModal = ({
           {zeroMessages ? (
             <ZeroMessagesInfo />
           ) : isLoading ? (
-            <>Loading...</>
+            <ChatSkeleton onlyMessages={true} />
           ) : (
             <MessageList messages={messages} messagesEndRef={messagesEndRef} />
           )}

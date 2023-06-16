@@ -14,6 +14,7 @@ import Button from "components/Button";
 import { useAuth } from "contexts/Auth";
 import { ChangeEvent, useMemo, useState } from "react";
 import { IProfileInput } from "./types";
+import { toast } from "react-toastify";
 
 const ProfileSettings = () => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
@@ -37,33 +38,24 @@ const ProfileSettings = () => {
   };
 
   const handleUpdateProfile = async () => {
-    // if (!hasChanged) {
-    //   // toast.info("Profile updated successfully.");
-    //   return;
-    // }
+    if (!hasChanged) {
+      toast.info("Profile updated successfully.");
+      return;
+    }
     try {
       setUpdating(true);
-      // const status = await updateCeramicPorifle({
-      //   ...orbisProfile,
-      //   pfp: avatar,
-      //   cover: cover,
-      //   username: profileInput.username,
-      //   description: profileInput.bio,
-      // });
-      // if (status) toast.info("Profile updated successfully.");
-      // else toast.warning("Profile update failed.");
-      const newOrbisProfile = {
+      await updateProfile({
         ...orbisProfile,
-        username: profileInput?.bio || "",
-        description: orbisProfile?.description || "",
-        ens: orbisProfile?.ens || "",
-        pfp: orbisProfile?.pfp || "",
-        cover: orbisProfile?.cover || "",
-      };
-      await updateProfile(newOrbisProfile);
+        pfp: avatar,
+        cover: cover,
+        username: profileInput.username,
+        description: profileInput.bio,
+      });
+      toast.success("Profile updated successfully.");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
+      toast.error("Failed to update profile.");
     } finally {
       setUpdating(false);
     }
@@ -120,7 +112,9 @@ const ProfileSettings = () => {
 
         <Separator />
         <ButtonWrapper>
-          <Button onClick={handleUpdateProfile}>Save</Button>
+          <Button loading={updating} onClick={handleUpdateProfile}>
+            Save
+          </Button>
         </ButtonWrapper>
       </InputContainer>
     </ProfileWrapper>

@@ -36,6 +36,9 @@ const hourlyTokenHistory = gql`
         currentRate
         sellRate
         tvl
+        supply
+        balanceLocked
+        balancePooled
       }
       after: hourlyStates(
         first: $limit
@@ -76,6 +79,9 @@ const dailyTokenHistory = gql`
         currentRate
         sellRate
         tvl
+        supply
+        balanceLocked
+        balancePooled
       }
       after: dailyStates(
         first: $limit

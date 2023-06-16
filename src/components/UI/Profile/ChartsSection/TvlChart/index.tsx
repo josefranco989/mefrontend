@@ -56,7 +56,6 @@ const StepLineChart = ({
 }: StepLineChartProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [loading, setLoading] = useState(false);
   const [data, setData] = useState<any>(firstLoadData);
 
   const yAxisMargin = useMemo(() => {
@@ -73,7 +72,6 @@ const StepLineChart = ({
   }, [data, yKey]);
 
   const handleChangeTimeframe = async (frame: string) => {
-    setLoading(true);
     setTimeframe(frame);
     const { data, error } = await fetchTokenHistory({
       refresh: 0,
@@ -82,7 +80,6 @@ const StepLineChart = ({
       metoken,
     });
     setData(data?.candles);
-    setLoading(false);
   };
 
   const CustomTooltip = (props: {

@@ -7,7 +7,7 @@ import { breakpoints } from "styles/theme";
 
 export const Container = styled("div")(() => ({
   display: "grid",
-  width: "100%",
+  width: "100vh",
   gridTemplateColumns: "1fr",
   justifyContent: "space-between",
   marginTop: "22px",

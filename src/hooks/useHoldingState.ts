@@ -1,6 +1,6 @@
 // TODO: All token amounts should be BigNumber or string, not number
 
-import { fillMissingCandles } from "components/Charts/helpers";
+import { fillMissingCandles } from "components/UI/Profile/ChartsSection/TvlChart/helpers";
 import { getHoldingState } from "graphql/getHoldingState";
 import { ProfileLocation } from "Locations";
 import { useCallback, useEffect, useState } from "react";

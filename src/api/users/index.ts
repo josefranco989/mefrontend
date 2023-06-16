@@ -1,7 +1,7 @@
 import { axiosClient } from "api";
 import { IListUser, IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
-import { IUpdateUserArgs, TokenThresholdResponse } from "./types";
+import { IInitializeUserArgs, ISettings, IUpdateSettingsArgs, IUpdateUserArgs } from "./types";
 import { IOrbisProfile } from "utilities/types";
 import axios from "axios";
 
@@ -40,9 +40,14 @@ export const getMigrationStatus = async (address: string) => {
   return response.data;
 };
 
-export const getTokenThreshold = async (address: string) => {
-  const response = await axiosClient.get<TokenThresholdResponse>(
-    `/user/message-threshold/${address}`,
+export const getSettings = async (address: string) => {
+  const response = await axiosClient.get<ISettings>(`/user/settings/${address}`);
+  return response.data;
+};
+
+export const getMessageSettings = async (address: string) => {
+  const response = await axiosClient.get<Omit<ISettings, "email" | "notifications">>(
+    `/user/message-settings/${address}`,
   );
   return response.data;
 };
@@ -73,14 +78,19 @@ export const getProfile = async () => {
   return response.data;
 };
 
-export const initializeProfile = async (payload: IUpdateUserArgs) => {
+export const initializeProfile = async (payload: IInitializeUserArgs) => {
   // initializeProfile -> Patch Request to /user/profile
-  const response = await axiosClient.patch<IUser>("/user/profile", payload);
+  const response = await axiosClient.patch<IUser>("/user/initialize-profile", payload);
   return response.data;
 };
 
 export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
-  const response = await axiosClient.patch<IUser>("/user/profile", updateProfileArgs);
+  const response = await axiosClient.patch<IUser>("/user/update-profile", updateProfileArgs);
+  return response.data;
+};
+
+export const updateSettings = async (updateSettingsArgs: IUpdateSettingsArgs) => {
+  const response = await axiosClient.patch<ISettings>("/user/settings", updateSettingsArgs);
   return response.data;
 };
 

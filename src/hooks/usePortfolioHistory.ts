@@ -1,4 +1,4 @@
-import { fillMissingCandles } from "components/Charts/helpers";
+import { fillMissingCandles } from "components/UI/Profile/ChartsSection/TvlChart/helpers";
 import { getPortfolioHistory } from "graphql/getPortfolioHistory";
 import { useCallback, useEffect, useState } from "react";
 import { calculatePercentageChange } from "utilities/helpers";

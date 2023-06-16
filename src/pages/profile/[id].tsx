@@ -7,14 +7,12 @@ import {
   ProfilePageContainerLeft,
   ProfilePageContainerRight,
   ProfilePageTokenSwapContainer,
-  ChartSection,
 } from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
 import { TokenSwap } from "components/TokenSwap";
 import { Divider, useMediaQuery } from "@mui/material";
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
-import dynamic from "next/dynamic";
 import ServicesComponent from "components/UI/Profile/ServicesSection";
 import { GetStaticPaths, GetStaticProps } from "next/types";
 import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
@@ -25,13 +23,11 @@ import { formatCurrency, getOrbisProfileByAddress } from "utilities/helpers";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
 import { CommunitySection } from "components/UI/Profile/CommunitySection";
-import ProfileLayout from "components/Layouts/ProfileLayout";
+import { ChartComponent } from "components/UI/Profile/ChartsSection";
+import { useBalances } from "hooks/contracts/useBalances";
+import { ADDRESS_ZERO } from "web3/constants";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
-
-const StepLineChart = dynamic(() => import("../../components/Charts/index"), {
-  ssr: false,
-});
 
 const TIMEFRAMES = ["24HR", "1W", "1M", "1Y", "ALL"];
 
@@ -50,6 +46,7 @@ const Profile = (props: ProfileProps) => {
   const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
 
   const { meToken, data, profile } = props;
+  const balances = useBalances(meToken?.address || ADDRESS_ZERO);
 
   const [tokenPrice, tvl] = useMemo(() => {
     if (!meToken) return [0, 0];
@@ -72,43 +69,27 @@ const Profile = (props: ProfileProps) => {
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
           <ProfileContainer token={meToken} profile={profile} id={id} />
-
           {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
             </ProfilePageTokenSwapContainer>
           )}
-
           <Divider style={{ marginBlock: "52px 40px" }} />
-
-          <ServicesComponent profileAddress={id} metoken={meToken} orbisProfile={profile} />
-
-          <ChartSection>
-            <StepLineChart
-              firstLoadData={data.candles}
-              metoken={meToken}
-              height={250}
-              xKey="date"
-              yKey="tvl"
-              setTimeframe={setTimeframe}
-              timeframe={timeframe}
-              timeframes={TIMEFRAMES}
-              dataTypes={[
-                {
-                  change: data.latestState?.tvl?.change,
-                  label: "Total Value Locked (TVL)",
-                  tooltip: "The total amount of collateral backing the meToken",
-                  value: tvl,
-                },
-                {
-                  change: data.latestState?.currentRate?.change,
-                  label: "Token Price",
-                  tooltip: "The current price of a meToken",
-                  value: tokenPrice,
-                },
-              ]}
-            />
-          </ChartSection>
+          <ServicesComponent
+            profileAddress={id}
+            metoken={meToken}
+            orbisProfile={profile}
+            balances={balances}
+          />
+          <ChartComponent
+            data={data}
+            metoken={meToken}
+            tvl={data.latestState?.tvl?.change}
+            tokenPrice={data.latestState?.currentRate?.change}
+            fetchingTokenHistory={false}
+            setTimeframe={setTimeframe}
+            timeframe={timeframe}
+          />
           <Divider style={{ marginBlock: "52px 40px" }} />
           <div
             style={{
@@ -121,7 +102,7 @@ const Profile = (props: ProfileProps) => {
         <ProfilePageContainerRight>
           {sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} />
+              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
             </ProfilePageTokenSwapContainer>
           )}
         </ProfilePageContainerRight>

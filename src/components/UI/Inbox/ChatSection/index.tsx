@@ -1,11 +1,8 @@
-import React, { FC, useCallback, useEffect, useRef, useState } from "react";
+import React, { FC, useEffect, useRef, useState } from "react";
 import { useChats } from "contexts/Chat";
 import { IFormattedConversation } from "contexts/Chat/types";
 import { useConversation } from "hooks/useConversations";
 import { useWallet } from "hooks/useWallet";
-import { SelfIdProfile } from "utils/selfId";
-import { MeToken } from "web3/types";
-import * as Styled from "./styles";
 import ChatHeader from "./ChatHeader";
 import MessageList from "./MessageList";
 import { Composer } from "./Composer";
@@ -19,7 +16,10 @@ import { formatCurrency, getMetokenEquivalentOfDAI } from "utilities/helpers";
 import { getMetoken } from "web3/metoken";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { IOrbisProfile } from "utilities/types";
-import { getTokenThreshold } from "api/users";
+import { getSettings } from "api/users";
+import * as Styled from "./styles";
+import { Signer } from "ethers";
+import { ChatSkeleton } from "./ChatSkeleton";
 
 interface ChatProps {
   conversation: IFormattedConversation;
@@ -53,7 +53,10 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
   const [peerMetoken, setPeerMetoken] = useState<IMetokenDetails | null>();
   const [fetchingToken, setFetchingToken] = useState<boolean>(false);
 
-  const { transfer } = useMetokenContract(peerMetoken?.address.toLowerCase() || ADDRESS_ZERO);
+  const { transfer } = useMetokenContract(
+    peerMetoken?.address.toLowerCase() || ADDRESS_ZERO,
+    signer as Signer,
+  );
 
   useEffect(() => {
     setMessageText("");
@@ -159,7 +162,7 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
           formatCurrency(token.balance ? token.balance.toString() : "0", token.symbol || ""),
         );
         setTokenAddress(token.address || "");
-        const { gateToken, messageThreshold } = await getTokenThreshold(peerAddress);
+        const { gateToken, messageThreshold } = await getSettings(peerAddress);
         if (messageThreshold) {
           let thresh = messageThreshold.toString();
           if (thresh.includes(".")) {
@@ -199,7 +202,7 @@ const Chat: FC<ChatProps> = ({ conversation, selfIdProfile, onHideConversation }
   return (
     <Styled.ChatContainer>
       {isLoading ? (
-        <>Loading...</>
+        <ChatSkeleton />
       ) : (
         <Styled.InnerContainer>
           <ChatHeader

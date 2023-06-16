@@ -1,10 +1,9 @@
 import { erc20ABI, useContract } from "wagmi";
-import { BigNumber, constants } from "ethers";
-import { useWallet } from "hooks/useWallet";
+import { BigNumber, Signer, constants } from "ethers";
 import { parseCurrencyAsBigNumber } from "utilities/helpers";
 
-export const useMetokenContract = (metokenAddress: string) => {
-  const { signer } = useWallet();
+export const useMetokenContract = (metokenAddress: string, signer: Signer) => {
+  // const { signer } = useWallet();
 
   const contract = useContract({
     address: metokenAddress,

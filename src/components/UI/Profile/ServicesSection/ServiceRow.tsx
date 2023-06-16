@@ -1,0 +1,195 @@
+import { Button } from "components/Button";
+import { IOrbisProfile, IService } from "utilities/types";
+import { useWallet } from "hooks/useWallet";
+import { useConversation } from "hooks/useConversations";
+import { FC, useEffect, useRef, useState } from "react";
+import { toast } from "react-toastify";
+import { ADDRESS_ZERO } from "web3/constants";
+import cube from "@public/images/icons/cube.svg";
+import { completeTransaction, createSpendTransaction } from "api/transactions";
+import { useRouter } from "next/router";
+import { getTransactionUrl, getChecksumAddress } from "web3/helpers";
+import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import { formatCurrency, parseCurrencyAsBigNumber } from "utilities/helpers";
+import { useMetokenContract } from "hooks/contracts/useMetokenContract";
+import { useXmtp } from "contexts/Xmtp";
+import { IMetokenDetails } from "utilities/types/metoken";
+import * as Styled from "./styles";
+import { BookServiceModal } from "components/BookServiceModal";
+import { Signer } from "ethers";
+import { IUseBalances } from "hooks/contracts/useBalances";
+
+const { REACT_APP_DIAMOND_CONTRACT: DIAMOND_CONTRACT } = process.env;
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
+
+interface ServiceRowProps {
+  ownProfile: boolean;
+  metoken: IMetokenDetails;
+  profile: IOrbisProfile;
+  service: IService;
+  balances: IUseBalances;
+  // refreshProfie: () => void;
+  // updateMeTokenState: () => Promise<void>;
+}
+
+export const ServiceRow: FC<ServiceRowProps> = ({
+  service,
+  ownProfile,
+  metoken,
+  profile,
+  balances,
+  // refreshProfie,
+  // updateMeTokenState,
+}) => {
+  const { name, description, cost, token } = service;
+  const router = useRouter();
+  const { signer, address } = useWallet();
+  const { sendMessage } = useConversation(getChecksumAddress(profile.address || ""));
+  const [collateralAmount, setCollateralAmount] = useState("");
+  const [open, setOpen] = useState(false);
+
+  const [loadingMessage, setLoadingMessage] = useState("");
+  const [txUrl, setTxUrl] = useState("");
+
+  const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
+  const { transfer } = useMetokenContract(metoken.address, signer as Signer);
+
+  const onEdit = () => {
+    router.push("/settings?tab=services");
+  };
+
+  useEffect(() => {
+    if (!DIAMOND_CONTRACT || !metoken) return;
+    (async () => {
+      const res =
+        token === "DAI"
+          ? await calculateMeTokensMinted(metoken.address, parseCurrencyAsBigNumber(cost, "DAI"))
+          : await calculateAssetsReturned(
+              metoken.address,
+              parseCurrencyAsBigNumber(cost, metoken.symbol),
+              address || ADDRESS_ZERO,
+            );
+      const formattedCurrency = formatCurrency(res.toString(), token);
+      setCollateralAmount(formattedCurrency);
+    })();
+  }, [metoken, cost, token, address]);
+
+  const onBookService = async (memo = "") => {
+    if (!(chainId && metoken?.address && metoken?.symbol && profile.address && service.cost !== 0))
+      return;
+    try {
+      setLoadingMessage("Sending tokens");
+      const tx = await transfer(profile.address, service.cost.toString(), metoken?.symbol);
+
+      if (!tx) {
+        toast.error("Error sending meToken");
+        return;
+      }
+      setTxUrl(getTransactionUrl(Number(chainId), tx.hash));
+
+      const transaction = await createSpendTransaction({
+        to: profile.address.toLowerCase(),
+        from: address as string,
+        hash: tx.hash,
+      });
+      if (!transaction) {
+        // eslint-disable-next-line no-console
+        console.error("Failed to email meToken owner");
+      }
+
+      setLoadingMessage("Verifying transaction");
+      const { status } = await tx.wait();
+      if (transaction) {
+        const success = await completeTransaction({ hash: transaction?.hash });
+        if (!success) {
+          // eslint-disable-next-line no-console
+          console.error("Failed to email meToken owner");
+        }
+      }
+
+      setLoadingMessage("Notifying owner");
+      await sendMessage(memo);
+
+      if (status === 1) {
+        toast.success("meTokens successfully sent");
+        // refreshProfie();
+        // updateMeTokenState();
+        setOpen(false);
+      } else toast.error("Error sending meTokens");
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error(e);
+      toast.error("Error sending meTokens");
+    } finally {
+      setTxUrl("");
+      setLoadingMessage("");
+    }
+  };
+
+  const askedOnce = useRef(false);
+  const { connected, connectXmtp, initXmtp } = useXmtp();
+
+  useEffect(() => {
+    if (!connected && signer && open && !askedOnce.current) {
+      (async () => {
+        connectXmtp(signer);
+        await initXmtp(signer);
+      })();
+      askedOnce.current = true;
+    }
+    //eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  return (
+    <Styled.ServiceRow>
+      <Styled.ServiceInfo>
+        <Styled.RowLeft>
+          <Styled.LeftName>
+            <img alt="service" src={cube.src} />
+            {name}
+          </Styled.LeftName>
+          <Styled.LeftRemaining>{description}</Styled.LeftRemaining>
+        </Styled.RowLeft>
+        <Styled.RowRight>
+          <Styled.RightCost>
+            {token === "DAI" ? (
+              <>
+                <Styled.CostMetoken>${cost.toFixed(2)} USD</Styled.CostMetoken>
+                <Styled.CostUsd>
+                  {Number(collateralAmount).toFixed(2)} ${token}
+                </Styled.CostUsd>
+              </>
+            ) : (
+              <>
+                <Styled.CostMetoken>
+                  {cost.toFixed(2)} ${token}
+                </Styled.CostMetoken>
+                <Styled.CostUsd>${Number(collateralAmount).toFixed(2)} USD</Styled.CostUsd>
+              </>
+            )}
+          </Styled.RightCost>
+          {ownProfile ? (
+            <Button rounded onClick={onEdit}>
+              Edit
+            </Button>
+          ) : (
+            <Button rounded onClick={() => setOpen(true)}>
+              Book
+            </Button>
+          )}
+        </Styled.RowRight>
+      </Styled.ServiceInfo>
+      <BookServiceModal
+        open={open}
+        onBookService={onBookService}
+        onClose={() => setOpen(false)}
+        profile={profile}
+        metoken={metoken}
+        service={service}
+        loadingMessage={loadingMessage}
+        txUrl={txUrl}
+        balances={balances}
+      />
+    </Styled.ServiceRow>
+  );
+};

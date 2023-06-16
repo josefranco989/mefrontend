@@ -98,7 +98,6 @@ export const XmtpProvider: FC<XmtpProviderProps> = ({ children }) => {
     const environment = process.env.NEXT_PUBLIC_XMTP_ENV as XMTPEnvironments;
     try {
       // eslint-disable-next-line
-      console.log("initializing XMTP");
       const clnt = await Client.create(passedWallet as any, {
         env: environment,
       });
@@ -110,7 +109,6 @@ export const XmtpProvider: FC<XmtpProviderProps> = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    console.log("Inside First useEffect <<<>>>", wallet);
     if (!wallet) return;
     initXmtp(wallet);
   }, [wallet, initXmtp]);

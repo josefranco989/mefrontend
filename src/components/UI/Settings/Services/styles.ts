@@ -29,6 +29,7 @@ export const InputContainer = styled("div")(({ theme }) => ({
 export const ButtonWrapper = styled("div")(({ theme }) => ({
   display: "flex",
   justifyContent: "flex-end",
+  gap: "12px",
 
   "& button": {
     borderRadius: "40px",

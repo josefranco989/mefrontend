@@ -40,6 +40,13 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
   );
   const { ref, inView } = useInView();
 
+  // Set all values to original state
+  useEffect(() => {
+    setSkipTransactions(0);
+    setFetchedTransaction([]);
+    setTableFilter(TABLE_FILTERS[0]);
+  }, [metoken]);
+
   useEffect(() => {
     if (fetchingTransaction) return;
     if (inView) setSkipTransactions(skipTransactions + 12);

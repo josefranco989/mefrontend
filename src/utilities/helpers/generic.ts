@@ -146,3 +146,7 @@ export const calculateElapsedTime = (timestamp: number): string => {
 export const arrayEquals = (arr1: any[], arr2: any[]): boolean => {
   return JSON.stringify(arr1) === JSON.stringify(arr2);
 };
+
+export const formatSupplyTick = (val: number): string => {
+  return val.toFixed(0);
+};

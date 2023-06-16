@@ -1,6 +1,8 @@
-export interface IUpdateUserArgs {
+import { IService } from "utilities/types";
+
+export interface IInitializeUserArgs {
   address: string;
-  email?: string;
+  email: string;
   username: string;
   metokenAddress: string;
   metokenName: string;
@@ -8,7 +10,17 @@ export interface IUpdateUserArgs {
   ens?: string;
   pfp?: string;
   cover?: string;
-  description: string;
+  description?: string;
+}
+
+export interface IUpdateUserArgs {
+  email?: string;
+  username?: string;
+  ens?: string;
+  services?: IService[];
+  pfp?: string;
+  cover?: string;
+  description?: string;
   role?: Role;
 }
 
@@ -18,7 +30,11 @@ export enum Role {
   GUEST,
 }
 
-export interface TokenThresholdResponse {
+export interface ISettings {
   gateToken: string;
   messageThreshold: number;
+  email: string;
+  notifications: string[];
 }
+
+export interface IUpdateSettingsArgs extends Partial<ISettings> {}
