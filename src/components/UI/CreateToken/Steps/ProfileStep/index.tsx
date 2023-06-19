@@ -35,6 +35,40 @@ const ProfileStep = ({
   const [avatar, setAvatar] = useState("");
   const [cover, setCover] = useState("");
 
+  const [errorUsername, setErrorUsername] = useState(false);
+  const [errorEmail, setErrorEmail] = useState(false);
+  const [errorBio, setErrorBio] = useState(false);
+
+  const handleNextStep = () => {
+    let erroredField = false;
+    if (username === "") {
+      setErrorUsername(true);
+      erroredField = true;
+    } else {
+      setErrorUsername(false);
+    }
+
+    if (email === "" || !email.includes("@")) {
+      setErrorEmail(true);
+      erroredField = true;
+    } else {
+      setErrorEmail(false);
+    }
+
+    if (description === "") {
+      setErrorBio(true);
+      erroredField = true;
+    } else {
+      setErrorBio(false);
+    }
+
+    if (!erroredField) {
+      setStep(2);
+    } else {
+      return;
+    }
+  };
+
   return (
     <ProfileWrapper>
       {!isMobile && <ProfileHeading>Profile</ProfileHeading>}
@@ -49,6 +83,7 @@ const ProfileStep = ({
           onChange={handleInputChange}
           name={"username"}
           value={username}
+          error={errorUsername ? "Username field is mandatory" : ""}
         />
         <CustomInput
           label="Email"
@@ -56,6 +91,7 @@ const ProfileStep = ({
           onChange={handleInputChange}
           name={"email"}
           value={email}
+          error={errorEmail ? "Please, enter a valid email" : ""}
         />
         <CustomInput
           label="Description"
@@ -64,11 +100,14 @@ const ProfileStep = ({
           textArea
           name={"description"}
           value={description}
+          error={errorBio ? "Description field is mandatory" : ""}
         />
 
         <Separator />
         <ButtonWrapper>
-          <Button onClick={() => setStep(2)}>Next</Button>
+          {/* <Button onClick={() => setStep(2)}>Next</Button> */}
+
+          <Button onClick={() => handleNextStep()}>Next</Button>
         </ButtonWrapper>
       </InputContainer>
     </ProfileWrapper>

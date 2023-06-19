@@ -22,6 +22,31 @@ interface TokenStepInput {
 const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: TokenStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
+  const [errorTokenName, setErrorTokenName] = useState(false);
+  const [errorTokenSymbol, setErrorTokenSymbol] = useState(false);
+
+  const handleNextStep = () => {
+    let erroredField = false;
+    if (tokenName === "") {
+      setErrorTokenName(true);
+      erroredField = true;
+    } else {
+      setErrorTokenName(false);
+    }
+
+    if (tokenSymbol === "") {
+      setErrorTokenSymbol(true);
+      erroredField = true;
+    } else {
+      setErrorTokenSymbol(false);
+    }
+
+    if (!erroredField) {
+      setStep(3);
+    } else {
+      return;
+    }
+  };
   return (
     <ProfileWrapper>
       {!isMobile && <ProfileHeading>Token</ProfileHeading>}
@@ -37,6 +62,7 @@ const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: Token
           onChange={handleInputChange}
           name={"metoken-name"}
           value={tokenName}
+          error={errorTokenName ? "Please, enter a valid token name" : ""}
         />
 
         <CustomInput
@@ -45,6 +71,7 @@ const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: Token
           onChange={handleInputChange}
           name={"metoken-symbol"}
           value={tokenSymbol}
+          error={errorTokenSymbol ? "Please, enter a valid token symbol" : ""}
         />
         <Separator />
         <ButtonWrapper>
@@ -52,7 +79,7 @@ const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: Token
             <img src="/images/icons/back.png" width={"20"} />
           </Button>
 
-          <Button onClick={() => setStep(3)}>Next</Button>
+          <Button onClick={() => handleNextStep()}>Next</Button>
         </ButtonWrapper>
       </InputContainer>
     </ProfileWrapper>

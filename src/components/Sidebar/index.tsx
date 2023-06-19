@@ -23,22 +23,15 @@ export default function Sidebar(props: Props) {
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
+  // useEffect hook will render on client side
+  // Needed to use sessionStorage
   React.useEffect(() => {
-    console.log("BANNER >> ", sessionStorage.getItem("showBanner"));
-
     if (sessionStorage.getItem("showBanner") === "false") {
       setShowBanner(false);
     } else {
       setShowBanner(true);
     }
   }, []);
-
-  const [state, setState] = React.useState({
-    top: false,
-    left: false,
-    bottom: false,
-    right: true,
-  });
 
   const [showBanner, setShowBanner] = React.useState(
     useReadSessionStorage("showBanner") == "false" ? false : true,

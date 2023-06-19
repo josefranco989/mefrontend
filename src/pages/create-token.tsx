@@ -42,6 +42,7 @@ import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
 import { IInitializeUserArgs, IUpdateUserArgs } from "api/users/types";
 import Button from "components/Button";
 import { onApprove } from "web3/approve";
+import MetokenInteractionModal from "components/Modal/MeTokenInteractionModal";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -133,8 +134,10 @@ const CreateToken = () => {
         process.env.NEXT_PUBLIC_DAI_CONTRACT &&
         process.env.NEXT_PUBLIC_VAULT_CONTRACT
       )
-    )
+    ) {
+      toast.error("Please, complete all the fields to continue.");
       return;
+    }
 
     // Creating status
     setCreating(true);
@@ -360,10 +363,13 @@ const CreateToken = () => {
             </>
           )}
         </Content>
+        <MetokenInteractionModal
+          onClose={() => setShowModal(false)}
+          open={showModal}
+          text={modalMessage}
+          txUrl={transactionUrl}
+        />
       </MainLayout>
-      <Backdrop sx={{ color: "#fff", zIndex: theme => theme.zIndex.drawer + 1 }} open={creating}>
-        <CircularProgress color="inherit" />
-      </Backdrop>
     </>
   );
 };
