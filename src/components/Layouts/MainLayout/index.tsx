@@ -1,8 +1,7 @@
 import { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
-import Sidebar from "components/Sidebar";
-import MeTokensAppBar from "components/Navbar/index";
 import Footer from "./Footer";
+import dynamic from "next/dynamic";
 
 const Breakpoints = {
   xs: 320,
@@ -27,10 +26,13 @@ const Content = styled("div")(({ theme }) => ({
   },
 }));
 
+const Sidebar = dynamic(() => import("../../Sidebar/index"), {
+  ssr: false,
+});
+
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
     <Container>
-      {/* <MeTokensAppBar /> */}
       <Sidebar />
       <Content>{children}</Content>
       <Footer />

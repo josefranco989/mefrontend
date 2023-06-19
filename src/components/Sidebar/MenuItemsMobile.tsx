@@ -10,7 +10,7 @@ import theme from "styles/theme/theme";
 import { INavItem } from "utilities/types";
 import * as Styled from "./styles";
 
-const MenuItemsMobile = () => {
+const MenuItemsMobile = ({ showBanner }: { showBanner: boolean }) => {
   const { orbisProfile, isConnected } = useAuth();
   const metoken = orbisProfile?.metoken;
   const address = orbisProfile?.address;
@@ -31,7 +31,7 @@ const MenuItemsMobile = () => {
   }, [address, isConnected, metoken]);
 
   return (
-    <div style={{ paddingTop: "2em" }}>
+    <div style={{ paddingTop: showBanner ? "4em" : "2em" }}>
       <Toolbar />
       <List>
         {navItems.map(navItem => {

@@ -22,8 +22,9 @@ export const Banner = styled("div")(({ theme }) => ({
 }));
 
 export const Link = styled("a")(({ theme }) => ({
-  ...theme.typography.ui_text5,
   textDecoration: "none",
+  color: theme.palette.glass900,
+  paddingLeft: "16px",
 }));
 
 export const CloseContainer = styled("div")(({ theme }) => ({
