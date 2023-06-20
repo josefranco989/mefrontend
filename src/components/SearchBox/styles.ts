@@ -5,6 +5,10 @@ export const SearchContainer = styled("div")(({ theme }) => ({
   marginRight: "auto",
   position: "relative",
   width: "100%",
+  boxShadow: "1px 5px 5px 5px rgba(0,0,0,0.24)",
+  "-webkit-box-shadow": "1px 5px 5px 5px rgba(0,0,0,0.24)",
+  "-moz-box-shadow": "1px 5px 5px 5px rgba(0,0,0,0.24)",
+
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     paddingLeft: "142px",
     width: "50%",
