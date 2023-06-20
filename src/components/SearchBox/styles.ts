@@ -24,16 +24,13 @@ export const SearchTextField = styled(TextField)<TextFieldProps>(() => ({
 
 export const SearchMenu = styled("div")(({ theme }) => ({
   background: theme.palette.glass0,
-  // boxShadow: "0px 0px .1px black",
+  boxShadow: "0px 0px .1px black",
   marginLeft: "-16px",
   overflowX: "auto",
   position: "absolute",
   top: "53.5px",
   width: "100vw",
   zIndex: 100,
-  boxShadow: "1px 5px 5px 5px rgba(0,0,0,0.24)",
-  "-webkit-box-shadow": "1px 5px 5px 5px rgba(0,0,0,0.24)",
-  "-moz-box-shadow": "1px 5px 5px 5px rgba(0,0,0,0.24)",
 
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     width: "100%",
