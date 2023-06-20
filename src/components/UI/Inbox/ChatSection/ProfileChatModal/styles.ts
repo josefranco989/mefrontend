@@ -1,13 +1,13 @@
 import { styled } from "@mui/material";
 
-export const Content = styled("div")(({ theme }) => ({
+export const Content = styled("div")(({}) => ({
   display: "flex",
   alignItems: "flex-start",
   background: "#FFFFFF",
   flexDirection: "column",
 }));
 
-export const HeaderSection = styled("div")(({ theme }) => ({
+export const HeaderSection = styled("div")(({}) => ({
   width: "100%",
   height: "56px",
   display: "flex",
@@ -31,7 +31,7 @@ export const ComposerSection = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ZeroMessageInfoSection = styled("div")(({ theme }) => ({
+export const ZeroMessageInfoSection = styled("div")(({}) => ({
   width: "100%",
   height: "100%",
   display: "flex",

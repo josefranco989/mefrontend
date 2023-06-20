@@ -1,17 +1,13 @@
-import { BigNumber, constants, Contract, providers, Signer, utils } from "ethers";
+import { BigNumber, Contract, providers, utils } from "ethers";
 import { toast } from "react-toastify";
 import { getAllowance } from "./allowance";
 import { getBalance } from "./balance";
 import { ADDRESS_ZERO } from "./constants";
 import { getCurveDetails } from "./curve";
 import { METOKEN_INFO_RETURN } from "./data";
-// import { getResolvedAddress } from './helpers';
 import { getResolvedAddress } from "./helpers";
-// import { calculateCollateral } from './helpers';
 import { getHubDetails } from "./hub";
-import { MeToken } from "./types";
-import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "./constants";
-import { Web3Provider } from "@ethersproject/providers";
+import { RPC_URLS } from "./constants";
 import { IMetokenDetails } from "utilities/types/metoken";
 
 export const createMetoken = async (

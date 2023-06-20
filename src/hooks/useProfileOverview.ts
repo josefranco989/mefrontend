@@ -1,23 +1,17 @@
-// TODO: All token amounts should be BigNumber or string, not number
-
-import { fetchUsers } from "api/users";
 import { getUsers } from "api/users";
-// import { useWallet } from 'contexts/WalletContext';
 import { useWallet } from "./useWallet";
 import { utils } from "ethers";
 import { getProfileOverview } from "graphql/getProfileOverview";
 import follow from "images/follow.svg";
 import { ProfileLocation } from "Locations";
 import { useCallback, useEffect, useState } from "react";
-// import { useHistory } from 'react-router';
-// import { useRouter } from 'next/navigation';
 import { useRouter } from "next/router";
 import { formatNumber } from "utilities/helpers";
 import { calculatePercentageChange } from "utilities/helpers";
 import { ADDRESS_ZERO } from "web3/constants";
 import { calculateBurnedReturnByOwner } from "web3/metoken";
-import { useOrbisContext } from "contexts/Orbis";
 import { useAuth } from "contexts/Auth";
+
 const DIAMOND_CONTRACT = process.env.NEXT_PUBLIC_DIAMOND_CONTRACT;
 
 export const useProfileOverview = (
@@ -29,12 +23,11 @@ export const useProfileOverview = (
   // TODO: Add type
   profileData: any;
 } => {
-  const { orbisProfile, isConnected } = useAuth();
+  const { orbisProfile } = useAuth();
 
   // const { metoken: token } = useGlobalState();
 
   const token = orbisProfile?.metoken;
-  const address = orbisProfile?.address;
 
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
   const { provider } = useWallet();

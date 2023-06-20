@@ -6,7 +6,7 @@ interface DiscoverCardContentTopRightProps {
   tokenTVL?: string;
 }
 
-const DiscoverCardContentTopRightContainer = styled("div")(({ theme }) => ({
+const DiscoverCardContentTopRightContainer = styled("div")(({}) => ({
   alignItems: "flex-end",
   display: "flex",
   flexDirection: "column",

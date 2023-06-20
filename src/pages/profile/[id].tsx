@@ -49,6 +49,7 @@ const Profile = (props: ProfileProps) => {
   const { meToken, data, profile } = props;
   const balances = useBalances(meToken?.address || ADDRESS_ZERO);
 
+  // eslint-disable-next-line
   const [tokenPrice, tvl] = useMemo(() => {
     if (!meToken) return [0, 0];
     const { symbol, balancePooled, balanceLocked, supply } = meToken;

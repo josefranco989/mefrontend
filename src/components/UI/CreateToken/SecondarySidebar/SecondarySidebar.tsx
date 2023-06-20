@@ -1,6 +1,4 @@
 import { Dispatch, FC, SetStateAction, useState } from "react";
-import { useMediaQuery } from "@mui/material";
-import { breakpoints } from "styles/theme";
 import { ButtonWrapper, OuterWrapper, SecSidebarContainer } from "./styles";
 
 interface ISecondarySidebar {
@@ -11,14 +9,14 @@ interface ISecondarySidebar {
 const dropdownOptions = ["Profile", "Services", "Apps", "Notifications"];
 
 const SecondarySidebar: FC<ISecondarySidebar> = ({ step, setStep }) => {
-  const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+  // eslint-disable-next-line
   const [selected, setSlected] = useState(dropdownOptions[step - 1]);
 
-  const setSelectedOption = (option: string) => {
-    setSlected(option);
-    const indexOf = dropdownOptions.indexOf(option);
-    setStep(indexOf + 1);
-  };
+  // const setSelectedOption = (option: string) => {
+  //   setSlected(option);
+  //   const indexOf = dropdownOptions.indexOf(option);
+  //   setStep(indexOf + 1);
+  // };
 
   const setStepWithOption = (step: number) => {
     setStep(step);

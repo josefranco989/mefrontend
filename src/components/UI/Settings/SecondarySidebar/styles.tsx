@@ -1,11 +1,10 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
-export const OuterWrapper = styled("div")(({ theme }) => ({
+export const OuterWrapper = styled("div")(({}) => ({
   width: "320px",
 }));
 
-export const SecSidebarContainer = styled("div")(({ theme }) => ({
+export const SecSidebarContainer = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   gap: "24px",

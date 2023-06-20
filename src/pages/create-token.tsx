@@ -15,21 +15,18 @@ import {
   Content,
 } from "components/UI/CreateToken/styles";
 import SecondarySidebar from "components/UI/CreateToken/SecondarySidebar/SecondarySidebar";
-import { useAuth } from "contexts/Auth";
 import { useSearchParams } from "next/navigation";
-import { getHubDetails, getHubDetailsFromServer } from "web3/hub";
+import { getHubDetailsFromServer } from "web3/hub";
 import { getBalance } from "web3/balance";
 import { formatCurrency } from "utilities/helpers";
 import { useOrbisContext } from "contexts/Orbis";
 import { useWallet } from "hooks/useWallet";
-import { useMediaQuery } from "@mui/material";
-import { breakpoints } from "styles/theme";
 import { HubDetails } from "web3/types";
 import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
 import { createMetoken, getMetoken } from "web3/metoken";
 import { toast } from "react-toastify";
 import { getTransactionUrl, hasApprovedDaiAllowance } from "web3/helpers";
-import { updateProfile, initializeProfile } from "api/users";
+import { initializeProfile } from "api/users";
 import { useRouter } from "next/router";
 // Status
 import Backdrop from "@mui/material/Backdrop";
@@ -39,7 +36,7 @@ import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
 import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
 import PriceStep from "components/UI/CreateToken/Steps/PriceStep";
 import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
-import { IInitializeUserArgs, IUpdateUserArgs } from "api/users/types";
+import { IInitializeUserArgs } from "api/users/types";
 import Button from "components/Button";
 import { onApprove } from "web3/approve";
 
@@ -53,13 +50,10 @@ const stepTabMap = new Map<string, number>([
 const CreateToken = () => {
   const router = useRouter();
 
-  const { hasMigrated, loading, orbisProfile } = useAuth();
-  const { isConnected, isConnecting, connect, updateOrbisPorifle } = useOrbisContext();
+  const { isConnected } = useOrbisContext();
   const { address, provider, ensName, signer } = useWallet();
 
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
-
-  const xs = useMediaQuery(`(min-width: ${breakpoints.xs}px)`);
 
   const [depositAmount, setDepositAmount] = useState("");
   const [email, setEmail] = useState("");
@@ -141,34 +135,34 @@ const CreateToken = () => {
     setShowModal(true);
     setModalMessage("Creating your meToken profile");
 
-    const defaultPayload = {
-      address: "",
-      description: "",
-      email: "",
-      name: "",
-      ens: "",
-      username: "",
-      image: {
-        original: {
-          src: "",
-          mimeType: "",
-          height: 0,
-          width: 0,
-        },
-      },
-      background: {
-        original: {
-          src: "",
-          mimeType: "",
-          height: 0,
-          width: 0,
-        },
-      },
-      meToken: null,
-      metokenAddress: "",
-      metokenName: "",
-      metokenSymbol: "",
-    };
+    // const defaultPayload = {
+    //   address: "",
+    //   description: "",
+    //   email: "",
+    //   name: "",
+    //   ens: "",
+    //   username: "",
+    //   image: {
+    //     original: {
+    //       src: "",
+    //       mimeType: "",
+    //       height: 0,
+    //       width: 0,
+    //     },
+    //   },
+    //   background: {
+    //     original: {
+    //       src: "",
+    //       mimeType: "",
+    //       height: 0,
+    //       width: 0,
+    //     },
+    //   },
+    //   meToken: null,
+    //   metokenAddress: "",
+    //   metokenName: "",
+    //   metokenSymbol: "",
+    // };
 
     // FIXME: Backend is returning 404
     // const res = await initializeProfile(defaultPayload);

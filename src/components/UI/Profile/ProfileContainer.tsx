@@ -42,7 +42,7 @@ const ProfileBanner = styled("div")(({ theme }) => ({
   },
 }));
 
-const AvatarContainer = styled("div")(({ theme }) => ({
+const AvatarContainer = styled("div")(({}) => ({
   position: "absolute",
   left: "50%",
   bottom: 0,
@@ -53,7 +53,7 @@ const AvatarContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-const ProfileInfoContainer = styled("div")(({ theme }) => ({
+const ProfileInfoContainer = styled("div")(({}) => ({
   marginTop: "80px",
   paddingLeft: "32px",
   paddingRight: "32px",
@@ -64,11 +64,11 @@ const ProfileInfoContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-const ProfileNameAndTokenContainer = styled("div")(({ theme }) => ({
+const ProfileNameAndTokenContainer = styled("div")(({}) => ({
   marginTop: "10px",
 }));
 
-const ProfileActionsAndSocialsContainer = styled("div")(({ theme }) => ({
+const ProfileActionsAndSocialsContainer = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   flexDirection: "column",
@@ -189,6 +189,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
       const fetchedMetokenBalance = await balanceOf(address);
       setBalance(formatCurrency(fetchedMetokenBalance.toString(), token.symbol));
     })();
+    // eslint-disable-next-line
   }, [token, address]);
 
   useEffect(() => {
@@ -206,6 +207,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
     (async () => {
       provider && setEnsName(await provider.lookupAddress(id));
     })();
+    // eslint-disable-next-line
   }, [id, provider]);
 
   const redirectToTokenPage = () => {

@@ -59,7 +59,7 @@ export const NewConversationModal = ({
       setRecipient("");
       onClose();
     }
-  }, [message, recipient, onClose, sendMessage, client, history, location.pathname]);
+  }, [router, message, recipient, onClose, sendMessage, client]);
 
   useEffect(() => {
     handleConenctXmtp();

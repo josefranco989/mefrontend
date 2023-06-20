@@ -23,7 +23,8 @@ interface PictureInputProps {
 
 const uploadImagePath = "/images/icons/input/upload.svg";
 
-const PictureInput = ({ id, label, src, setSrc, type, error }: PictureInputProps) => {
+const PictureInput = ({ id, label, src, setSrc, type }: PictureInputProps) => {
+  // eslint-disable-next-line
   const [loading, setLoading] = useState(false);
 
   const onImgUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -59,7 +60,7 @@ const PictureInput = ({ id, label, src, setSrc, type, error }: PictureInputProps
         </LabelContainer>
       )}
 
-      <input id={type} style={{ display: "none" }} onChange={onImgUpload} type={"file"} />
+      <input id={id} style={{ display: "none" }} onChange={onImgUpload} type={"file"} />
 
       {type === "avatar" && (
         <label htmlFor={type}>

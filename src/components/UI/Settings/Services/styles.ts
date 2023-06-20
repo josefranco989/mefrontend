@@ -1,9 +1,9 @@
 import { styled } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 
-export const ServicesWrapper = styled("div")(({ theme }) => ({}));
+export const ServicesWrapper = styled("div")(({}) => ({}));
 
-export const ServicesHeading = styled("div")(({ theme }) => ({}));
+export const ServicesHeading = styled("div")(({}) => ({}));
 
 export const ServicesDescription = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
@@ -19,14 +19,14 @@ export const Separator = styled("div")(({ theme }) => ({
   height: "1px",
 }));
 
-export const InputContainer = styled("div")(({ theme }) => ({
+export const InputContainer = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   marginTop: "24px",
   gap: "16px",
 }));
 
-export const ButtonWrapper = styled("div")(({ theme }) => ({
+export const ButtonWrapper = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "flex-end",
   gap: "12px",
@@ -46,7 +46,7 @@ export const ServiceRow = styled("div")(({ theme }) => ({
   borderBottom: `1px solid ${theme.palette.glass300}`,
 }));
 
-export const ServiceInfo = styled("div")(({ theme }) => ({
+export const ServiceInfo = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "space-between",
   alignItems: "flex-start",
@@ -61,7 +61,7 @@ export const ServiceInfo = styled("div")(({ theme }) => ({
   },
 }));
 
-export const RowLeft = styled("div")(({ theme }) => ({
+export const RowLeft = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   maxWidth: "250px",
@@ -79,7 +79,7 @@ export const LeftRemaining = styled("p")(({ theme }) => ({
   color: theme.palette.glass400,
 }));
 
-export const RowRight = styled("div")(({ theme }) => ({
+export const RowRight = styled("div")(({}) => ({
   display: "flex",
   gap: "52px",
   justifyContent: "space-between",
@@ -89,7 +89,7 @@ export const RowRight = styled("div")(({ theme }) => ({
   },
 }));
 
-export const RightCost = styled("div")(({ theme }) => ({
+export const RightCost = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "flex-end",
@@ -120,12 +120,12 @@ export const RightMore = styled("button")(({ theme }) => ({
   minWidth: "54px",
 }));
 
-export const Caret = styled("img")(({ theme }) => ({
+export const Caret = styled("img")(({}) => ({
   margin: "4px 0 0 10px",
   transition: ".3s transform",
 }));
 
-export const RowDetails = styled("div")(({ theme }) => ({
+export const RowDetails = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   width: "100%",

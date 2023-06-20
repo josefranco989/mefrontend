@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from "recharts";
 import AutoSizer from "react-virtualized-auto-sizer";
 import theme from "styles/theme/theme";
@@ -73,7 +73,7 @@ const StepLineChart = ({
 
   const handleChangeTimeframe = async (frame: string) => {
     setTimeframe(frame);
-    const { data, error } = await fetchTokenHistory({
+    const { data } = await fetchTokenHistory({
       refresh: 0,
       limit: 1000,
       timeframe: frame,

@@ -1,7 +1,7 @@
 import { styled } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 
-export const ChatContainer = styled("div")(({ theme }) => ({
+export const ChatContainer = styled("div")(({}) => ({
   height: "100%",
   background: "white",
   padding: "0",
@@ -10,7 +10,7 @@ export const ChatContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export const InnerContainer = styled("div")(({ theme }) => ({
+export const InnerContainer = styled("div")(({}) => ({
   display: "flex",
   height: "100%",
   flexDirection: "column",

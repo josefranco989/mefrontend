@@ -1,4 +1,3 @@
-import type { DID } from "dids";
 import { KeyValuePair, PromiseFunction } from "utils/types";
 
 interface IServiceInput {
@@ -71,8 +70,11 @@ export type CeramicProfile = {
 export interface ICeramicContext {
   connect: PromiseFunction;
   disconnect: PromiseFunction;
+  // eslint-disable-next-line
   updateCeramicPorifle: (newProfile: Partial<CeramicProfile>) => Promise<boolean>;
+  // eslint-disable-next-line
   onFollow: (did: string) => Promise<boolean>;
+  // eslint-disable-next-line
   onUnfollow: (did: string) => Promise<boolean>;
   profile: CeramicProfile | undefined;
   errors: KeyValuePair<string>;

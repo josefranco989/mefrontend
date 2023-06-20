@@ -2,7 +2,7 @@ import Badge, { BadgeProps } from "@mui/material/Badge";
 import MailIcon from "@mui/icons-material/Mail";
 import { styled } from "@mui/material/styles";
 
-const BadgeIcon = styled(Badge)<BadgeProps>(({ theme }) => ({
+const BadgeIcon = styled(Badge)<BadgeProps>(({}) => ({
   // backgroundColor: theme.palette.red400,
   marginRight: 32,
 }));

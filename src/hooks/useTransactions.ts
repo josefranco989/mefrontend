@@ -2,16 +2,9 @@ import { getPaginatedTransactions, getTransactions } from "graphql/getTransactio
 import openInNew from "images/openInNew.svg";
 import { ProfileLocation } from "Locations";
 import { useCallback, useEffect, useState } from "react";
-// import { useHistory } from 'react-router';
-import { handleGetProfile, SelfIdProfile } from "utils/selfId";
-import {
-  formatNumber,
-  parseIpfsImage,
-  calculateElapsedTime,
-  getOrbisProfileByAddress,
-} from "utilities/helpers";
+import { formatNumber, calculateElapsedTime, getOrbisProfileByAddress } from "utilities/helpers";
 import { EXPLORER_URLS } from "web3/constants";
-import type { MeToken, TokenTransaction } from "web3/types";
+import type { TokenTransaction } from "web3/types";
 import { useRouter } from "next/router";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { IOrbisProfile } from "utilities/types";
@@ -26,7 +19,7 @@ const TX_MAP: { [key: string]: string } = {
 
 export const useTransactions = (
   refresh = 0,
-  limit = 1000,
+  // limit = 1000,
   metoken: IMetokenDetails | null,
 ): {
   fetching: boolean;
@@ -83,7 +76,7 @@ export const useTransactions = (
     } finally {
       setFetching(false);
     }
-  }, [history, metoken]);
+  }, [router, metoken]);
 
   useEffect(() => {
     if (!metoken) {
@@ -158,7 +151,7 @@ export const usePaginatedTransactions = (
     } finally {
       setFetching(false);
     }
-  }, [first, skip, metoken]);
+  }, [router, first, skip, metoken]);
 
   useEffect(() => {
     if (!metoken) {

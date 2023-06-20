@@ -6,7 +6,6 @@ import { IconButton, useMediaQuery } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 import { useOutsideAlerter } from "hooks/useOutsideAlerter";
 import * as Styled from "./styles";
-import CustomInput from "components/Input/CustomInput";
 
 type ComposerProps = {
   peerHasToken: boolean;
@@ -30,6 +29,7 @@ export const Composer: React.FC<ComposerProps> = ({
 
   const sm = useMediaQuery(`(min-width: ${Breakpoints.sm}px)`);
 
+  // eslint-disable-next-line
   const handleEmoji = (emoji: any, event: any) => {
     const copy = messageText.slice();
     setMessageText(copy.concat(emoji.emoji));

@@ -1,7 +1,6 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
-export const ProfileWrapper = styled("div")(({ theme }) => ({}));
+export const ProfileWrapper = styled("div")(({}) => ({}));
 
 export const ProfileHeading = styled("div")(({ theme }) => ({
   ...theme.typography.ui_text3,
@@ -21,19 +20,19 @@ export const Separator = styled("div")(({ theme }) => ({
   height: "1px",
 }));
 
-export const InputContainer = styled("div")(({ theme }) => ({
+export const InputContainer = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   marginTop: "24px",
   gap: "16px",
 }));
 
-export const PricingModelContainer = styled("div")(({ theme }) => ({
+export const PricingModelContainer = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
 }));
 
-export const ButtonWrapper = styled("div")(({ theme }) => ({
+export const ButtonWrapper = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "space-between",
 

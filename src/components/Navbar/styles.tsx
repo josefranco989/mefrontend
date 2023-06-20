@@ -20,7 +20,7 @@ export const Container = styled("div")(({ theme }) => ({
   },
 }));
 
-export const Right = styled("div")(({ theme }) => ({
+export const Right = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   justifyContent: "flex-end",
@@ -28,7 +28,7 @@ export const Right = styled("div")(({ theme }) => ({
   width: "250px",
 }));
 
-export const Inbox = styled("div")(({ theme }) => ({
+export const Inbox = styled("div")(({}) => ({
   alignItems: "center",
   cursor: "pointer",
   display: "flex",
@@ -50,6 +50,6 @@ export const Unread = styled("div")(({ theme }) => ({
   width: "20px",
 }));
 
-export const ButtonContainer = styled("div")(({ theme }) => ({
+export const ButtonContainer = styled("div")(({}) => ({
   position: "relative",
 }));

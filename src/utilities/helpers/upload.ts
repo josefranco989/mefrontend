@@ -103,7 +103,7 @@ export const base64ToFile = (file: {
 };
 
 export const getFileDimensions = async (file: File): Promise<{ height: number; width: number }> => {
-  return new Promise((resolve, reject) => {
+  return new Promise(resolve => {
     const reader = new FileReader();
     //Read the contents of Image File.
     reader.readAsDataURL(file);

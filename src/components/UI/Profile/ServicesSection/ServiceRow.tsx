@@ -72,6 +72,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
       const formattedCurrency = formatCurrency(res.toString(), token);
       setCollateralAmount(formattedCurrency);
     })();
+    // eslint-disable-next-line
   }, [metoken, cost, token, address]);
 
   const onBookService = async (memo = "") => {

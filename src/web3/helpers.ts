@@ -1,8 +1,8 @@
-import { BigNumber, ethers, providers, utils } from "ethers";
+import { ethers, providers } from "ethers";
 import { isAddress } from "ethers/lib/utils";
 // import { formatCurrency, parseCurrencyAsBigNumber } from 'utils/utils';
 // import { getAllowance } from './allowance';
-import { EXPLORER_URLS, RPC_URLS, SUPPORTED_NETWORKS } from "./constants";
+import { EXPLORER_URLS, RPC_URLS } from "./constants";
 import { getAllowance } from "./allowance";
 // import { calculateMeTokensMinted } from './metoken';
 
@@ -38,6 +38,7 @@ export const getChecksumAddress = (address: string): string => {
 export const hasApprovedDaiAllowance = async (
   // provider: providers.Web3Provider,
   provider: any,
+  // eslint-disable-next-line
   signer: any,
   address: string,
 ): Promise<boolean> => {

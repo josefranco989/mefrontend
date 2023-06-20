@@ -1,3 +1,4 @@
+import { FC, ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { getTypedData, login } from "api/auth";
 import { TokenService } from "api/token";
 import {
@@ -10,15 +11,17 @@ import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
 import { useXmtp } from "contexts/Xmtp";
 import { useWallet } from "hooks/useWallet";
-import { FC, ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { clearLocalStorage, getOrbisData } from "utilities/helpers";
 import { IOrbisProfile, IPublicProfile, IRole } from "utilities/types";
 import { Connector } from "wagmi";
 
 interface IAuthContext {
+  // eslint-disable-next-line
   connectWallet: (connector: Connector, chainId: number) => Promise<void>;
   disconnectWallet: () => Promise<void>;
+  // eslint-disable-next-line
   updateProfile: (newProfile: Partial<IOrbisProfile>) => Promise<void>;
+  // eslint-disable-next-line
   updateSettings: (payload: IUpdateSettingsArgs) => Promise<boolean>;
   publicProfile: IPublicProfile | undefined;
   orbisProfile: IOrbisProfile | undefined;
@@ -33,9 +36,12 @@ interface IAuthContext {
 }
 
 export const AuthContext = createContext<IAuthContext>({
+  // eslint-disable-next-line
   connectWallet: async (connector: Connector) => {},
   disconnectWallet: async () => {},
+  // eslint-disable-next-line
   updateProfile: async (newProfile: Partial<IOrbisProfile>) => {},
+  // eslint-disable-next-line
   updateSettings: async (payload: IUpdateSettingsArgs) => {
     return false;
   },
@@ -211,6 +217,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         setLoading(false);
       }
     })();
+    // eslint-disable-next-line
   }, [walletConencted, address]);
 
   return (

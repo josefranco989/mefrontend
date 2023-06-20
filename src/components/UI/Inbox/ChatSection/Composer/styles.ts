@@ -1,5 +1,4 @@
 import { styled } from "@mui/material";
-import { Breakpoints } from "styles/theme/breakpoints";
 
 export const Container = styled("div")(({ theme }) => ({
   justifySelf: "flex-end",

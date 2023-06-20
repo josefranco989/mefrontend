@@ -16,7 +16,7 @@ export const InsufficientBalance = styled("div")(({ theme }) => ({
   borderRadius: "8px",
 }));
 
-export const HeadingSection = styled("div")(({ theme }) => ({
+export const HeadingSection = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "center",
   alignItems: "center",

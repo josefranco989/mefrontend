@@ -111,6 +111,7 @@ export function SendFundsModal({
         }
       }
     })();
+    // eslint-disable-next-line
   }, [debouncedAmount, provider, address, tokenAddress, ownerAddress, tokenSymbol]);
 
   useEffect(() => {

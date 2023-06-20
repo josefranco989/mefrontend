@@ -1,4 +1,3 @@
-import * as React from "react";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import Drawer from "@mui/material/Drawer";
@@ -7,6 +6,7 @@ import MenuItems from "./MenuItems";
 import MenuItemsMobile from "./MenuItemsMobile";
 import { WalletConnectButton } from "components/WalletButton";
 import Banner from "components/Banner";
+import * as React from "react";
 
 const drawerWidth = 240;
 
@@ -22,12 +22,12 @@ export default function Sidebar(props: Props) {
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
-  const [state, setState] = React.useState({
-    top: false,
-    left: false,
-    bottom: false,
-    right: true,
-  });
+  // const [state, setState] = React.useState({
+  //   top: false,
+  //   left: false,
+  //   bottom: false,
+  //   right: true,
+  // });
 
   const [showBanner, setShowBanner] = React.useState(true);
 

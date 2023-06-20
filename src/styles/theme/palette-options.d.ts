@@ -1,9 +1,11 @@
 // Import the PaletteOptions interface from the Material-UI library's styles module
+// eslint-disable-next-line
 import { PaletteOptions } from "@mui/material/styles";
 
 // Declare a new property for the PaletteOptions interface
 
 declare module "@mui/material/styles" {
+  // eslint-disable-next-line
   interface Palette {
     // Define additional color options
     electric100: string;
@@ -49,6 +51,7 @@ declare module "@mui/material/styles" {
     white: string;
   }
 
+  // eslint-disable-next-line
   interface PaletteOptions {
     // Define additional color options
     electric100: string;
@@ -95,6 +98,7 @@ declare module "@mui/material/styles" {
   }
 
   // Declare a new property for the TypographyVariants interface
+  // eslint-disable-next-line
   interface TypographyVariants {
     // Define additional font styles and properties
     fontStyle: string;
@@ -120,6 +124,7 @@ declare module "@mui/material/styles" {
   }
 
   // Allow configuration using `createTheme`
+  // eslint-disable-next-line
   interface TypographyVariantsOptions {
     // UI
     fontStyle?: string;
@@ -148,6 +153,7 @@ declare module "@mui/material/styles" {
 // Declare a new property for the TypographyPropsVariantOverrides interface
 // This is used to specify which values are allowed for the `variant` prop of the `Typography` component
 declare module "@mui/material/Typography" {
+  // eslint-disable-next-line
   interface TypographyPropsVariantOverrides {
     // Allow the new variants defined in the TypographyVariants interface
     fontStyle: true;

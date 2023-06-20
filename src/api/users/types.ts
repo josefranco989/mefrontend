@@ -25,8 +25,11 @@ export interface IUpdateUserArgs {
 }
 
 export enum Role {
+  // eslint-disable-next-line
   ADMIN,
+  // eslint-disable-next-line
   USER,
+  // eslint-disable-next-line
   GUEST,
 }
 

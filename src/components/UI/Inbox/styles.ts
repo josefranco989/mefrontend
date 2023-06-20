@@ -1,7 +1,7 @@
 import { styled } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 
-export const XmtpInboxContainer = styled("div")(({ theme }) => ({
+export const XmtpInboxContainer = styled("div")(({}) => ({
   width: "100%",
   height: "calc(100vh - 160px)",
   display: "grid",
@@ -14,7 +14,7 @@ export const XmtpInboxContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ConversationListSection = styled("div")(({ theme }) => ({
+export const ConversationListSection = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   height: "calc(100vh - 80px - 80px)",
@@ -35,7 +35,7 @@ export const Interface = styled("div")(({ theme }) => ({
   padding: "20px 0px",
 }));
 
-export const InterfaceTop = styled("div")(({ theme }) => ({
+export const InterfaceTop = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "space-between",
   alignItems: "center",
@@ -43,11 +43,11 @@ export const InterfaceTop = styled("div")(({ theme }) => ({
   padding: "12px 0",
 }));
 
-export const Search = styled("div")(({ theme }) => ({
+export const Search = styled("div")(({}) => ({
   display: "flex",
 }));
 
-export const Filters = styled("div")(({ theme }) => ({
+export const Filters = styled("div")(({}) => ({
   display: "flex",
   padding: "12px 0",
   justifyContent: "flex-start",
@@ -75,7 +75,7 @@ export const TextButton = styled("button", {
   },
 }));
 
-export const ChatSectionOuter = styled("div")(({ theme }) => ({
+export const ChatSectionOuter = styled("div")(({}) => ({
   width: "100%",
   height: "calc(100vh - 80px - 80px)",
   paddingBottom: "20px",
@@ -83,7 +83,7 @@ export const ChatSectionOuter = styled("div")(({ theme }) => ({
 
 // Original >>
 
-export const ConversationContainer = styled("div")(({ theme }) => ({
+export const ConversationContainer = styled("div")(({}) => ({
   flexShrink: 0,
   marginRight: "32px",
   width: "100%",
@@ -101,7 +101,7 @@ export const ConversationHeader = styled("div")(({ theme }) => ({
   },
 }));
 
-export const Flex = styled("div")(({ theme }) => ({
+export const Flex = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   justifyContent: "space-between",
@@ -111,7 +111,7 @@ export const Flex = styled("div")(({ theme }) => ({
   },
 }));
 
-export const SearchBar = styled("div")(({ theme }) => ({
+export const SearchBar = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   gap: "8px",

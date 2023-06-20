@@ -29,6 +29,7 @@ export const useBalances = (contractAddress: string): IUseBalances => {
     (async () => {
       await fetchBalances();
     })();
+    // eslint-disable-next-line
   }, [address, signer, isConnected]);
 
   const fetchBalances = async () => {

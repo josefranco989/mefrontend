@@ -1,4 +1,4 @@
-import { ChangeEvent, useMemo, Dispatch, FC, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction } from "react";
 import { useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,
@@ -49,7 +49,7 @@ const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: Token
         <Separator />
         <ButtonWrapper>
           <Button style={{ backgroundColor: "white", color: "black" }} onClick={() => setStep(1)}>
-            <img src="/images/icons/back.png" width={"20"} />
+            <img src="/images/icons/back.png" width={"20"} alt="back" />
           </Button>
 
           <Button onClick={() => setStep(3)}>Next</Button>

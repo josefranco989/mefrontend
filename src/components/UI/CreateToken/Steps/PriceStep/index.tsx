@@ -1,4 +1,4 @@
-import { ChangeEvent, useMemo, Dispatch, FC, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { Typography, useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,
@@ -10,11 +10,7 @@ import {
   PricingModelContainer,
 } from "./styles";
 import { breakpoints } from "styles/theme";
-import PictureInput from "components/Input/PictureInput";
-import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
-import { useAuth } from "contexts/Auth";
-import { IProfileInput } from "./types";
 import theme from "styles/theme/theme";
 // Accordion
 import Accordion from "@mui/material/Accordion";
@@ -100,7 +96,11 @@ const PriceStep = ({ setStep }: PriceStepInput) => {
                 sx={{ borderRadius: 0, boxShadow: "none" }}
               >
                 <PricingModelContainer>
-                  <img src="/images/newmetoken/pricing-model.png" style={{ marginRight: "1em" }} />
+                  <img
+                    src="/images/newmetoken/pricing-model.png"
+                    alt="pricing"
+                    style={{ marginRight: "1em" }}
+                  />
                   <Typography variant="ui_text5" color="green">
                     Most Popular
                   </Typography>
@@ -136,6 +136,7 @@ const PriceStep = ({ setStep }: PriceStepInput) => {
 
                 <img
                   src="/images/newmetoken/pricing-model-chart.png"
+                  alt="pricing-chart"
                   style={{ marginTop: ".4em" }}
                 />
               </AccordionDetails>
@@ -146,7 +147,7 @@ const PriceStep = ({ setStep }: PriceStepInput) => {
         <Separator />
         <ButtonWrapper>
           <Button style={{ backgroundColor: "white", color: "black" }} onClick={() => setStep(2)}>
-            <img src="/images/icons/back.png" width={"20"} />
+            <img src="/images/icons/back.png" alt="back" width={"20"} />
           </Button>
           <Button onClick={() => setStep(4)}>Next</Button>
         </ButtonWrapper>

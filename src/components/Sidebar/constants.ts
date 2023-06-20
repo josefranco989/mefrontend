@@ -1,6 +1,5 @@
 import { INavItem } from "utilities/types";
 import * as Locations from "utilities/constants/locations";
-import { MeToken } from "web3/types";
 
 export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
   return [

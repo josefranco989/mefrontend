@@ -71,6 +71,7 @@ export const XmtpSettings: FC<XmtpSettingsProps> = () => {
       );
       setCollateralAmount(formattedCurrency);
     })();
+    // eslint-disable-next-line
   }, [metoken, address, msgThreshold, tokenOption.value]);
 
   const setThreshold = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

@@ -5,7 +5,7 @@ interface DiscoverCardDescriptionTextProps {
   descriptionText: string;
 }
 
-const DiscoverCardDescriptionContainer = styled("div")(({ theme }) => ({
+const DiscoverCardDescriptionContainer = styled("div")(({}) => ({
   position: "relative",
 }));
 

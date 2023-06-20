@@ -1,9 +1,9 @@
 import { CircularProgress, Fade, IconButton, Modal, Typography } from "@mui/material";
-import * as Styled from "../styled";
 import { CloseOutlined } from "@mui/icons-material";
 import { Connector, useConnect } from "wagmi";
 import { FC, useState } from "react";
 import { useAuth } from "contexts/Auth";
+import * as Styled from "../styled";
 
 interface WalletsModalProps {
   open: boolean;
@@ -14,7 +14,7 @@ export const WalletsModal: FC<WalletsModalProps> = ({ open, onClose: handleClose
   const [triedConnectorId, setTriedConnectorId] = useState("");
 
   const { connectors } = useConnect();
-  const { connectWallet, orbisProfile, loading } = useAuth();
+  const { connectWallet, loading } = useAuth();
 
   const handleWalletConnect = async (connector: Connector) => {
     try {

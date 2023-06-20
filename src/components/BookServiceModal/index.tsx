@@ -13,11 +13,12 @@ import { useFoundryContract } from "hooks/contracts/useFoundryContract";
 import { Spinner } from "components/Spinner";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { IconButton } from "@mui/material";
-import { IUseBalances, useBalances } from "hooks/contracts/useBalances";
+import { IUseBalances } from "hooks/contracts/useBalances";
 import * as Styled from "./styles";
 
 interface BookServiceModalProps {
   open: boolean;
+  // eslint-disable-next-line
   onBookService: (memo: string) => Promise<void>;
   onClose: () => void;
   metoken: IMetokenDetails;
@@ -58,7 +59,8 @@ export const BookServiceModal: FC<BookServiceModalProps> = ({
       const _val = Number(utils.formatEther(value.toString())).toFixed(2);
       setMetokenValue(_val);
     })();
-  }, []);
+    // eslint-disable-next-line
+  }, [address]);
 
   const formattedMeTokenBalance = formatNumber(utils.formatEther(meTokenBalance.toString()), 2);
   const formattedDaiBalance = formatNumber(utils.formatEther(daiBalance.toString()), 2);

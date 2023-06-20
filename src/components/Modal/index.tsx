@@ -1,4 +1,4 @@
-import { CSSProperties, ReactNode, useEffect } from "react";
+import { CSSProperties, ReactNode } from "react";
 import { Box, Modal as MuiModal } from "@mui/material";
 
 type IModal = {

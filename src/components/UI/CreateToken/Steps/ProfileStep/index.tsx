@@ -1,4 +1,4 @@
-import { ChangeEvent, useMemo, Dispatch, FC, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,
@@ -12,8 +12,6 @@ import { breakpoints } from "styles/theme";
 import PictureInput from "components/Input/PictureInput";
 import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
-import { useAuth } from "contexts/Auth";
-import { IProfileInput } from "./types";
 
 interface ProfileStepInput {
   username: string;
