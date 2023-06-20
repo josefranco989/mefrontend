@@ -26,6 +26,7 @@ import { CommunitySection } from "components/UI/Profile/CommunitySection";
 import { ChartComponent } from "components/UI/Profile/ChartsSection";
 import { useBalances } from "hooks/contracts/useBalances";
 import { ADDRESS_ZERO } from "web3/constants";
+import { getResolvedAddress } from "web3/helpers";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
@@ -133,7 +134,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const id = params?.id as string;
+  let id = params?.id as string;
+
+  if (id.includes(".eth")) {
+    id = await getResolvedAddress(id);
+  }
 
   const meToken = await getMetoken(id);
   const parsedMeToken = JSON.parse(JSON.stringify(meToken));
