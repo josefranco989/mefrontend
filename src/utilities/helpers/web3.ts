@@ -106,24 +106,25 @@ export const METOKEN_INFO_RETURN = [
   "address",
 ];
 
+// eslint-disable-next-line
 export const getMetoken = async (owner: string, holder?: string): Promise<any> => {
   if (!DIAMOND_CONTRACT) return null;
-  const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
+  // const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
 
-  const registryAbi = new utils.Interface([
-    "function foundry() public view returns(address)",
-    "function getOwnerMeToken(address) external view returns(address)",
-    `function getMeTokenInfo(address) external view returns(${METOKEN_INFO_RETURN.toString()})`,
-  ]);
-  const tokenAbi = new utils.Interface([
-    "function name() public view returns(string memory)",
-    "function symbol() public view returns(string memory)",
-    "function totalSupply() public view returns(uint256)",
-  ]);
-  const registryContract = new Contract(DIAMOND_CONTRACT, registryAbi, provider);
+  // const registryAbi = new utils.Interface([
+  //   "function foundry() public view returns(address)",
+  //   "function getOwnerMeToken(address) external view returns(address)",
+  //   `function getMeTokenInfo(address) external view returns(${METOKEN_INFO_RETURN.toString()})`,
+  // ]);
+  // const tokenAbi = new utils.Interface([
+  //   "function name() public view returns(string memory)",
+  //   "function symbol() public view returns(string memory)",
+  //   "function totalSupply() public view returns(uint256)",
+  // ]);
+  // const registryContract = new Contract(DIAMOND_CONTRACT, registryAbi, provider);
 
   // const ownerAddress = await getResolvedAddress(owner);
-  const metokenAddress = await registryContract.getOwnerMeToken(owner);
+  // const metokenAddress = await registryContract.getOwnerMeToken(owner);
   // if (metokenAddress === ADDRESS_ZERO) return null;
   // const metokenDetails = await registryContract.getMeTokenInfo(metokenAddress);
   // const hubId = Number(metokenDetails[1]);

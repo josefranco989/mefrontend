@@ -15,7 +15,6 @@ import {
   Inputs,
   Section,
 } from "components/UI/CreateToken/styles";
-import { useAuth } from "contexts/Auth";
 import { formatCurrency } from "utilities/helpers";
 import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
 import { utils } from "ethers";
@@ -23,21 +22,20 @@ import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { HubDetails } from "web3/types";
 import { useWallet } from "hooks/useWallet";
-import { getHubDetails, getHubDetailsFromServer } from "web3/hub";
-import { initializeProfile, updateProfile } from "api/users";
+import { getHubDetailsFromServer } from "web3/hub";
+import { initializeProfile } from "api/users";
 import { createMetoken, getMetoken } from "web3/metoken";
 import { useOrbisContext } from "contexts/Orbis";
 import { toast } from "react-toastify";
 import { getTransactionUrl } from "web3/helpers";
 import { getBalance } from "web3/balance";
-import { IInitializeUserArgs, IUpdateUserArgs } from "api/users/types";
+import { IInitializeUserArgs } from "api/users/types";
 
+// eslint-disable-next-line
 const CreateToken = (props: any) => {
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
-  const { orbisProfile } = useAuth();
   // FIXME
-  const { isConnected, isConnecting, connect, updateOrbisPorifle } = useOrbisContext();
-  // const { isConnecting, connect, updateCeramicPorifle } = useCeramicContext();
+  const { isConnected } = useOrbisContext();
 
   const { address, provider, ensName, signer } = useWallet();
 
@@ -57,6 +55,7 @@ const CreateToken = (props: any) => {
   const [creating, setCreating] = useState(false);
 
   const [hub, setHub] = useState<HubDetails | undefined>(undefined);
+  // TODO fix unused variables and remove eslint ignore comment
   const [showModal, setShowModal] = useState(false);
   const [modalMessage, setModalMessage] = useState("");
   const [transactionUrl, setTransactionUrl] = useState("");

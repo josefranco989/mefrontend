@@ -62,7 +62,9 @@ type TypographyVariant =
   | "sm"
   | "xs";
 
+// eslint-disable-next-line
 type ColorVariantMap = { [key in ColorVariant]: string };
+// eslint-disable-next-line
 type TypographyVariantMap = { [key in TypographyVariant]: CSSProperties };
 
 export type MeTokensTheme = {

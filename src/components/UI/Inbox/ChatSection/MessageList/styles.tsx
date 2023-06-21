@@ -1,7 +1,6 @@
 import { styled } from "@mui/material";
-import { Breakpoints } from "styles/theme/breakpoints";
 
-export const MessageList = styled("div")(({ theme }) => ({
+export const MessageList = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "flex-start",

@@ -1,19 +1,19 @@
 import { styled } from "@mui/material/styles";
 import { breakpoints } from "styles/theme";
 
-export const TopSection = styled("div")(({ theme }) => ({
+export const TopSection = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   justifyContent: "space-between",
   marginBottom: "33px",
 }));
 
-export const DataTypes = styled("div")(({ theme }) => ({
+export const DataTypes = styled("div")(({}) => ({
   display: "flex",
   gap: "33px",
 }));
 
-export const DataValueSection = styled("div")(({ theme }) => ({
+export const DataValueSection = styled("div")(({}) => ({
   display: "flex",
   gap: "8px",
 }));
@@ -37,7 +37,7 @@ export const DataLabel = styled("div")(({ theme }) => ({
   marginTop: "9px",
 }));
 
-export const TimeFrames = styled("div")(({ theme }) => ({
+export const TimeFrames = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "space-between",
   margin: "32px auto 0 auto",

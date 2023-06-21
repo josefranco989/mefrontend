@@ -1,7 +1,7 @@
 import { styled } from "@mui/material/styles";
 import { breakpoints } from "styles/theme";
 
-export const Container = styled("div")(({ theme }) => ({
+export const Container = styled("div")(({}) => ({
   marginBottom: "40px",
   marginTop: "60px",
   width: "100%",
@@ -11,7 +11,7 @@ export const Container = styled("div")(({ theme }) => ({
   },
 }));
 
-export const Banner = styled("div")(({ theme }) => ({
+export const Banner = styled("div")(({}) => ({
   backgroundPosition: "center",
   backgroundSize: "cover",
   borderRadius: "8px",
@@ -25,12 +25,12 @@ export const Divider = styled("div")(({ theme }) => ({
   marginBottom: "40px",
 }));
 
-export const Flex = styled("div")(({ theme }) => ({
+export const Flex = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "flex-end",
 }));
 
-export const Form = styled("div")(({ theme }) => ({
+export const Form = styled("div")(({}) => ({
   marginTop: "32px",
 }));
 
@@ -43,7 +43,7 @@ export const Heading = styled("div")(({ theme }) => ({
   },
 }));
 
-export const Info = styled("div")(({ theme }) => ({
+export const Info = styled("div")(({}) => ({
   marginBottom: "32px",
   width: "100%",
   [`@media (min-width: ${breakpoints.md}px)`]: {
@@ -63,7 +63,7 @@ export const InfoParagraph = styled("div")(({ theme }) => ({
   color: theme.palette.glass400,
 }));
 
-export const Inputs = styled("div")(({ theme }) => ({
+export const Inputs = styled("div")(({}) => ({
   width: "100%",
   [`@media (min-width: ${breakpoints.md}px)`]: {
     paddingLeft: "52px",
@@ -71,7 +71,7 @@ export const Inputs = styled("div")(({ theme }) => ({
   },
 }));
 
-export const Section = styled("section")(({ theme }) => ({
+export const Section = styled("section")(({}) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "space-between",
@@ -81,7 +81,7 @@ export const Section = styled("section")(({ theme }) => ({
   },
 }));
 
-export const ComponentSection = styled("div")(({ theme }) => ({
+export const ComponentSection = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   paddingTop: "40px",
@@ -90,11 +90,11 @@ export const ComponentSection = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ComponentWrapper = styled("div")(({ theme }) => ({
+export const ComponentWrapper = styled("div")(({}) => ({
   width: "min(437px, 100%)",
 }));
 
-export const Content = styled("div")(({ theme }) => ({
+export const Content = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
 }));

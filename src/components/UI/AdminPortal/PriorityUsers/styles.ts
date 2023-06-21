@@ -2,7 +2,7 @@ import { styled, Typography, TypographyProps } from "@mui/material";
 
 export const PriorityUsersWrapper = styled("div")(() => ({}));
 
-export const InterfacePill = styled("div")(({ theme }) => ({
+export const InterfacePill = styled("div")(({}) => ({
   display: "flex",
   width: "90%",
   border: "2px solid #000",
@@ -23,7 +23,7 @@ export const PillInput = styled("input")(({ theme }) => ({
   transition: "all 0.4s",
 }));
 
-export const PillsContainer = styled("div")(({ theme }) => ({
+export const PillsContainer = styled("div")(({}) => ({
   padding: "10px 0px",
   width: "90%",
   display: "flex",

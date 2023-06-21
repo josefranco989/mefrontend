@@ -8,24 +8,24 @@ import type { MeToken } from "web3/types";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
-type FetchTokenHistoryResponse =
-  | {
-      data: {
-        candles: any;
-        latestState: {
-          currentRate: { change: number; current: any };
-          sellRate: { change: number; current: any };
-          tvl: { change: number; current: any };
-        };
-      };
-      error: boolean;
-    }
-  | { data: { candles: never[]; latestState: never[] }; error: boolean }
-  | undefined;
+// type FetchTokenHistoryResponse =
+//   | {
+//       data: {
+//         candles: any;
+//         latestState: {
+//           currentRate: { change: number; current: any };
+//           sellRate: { change: number; current: any };
+//           tvl: { change: number; current: any };
+//         };
+//       };
+//       error: boolean;
+//     }
+//   | { data: { candles: never[]; latestState: never[] }; error: boolean }
+//   | undefined;
 
 export const fetchTokenHistory = async ({
-  refresh,
-  limit,
+  // refresh,
+  // limit,
   timeframe,
   metoken,
 }: {

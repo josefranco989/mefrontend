@@ -58,10 +58,14 @@ export type CeramicProfile = {
 };
 
 export interface IOrbisContext {
+  // eslint-disable-next-line
   connect: (signer: Signer) => Promise<void>;
   disconnect: PromiseFunction;
+  // eslint-disable-next-line
   updateOrbisPorifle: (newProfile: IOrbisProfile) => Promise<boolean>;
+  // eslint-disable-next-line
   onFollow: (did: string) => Promise<boolean>;
+  // eslint-disable-next-line
   onUnfollow: (did: string) => Promise<boolean>;
   profile: IOrbisProfile | undefined;
   errors: KeyValuePair<string>;

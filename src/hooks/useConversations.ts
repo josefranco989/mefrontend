@@ -10,6 +10,7 @@ export interface IConversation {
   conversation: Conversation | null;
   loading: boolean;
   messages: Message[];
+  // eslint-disable-next-line
   sendMessage: (message: string) => Promise<void>;
   errors: KeyValuePair<string>;
 }

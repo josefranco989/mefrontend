@@ -131,6 +131,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
       setTargetToken(swappingToken);
       setSourceToken(liquidTokens[0]);
     })();
+    // eslint-disable-next-line
   }, [provider, address, isConnected, VAULT_CONTRACT]);
 
   const handleBuy = async () => {
@@ -281,6 +282,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
     if (!sourceInput) return false;
     const parsedAmount = parseCurrencyAsBigNumber(sourceInput);
     return parsedAmount.gt(isSourceDai ? daiBalance : meTokenBalance);
+    // eslint-disable-next-line
   }, [sourceInput, swapped]);
 
   const formattedSourceTokenBalance = useMemo(() => {

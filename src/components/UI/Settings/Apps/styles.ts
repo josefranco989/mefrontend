@@ -1,7 +1,6 @@
 import { Typography, TypographyProps, styled } from "@mui/material";
-import Image from "next/image";
 
-export const AppsWrapper = styled("div")(({ theme }) => ({}));
+export const AppsWrapper = styled("div")(({}) => ({}));
 
 export const AppsHeading = styled("div")(({ theme }) => ({
   ...theme.typography.ui_text3,

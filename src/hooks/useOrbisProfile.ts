@@ -1,5 +1,5 @@
 import { CeramicProfile } from "contexts/Ceramic/types";
-import { getOrbisProfileByAddress, getMigrationStatus } from "utilities/helpers";
+import { getOrbisProfileByAddress } from "utilities/helpers";
 import { getResolvedAddress } from "web3/helpers";
 
 type useOrbisProfileDetails = {

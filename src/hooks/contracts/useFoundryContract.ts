@@ -1,5 +1,5 @@
 import { useContract } from "wagmi";
-import { BigNumber, ContractReceipt, ContractTransaction, providers, utils } from "ethers";
+import { BigNumber, ContractTransaction, providers, utils } from "ethers";
 import { useWallet } from "hooks/useWallet";
 import { FOUNDRY_ABI } from "./abi";
 import { RPC_URLS } from "web3/constants";

@@ -21,7 +21,7 @@ export const Header = styled("div")(({ theme }) => ({
   },
 }));
 
-export const HeaderFlexSection = styled("div")(({ theme }) => ({
+export const HeaderFlexSection = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
   gap: "8px",

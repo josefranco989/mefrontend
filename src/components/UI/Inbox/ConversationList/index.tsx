@@ -6,6 +6,7 @@ import * as Styled from "./styles";
 interface ConversationListProps {
   userConversations: IFormattedConversation[];
   selectedConversation?: IFormattedConversation;
+  // eslint-disable-next-line
   handleSelectConversation: (peerAddress: string) => void;
   orbisProfileMap: KeyValuePair<IOrbisProfile>;
 }

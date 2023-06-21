@@ -1,11 +1,11 @@
 import { styled } from "@mui/material/styles";
 import { breakpoints } from "styles/theme";
 
-export const Content = styled("div")(({ theme }) => ({
+export const Content = styled("div")(({}) => ({
   width: "min(672px, 100%)",
 }));
 
-export const Section = styled("div")(({ theme }) => ({
+export const Section = styled("div")(({}) => ({
   paddingInline: "16px",
   // width: "90vw",
   width: "90%",

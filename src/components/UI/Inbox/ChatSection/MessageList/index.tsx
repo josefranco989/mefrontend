@@ -1,13 +1,6 @@
-import { Typography, useMediaQuery } from "@mui/material";
 import { Message as TMessage } from "@xmtp/xmtp-js";
-import { Breakpoints } from "styles/theme/breakpoints";
-import * as Styled from "./styles";
-import Avatar from "components/Avatar";
-import { parseIpfsImage } from "utilities/helpers";
-import { useRouter } from "next/router";
-import { ProfileLocation } from "Locations";
-import Button from "components/Button";
 import Message from "../Message";
+import * as Styled from "./styles";
 
 type MessageProps = {
   messages: Array<TMessage>;

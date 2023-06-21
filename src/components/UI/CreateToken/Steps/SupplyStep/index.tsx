@@ -1,4 +1,4 @@
-import { ChangeEvent, useMemo, Dispatch, FC, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { Switch, Typography, useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,
@@ -13,13 +13,7 @@ import {
 import { breakpoints } from "styles/theme";
 import Button from "components/Button";
 import TokenInput from "components/Input/TokenInput";
-import {
-  calculateAssetsReturned,
-  calculateMeTokensMinted,
-  parseCurrencyAsBigNumber,
-} from "utilities/helpers";
 import { BigNumber } from "ethers";
-import { ADDRESS_ZERO } from "web3/constants";
 
 interface SupplyStepInput {
   depositAmount: string;
@@ -128,23 +122,10 @@ const SupplyStep = ({
             </TokenSwapContainer>
           </>
         )}
-
-        {/* <TokenInput
-          address={targetToken.address}
-          balance={formattedTargetTokenBalance}
-          onChange={e => handleTargetInput(e.target.value)}
-          isCollateral={isSourceDai}
-          symbol={targetToken.symbol}
-          tokenImage={targetToken.image}
-          style={{ borderRadius: "0px 0px 12px 12px" }}
-          value={targetInput}
-          disabled={false}
-        /> */}
-
         <Separator />
         <ButtonWrapper>
           <Button style={{ backgroundColor: "white", color: "black" }} onClick={() => setStep(3)}>
-            <img src="/images/icons/back.png" width={"20"} />
+            <img src="/images/icons/back.png" alt="back" width={"20"} />
           </Button>
           <Button onClick={handleComplete}>Mint</Button>
         </ButtonWrapper>

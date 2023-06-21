@@ -62,19 +62,16 @@ export type SelfIdProfile = {
 //   return newProfile;
 // };
 
-import { Caip10Link } from "@ceramicnetwork/stream-caip10-link";
-import { Core } from "@self.id/core";
-import { ConnectNetwork, EthereumAuthProvider, SelfID, WebClient } from "@self.id/web";
+// import { Caip10Link } from "@ceramicnetwork/stream-caip10-link";
+// import { Core } from "@self.id/core";
+// import { ConnectNetwork } from "@self.id/web";
 // import { fetchUserProfile } from "api/usersApi";
-import { DID } from "dids";
-import { providers } from "ethers";
+// import { DID } from "dids";
+// import { providers } from "ethers";
 
-const { NEXT_PUBLIC_CHAIN_ID, NEXT_PUBLIC_CERAMIC_NODE_URL, NEXT_PUBLIC_CERAMIC_NETWORK } =
-  process.env;
-
-const ceramicNodeUrl = NEXT_PUBLIC_CERAMIC_NODE_URL || "";
-const ceramicNetwork =
-  (NEXT_PUBLIC_CERAMIC_NETWORK as ConnectNetwork) || ("testnet-clay" as ConnectNetwork);
+// const ceramicNodeUrl = NEXT_PUBLIC_CERAMIC_NODE_URL || "";
+// const ceramicNetwork =
+//   (NEXT_PUBLIC_CERAMIC_NETWORK as ConnectNetwork) || ("testnet-clay" as ConnectNetwork);
 
 // export const authenticateDid = async (
 //   address: string,
@@ -154,57 +151,57 @@ const ceramicNetwork =
 //   }
 // };
 
-const getBasicProfile = async (ceramicNodeUrl: any, did: any) => {
-  const core = new Core({ ceramic: ceramicNodeUrl });
+// const getBasicProfile = async (ceramicNodeUrl: any, did: any) => {
+//   const core = new Core({ ceramic: ceramicNodeUrl });
 
-  const res = await core.get("basicProfile", did);
-  return res;
-};
+//   const res = await core.get("basicProfile", did);
+//   return res;
+// };
 
-const getAlsoKnownAs = async (ceramicNodeUrl: any, did: any) => {
-  const core = new Core({ ceramic: ceramicNodeUrl });
+// const getAlsoKnownAs = async (ceramicNodeUrl: any, did: any) => {
+//   const core = new Core({ ceramic: ceramicNodeUrl });
 
-  const res = await core.get("alsoKnownAs", did);
-  return res?.accounts;
-};
+//   const res = await core.get("alsoKnownAs", did);
+//   return res?.accounts;
+// };
 
-const getCryptoAccounts = async (ceramicNodeUrl: any, did: any) => {
-  const core = new Core({ ceramic: ceramicNodeUrl });
+// const getCryptoAccounts = async (ceramicNodeUrl: any, did: any) => {
+//   const core = new Core({ ceramic: ceramicNodeUrl });
 
-  const res = await core.get("cryptoAccounts", did);
-  return res;
-};
+//   const res = await core.get("cryptoAccounts", did);
+//   return res;
+// };
 
-export const fetchProfile = async (address: string) => {
-  const ceramicNodeUrl = process.env.NEXT_PUBLIC_CERAMIC_NODE_URL || "testnet-clay";
-  const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
-  if (!address) return null;
-  try {
-    const core = new Core({ ceramic: ceramicNodeUrl });
-    const did = `${address}@eip155:5`;
-    const link = await Caip10Link.fromAccount(core.ceramic, did);
-    if (link.did) {
-      const basicProfile = await getBasicProfile(ceramicNodeUrl, link.did);
-      let profile = { did: did, ...basicProfile };
-      // const accounts = await getAlsoKnownAs(ceramicNodeUrl, link.did);
-      // const cryptoAccounts = await getCryptoAccounts(ceramicNodeUrl, link.did);
-      return profile;
-      // if (profile) {
-      //   if (accounts) {
-      //     profile = { ...profile, accounts };
-      //   }
-      //   if (cryptoAccounts) {
-      //     profile = { ...profile, cryptoAccounts };
-      //   }
-      //   return profile;
-      // }
-    }
-    return null;
-  } catch (err) {
-    // eslint-disable-next-line no-console
-    console.error(err);
-  }
-};
+// export const fetchProfile = async (address: string) => {
+//   const ceramicNodeUrl = process.env.NEXT_PUBLIC_CERAMIC_NODE_URL || "testnet-clay";
+//   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
+//   if (!address) return null;
+//   try {
+//     const core = new Core({ ceramic: ceramicNodeUrl });
+//     const did = `${address}@eip155:5`;
+//     const link = await Caip10Link.fromAccount(core.ceramic, did);
+//     if (link.did) {
+//       const basicProfile = await getBasicProfile(ceramicNodeUrl, link.did);
+//       let profile = { did: did, ...basicProfile };
+//       // const accounts = await getAlsoKnownAs(ceramicNodeUrl, link.did);
+//       // const cryptoAccounts = await getCryptoAccounts(ceramicNodeUrl, link.did);
+//       return profile;
+//       // if (profile) {
+//       //   if (accounts) {
+//       //     profile = { ...profile, accounts };
+//       //   }
+//       //   if (cryptoAccounts) {
+//       //     profile = { ...profile, cryptoAccounts };
+//       //   }
+//       //   return profile;
+//       // }
+//     }
+//     return null;
+//   } catch (err) {
+//     // eslint-disable-next-line no-console
+//     console.error(err);
+//   }
+// };
 
 // export const fetchProfile = async (address: string): Promise<SelfIdProfile | null> => {
 //   if (!address) return null;
@@ -240,62 +237,62 @@ export const fetchProfile = async (address: string) => {
 //   }
 // };
 
-export const cacheProfile = (newProfile: SelfIdProfile, address: string): void => {
-  const oldCache = window.sessionStorage.getItem("3BoxProfiles");
-  let profileCache;
-  if (oldCache) profileCache = JSON.parse(oldCache);
-  const newCache = JSON.stringify({
-    ...profileCache,
-    [address]: newProfile,
-  });
-  try {
-    window.sessionStorage.setItem("3BoxProfiles", newCache);
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.log("Session storage is full");
-    // eslint-disable-next-line no-console
-    console.log("clearing session storage");
-    sessionStorage.clear();
-  }
-};
+// export const cacheProfile = (newProfile: SelfIdProfile, address: string): void => {
+//   const oldCache = window.sessionStorage.getItem("3BoxProfiles");
+//   let profileCache;
+//   if (oldCache) profileCache = JSON.parse(oldCache);
+//   const newCache = JSON.stringify({
+//     ...profileCache,
+//     [address]: newProfile,
+//   });
+//   try {
+//     window.sessionStorage.setItem("3BoxProfiles", newCache);
+//   } catch (error) {
+//     // eslint-disable-next-line no-console
+//     console.log("Session storage is full");
+//     // eslint-disable-next-line no-console
+//     console.log("clearing session storage");
+//     sessionStorage.clear();
+//   }
+// };
 
-export const getCachedProfile = (address: string): SelfIdProfile | false => {
-  const oldCache = window.sessionStorage.getItem("3BoxProfiles");
-  if (oldCache) {
-    const profileData = JSON.parse(oldCache) as {
-      [key: string]: SelfIdProfile;
-    };
-    return profileData[address] ? profileData[address] : false;
-  } else return false;
-};
+// export const getCachedProfile = (address: string): SelfIdProfile | false => {
+//   const oldCache = window.sessionStorage.getItem("3BoxProfiles");
+//   if (oldCache) {
+//     const profileData = JSON.parse(oldCache) as {
+//       [key: string]: SelfIdProfile;
+//     };
+//     return profileData[address] ? profileData[address] : false;
+//   } else return false;
+// };
 
-export const ensureCacheExists = (): boolean => {
-  const cacheExists = window.sessionStorage.getItem("3BoxProfiles");
-  if (cacheExists) {
-    return true;
-  }
-  try {
-    window.sessionStorage.setItem("3BoxProfiles", JSON.stringify({}));
-    return false;
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.log("Sessions storage is full");
-    // eslint-disable-next-line no-console
-    console.log("clearing sessions storage");
-    sessionStorage.clear();
-    return false;
-  }
-};
+// export const ensureCacheExists = (): boolean => {
+//   const cacheExists = window.sessionStorage.getItem("3BoxProfiles");
+//   if (cacheExists) {
+//     return true;
+//   }
+//   try {
+//     window.sessionStorage.setItem("3BoxProfiles", JSON.stringify({}));
+//     return false;
+//   } catch (error) {
+//     // eslint-disable-next-line no-console
+//     console.log("Sessions storage is full");
+//     // eslint-disable-next-line no-console
+//     console.log("clearing sessions storage");
+//     sessionStorage.clear();
+//     return false;
+//   }
+// };
 
-export const handleGetProfile = async (address: string): Promise<SelfIdProfile | null> => {
-  ensureCacheExists();
-  const cachedProfile = getCachedProfile(address);
-  if (cachedProfile) {
-    return cachedProfile;
-  }
-  const newProfile = await fetchProfile(address);
-  if (newProfile) {
-    cacheProfile(newProfile, address);
-  }
-  return newProfile;
-};
+// export const handleGetProfile = async (address: string): Promise<SelfIdProfile | null> => {
+//   ensureCacheExists();
+//   const cachedProfile = getCachedProfile(address);
+//   if (cachedProfile) {
+//     return cachedProfile;
+//   }
+//   const newProfile = await fetchProfile(address);
+//   if (newProfile) {
+//     cacheProfile(newProfile, address);
+//   }
+//   return newProfile;
+// };

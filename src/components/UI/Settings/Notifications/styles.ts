@@ -1,6 +1,6 @@
 import { Typography, TypographyProps, styled } from "@mui/material";
 
-export const NotificationsWrapper = styled("div")(({ theme }) => ({}));
+export const NotificationsWrapper = styled("div")(({}) => ({}));
 
 export const NotificationsHeading = styled("div")(({ theme }) => ({
   ...theme.typography.ui_text3,
@@ -20,20 +20,20 @@ export const Separator = styled("div")(({ theme }) => ({
   height: "1px",
 }));
 
-export const CheckboxContainer = styled("div")(({ theme }) => ({
+export const CheckboxContainer = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   gap: "16px",
   marginBlock: "32px 40px",
 }));
 
-export const CheckboxSection = styled("div")(({ theme }) => ({
+export const CheckboxSection = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   gap: "10px",
 }));
 
-export const Content = styled("div")(({ theme }) => ({
+export const Content = styled("div")(({}) => ({
   width: "min(586px, 100%)",
 }));
 
@@ -46,13 +46,13 @@ export const Heading = styled(Typography)<TypographyProps>(({ theme }) => ({
   marginTop: "40px",
 }));
 
-export const DropdownContainer = styled("div")(({ theme }) => ({
+export const DropdownContainer = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
   margin: "32px 0",
 }));
 
-export const DropdownLabel = styled(Typography)<TypographyProps>(({ theme }) => ({
+export const DropdownLabel = styled(Typography)<TypographyProps>(({}) => ({
   marginRight: "13px",
 }));
 

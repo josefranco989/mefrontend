@@ -5,7 +5,7 @@ interface DiscoverCardCategoryTextProps {
   categories: any[];
 }
 
-const DiscoverCardCategoriesContainer = styled("div")(({ theme }) => ({
+const DiscoverCardCategoriesContainer = styled("div")(({}) => ({
   display: "flex",
   flexWrap: "wrap",
   gap: "4px",

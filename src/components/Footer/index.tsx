@@ -25,7 +25,7 @@ const FooterWrapper = styled("div")(({ theme }) => ({
   },
 }));
 
-const FooterLinks = styled("div")(({ theme }) => ({
+const FooterLinks = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   gap: "16px",

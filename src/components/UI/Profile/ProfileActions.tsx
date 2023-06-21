@@ -19,7 +19,7 @@ import { ShouldRender } from "components/ShoulRender";
 import Button from "components/Button";
 import { useRouter } from "next/router";
 
-const ActionsContainer = styled("div")(({ theme }) => ({
+const ActionsContainer = styled("div")(({}) => ({
   display: "flex",
   gap: "40px",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
@@ -27,7 +27,7 @@ const ActionsContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-const MeTokenActionButton = styled("div")(({ theme }) => ({
+const MeTokenActionButton = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
@@ -61,6 +61,7 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
       const migrationStatus = await getMigrationStatus(ownerAddress);
       setMigrated(migrationStatus);
     })();
+    // eslint-disable-next-line
   }, []);
 
   const sm = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
@@ -85,6 +86,7 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
       following => following.details.metadata.address.toLowerCase() === ownerAddress?.toLowerCase(),
     );
     return !!found;
+    // eslint-disable-next-line
   }, [followings, ownerAddress]);
 
   const handleFollow = async () => {

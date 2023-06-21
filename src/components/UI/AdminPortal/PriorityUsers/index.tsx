@@ -102,19 +102,17 @@ export const PriorityUsersComponent = () => {
       </Styled.InterfacePill>
       <DragDropContext onDragEnd={onDragEnd}>
         <StrictModeDroppable droppableId="droppable-1">
+          {/* eslint-disable-next-line */}
           {(provided, snapshot) => {
             return (
-              <Styled.PillsContainer
-                ref={provided.innerRef}
-                // style={{ backgroundColor: snapshot.isDraggingOver ? 'blue' : 'grey' }}
-                {...provided.droppableProps}
-              >
+              <Styled.PillsContainer ref={provided.innerRef} {...provided.droppableProps}>
                 {newOrderOwners.map((owner, index) => (
                   <Draggable
                     draggableId={`draggable-${index}`}
                     index={index}
                     key={`${owner}-${index}`}
                   >
+                    {/* eslint-disable-next-line */}
                     {(provided, snapshot) => (
                       <Styled.Pill
                         ref={provided.innerRef}

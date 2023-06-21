@@ -10,9 +10,9 @@ const Table: React.FC<ITable> = ({
   columns,
   rows,
   pageSize,
-  timeframe,
-  timeframes,
-  setTimeframe,
+  // timeframe,
+  // timeframes,
+  // setTimeframe,
 }) => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   // const [showMenu, setShowMenu] = useState(false);

@@ -6,6 +6,7 @@ export type TokenInputProps = {
   disabled?: boolean;
   inputStyle?: CSSProperties;
   isCollateral: boolean;
+  // eslint-disable-next-line
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onMax?: () => void;
   tokenImage: string;

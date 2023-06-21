@@ -10,12 +10,12 @@ const Breakpoints = {
   lg: 1600,
 };
 
-const Container = styled("div")(({ theme }) => ({
+const Container = styled("div")(({}) => ({
   minHeight: "100vh",
   position: "relative",
 }));
 
-const Content = styled("div")(({ theme }) => ({
+const Content = styled("div")(({}) => ({
   minHeight: "calc(100vh - 378px)",
   padding: "80px 16px 320px 16px",
   // padding: "80px 0px 320px 0px",

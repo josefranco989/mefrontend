@@ -74,6 +74,7 @@ export const ServiceForm: FC<IServiceFormProps> = ({
     } catch (error) {
       console.log(error);
     }
+    // eslint-disable-next-line
   }, [metoken, provider, address, serviceInput.cost, tokenOption.value]);
 
   const optionalText = `Approx ${formatNumber(collateralAmount)} ${
