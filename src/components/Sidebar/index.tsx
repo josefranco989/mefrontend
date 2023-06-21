@@ -7,6 +7,7 @@ import MenuItems from "./MenuItems";
 import MenuItemsMobile from "./MenuItemsMobile";
 import { WalletConnectButton } from "components/WalletButton";
 import Banner from "components/Banner";
+import { useReadSessionStorage } from "hooks/useSessionStorage";
 
 const drawerWidth = 240;
 
@@ -33,7 +34,7 @@ export default function Sidebar(props: Props) {
   }, []);
 
   const [showBanner, setShowBanner] = React.useState(
-    sessionStorage.readItem("showBanner") == "false" ? false : true,
+    useReadSessionStorage("showBanner") == "false" ? false : true,
   );
 
   const handleDrawerToggle = () => {
