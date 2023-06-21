@@ -63,7 +63,7 @@ const PictureInput = ({ id, label, src, setSrc, type }: PictureInputProps) => {
       <input id={id} style={{ display: "none" }} onChange={onImgUpload} type={"file"} />
 
       {type === "avatar" && (
-        <label htmlFor={type}>
+        <label htmlFor={id}>
           <AvatarContainer>
             {src !== "" && <Avatar alt="Avatar" src={src} />}
             <Upload alt="Upload" src={uploadImagePath} className="upload" />

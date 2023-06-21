@@ -87,6 +87,9 @@ const CreateToken = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     const { name, value } = e.target;
     switch (name) {
+      case "avatar":
+        setAvatar(value);
+        break;
       case "username":
         setUsername(value);
         break;
