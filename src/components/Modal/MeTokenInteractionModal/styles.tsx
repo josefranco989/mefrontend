@@ -1,6 +1,6 @@
 import { styled } from "@mui/material";
 
-export const ModalContainer = styled("div")(({ theme }) => ({
+export const ModalContainer = styled("div")(() => ({
   alignItems: "center",
   background: "#FFFFFF",
   display: "flex",

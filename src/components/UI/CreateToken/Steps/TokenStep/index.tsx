@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,

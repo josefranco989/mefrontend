@@ -1,7 +1,6 @@
 import { Modal } from "components/Modal";
 import * as Styled from "./styles";
 import { Spinner } from "components/Spinner";
-import theme from "styles/theme/theme";
 
 interface ITokenOwnershipModal {
   onClose: () => void;

@@ -37,8 +37,6 @@ import { IInitializeUserArgs } from "api/users/types";
 import Button from "components/Button";
 import { onApprove } from "web3/approve";
 import MetokenInteractionModal from "components/Modal/MeTokenInteractionModal";
-import { useMediaQuery } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -55,8 +53,6 @@ const CreateToken = () => {
 
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
 
-  const xs = useMediaQuery(`(min-width: ${breakpoints.xs}px)`);
-
   const [avatar, setAvatar] = useState("");
   const [cover, setCover] = useState("");
 
@@ -69,7 +65,6 @@ const CreateToken = () => {
   const [devconCode, setDevconCode] = useState("");
 
   const [balance, setBalance] = useState(0);
-  const [creating, setCreating] = useState(false);
 
   const [hub, setHub] = useState<HubDetails | undefined>(undefined);
   const [showModal, setShowModal] = useState(false);
@@ -138,7 +133,6 @@ const CreateToken = () => {
     }
 
     // Creating status
-    setCreating(true);
     setShowModal(true);
     setModalMessage("Creating your meToken profile");
 
@@ -166,7 +160,6 @@ const CreateToken = () => {
         // eslint-disable-next-line no-console
         console.log("Error: ", error);
         toast.error("Error occurred when approving DAI.");
-        setCreating(false);
         setShowModal(false);
         setModalMessage("");
         setTransactionUrl("");
@@ -195,7 +188,6 @@ const CreateToken = () => {
       if (!tx) {
         console.log("ERROR ON TX");
         setShowModal(false);
-        setCreating(false);
         setModalMessage("");
         toast.error("Transaction failed.");
         return;
@@ -242,7 +234,6 @@ const CreateToken = () => {
       toast.error("Error!");
       console.log("Error on: ", e);
     } finally {
-      setCreating(false);
       setShowModal(false);
       setModalMessage("");
       setTransactionUrl("");
