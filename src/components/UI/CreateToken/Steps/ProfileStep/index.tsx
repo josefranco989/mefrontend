@@ -12,10 +12,12 @@ import { breakpoints } from "styles/theme";
 import PictureInput from "components/Input/PictureInput";
 import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
-import { useAuth } from "contexts/Auth";
-import { IProfileInput } from "./types";
 
 interface ProfileStepInput {
+  avatar: string;
+  setAvatar: any;
+  cover: string;
+  setCover: any;
   username: string;
   email: string;
   description: string;
@@ -24,6 +26,10 @@ interface ProfileStepInput {
 }
 
 const ProfileStep = ({
+  avatar,
+  setAvatar,
+  cover,
+  setCover,
   username,
   email,
   description,
@@ -32,14 +38,13 @@ const ProfileStep = ({
 }: ProfileStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [avatar, setAvatar] = useState("");
-  const [cover, setCover] = useState("");
-
   const [errorUsername, setErrorUsername] = useState(false);
   const [errorEmail, setErrorEmail] = useState(false);
   const [errorBio, setErrorBio] = useState(false);
 
   const handleNextStep = () => {
+    console.log(avatar, cover);
+
     let erroredField = false;
     if (username === "") {
       setErrorUsername(true);
@@ -71,7 +76,7 @@ const ProfileStep = ({
 
   return (
     <ProfileWrapper>
-      {!isMobile && <ProfileHeading>Profile</ProfileHeading>}
+      {!isMobile && <ProfileHeading>{"Profile"}</ProfileHeading>}
       <ProfileDescription>{"Tell us about yourself!"}</ProfileDescription>
       <Separator />
       <InputContainer>

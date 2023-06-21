@@ -31,9 +31,6 @@ import { toast } from "react-toastify";
 import { getTransactionUrl, hasApprovedDaiAllowance } from "web3/helpers";
 import { updateProfile, initializeProfile } from "api/users";
 import { useRouter } from "next/router";
-// Status
-import Backdrop from "@mui/material/Backdrop";
-import CircularProgress from "@mui/material/CircularProgress";
 // Steps
 import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
 import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
@@ -61,6 +58,9 @@ const CreateToken = () => {
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
 
   const xs = useMediaQuery(`(min-width: ${breakpoints.xs}px)`);
+
+  const [avatar, setAvatar] = useState("");
+  const [cover, setCover] = useState("");
 
   const [depositAmount, setDepositAmount] = useState("");
   const [email, setEmail] = useState("");
@@ -144,35 +144,6 @@ const CreateToken = () => {
     setShowModal(true);
     setModalMessage("Creating your meToken profile");
 
-    const defaultPayload = {
-      address: "",
-      description: "",
-      email: "",
-      name: "",
-      ens: "",
-      username: "",
-      image: {
-        original: {
-          src: "",
-          mimeType: "",
-          height: 0,
-          width: 0,
-        },
-      },
-      background: {
-        original: {
-          src: "",
-          mimeType: "",
-          height: 0,
-          width: 0,
-        },
-      },
-      meToken: null,
-      metokenAddress: "",
-      metokenName: "",
-      metokenSymbol: "",
-    };
-
     // FIXME: Backend is returning 404
     // const res = await initializeProfile(defaultPayload);
 
@@ -254,8 +225,8 @@ const CreateToken = () => {
         email,
         ens: ensName || "",
         username,
-        pfp: randomAvatar.src,
-        cover: randomBanner.src,
+        pfp: avatar != "" ? avatar : randomAvatar.src,
+        cover: cover != "" ? cover : randomBanner.src,
         metokenAddress: metoken?.address,
         metokenName: tokenName,
         metokenSymbol: tokenSymbol,
@@ -332,6 +303,10 @@ const CreateToken = () => {
                 <ComponentWrapper>
                   {step === 1 && (
                     <ProfileStep
+                      avatar={avatar}
+                      setAvatar={setAvatar}
+                      cover={cover}
+                      setCover={setCover}
                       username={username}
                       email={email}
                       description={description}
