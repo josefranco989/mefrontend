@@ -308,99 +308,170 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
   const isOwner = metoken.ownerAddress?.toLowerCase() === address?.toLowerCase();
 
   return (
-    <Styled.TokenSwapContainer>
-      <Styled.InputSection>
-        <Styled.SwitchContainer>
-          <IconButton onClick={handleSwap}>
-            <SwapVertOutlinedIcon />
-          </IconButton>
-        </Styled.SwitchContainer>
-        <TokenInput
-          address={sourceToken.address}
-          balance={formattedSourceTokenBalance}
-          onChange={e => handleSourceInput(e.target.value)}
-          onMax={handleOnMax}
-          isCollateral={isSourceDai}
-          symbol={sourceToken.symbol}
-          tokenImage={
-            targetToken.image
-              ? parseIpfsImage(sourceToken.image)
-              : makeBlockie(address || ADDRESS_ZERO)
-          }
-          style={{ borderBottom: "none", borderRadius: "12px 12px 0px 0px" }}
-          value={sourceInput}
-          disabled={false}
-        />
-        <TokenInput
-          address={targetToken.address}
-          balance={formattedTargetTokenBalance}
-          onChange={e => handleTargetInput(e.target.value)}
-          isCollateral={isSourceDai}
-          symbol={targetToken.symbol}
-          tokenImage={
-            targetToken.image
-              ? parseIpfsImage(targetToken.image)
-              : makeBlockie(address || ADDRESS_ZERO)
-          }
-          style={{ borderRadius: "0px 0px 12px 12px" }}
-          value={targetInput}
-          disabled={false}
-        />
-      </Styled.InputSection>
-      {insufficientBalance && (
-        <Styled.Insfficientbalance>
-          {address ? "Insufficient balance" : "Login with your wallet"}
-        </Styled.Insfficientbalance>
-      )}
+    <>
+      <Styled.TokenSwapContainer>
+        <Styled.InputSection>
+          <Styled.SwitchContainer>
+            <IconButton onClick={handleSwap}>
+              <SwapVertOutlinedIcon />
+            </IconButton>
+          </Styled.SwitchContainer>
+          <TokenInput
+            address={sourceToken.address}
+            balance={formattedSourceTokenBalance}
+            onChange={e => handleSourceInput(e.target.value)}
+            onMax={handleOnMax}
+            isCollateral={isSourceDai}
+            symbol={sourceToken.symbol}
+            tokenImage={
+              targetToken.image
+                ? parseIpfsImage(sourceToken.image)
+                : makeBlockie(address || ADDRESS_ZERO)
+            }
+            style={{ borderBottom: "none", borderRadius: "12px 12px 0px 0px" }}
+            value={sourceInput}
+            disabled={false}
+          />
+          <TokenInput
+            address={targetToken.address}
+            balance={formattedTargetTokenBalance}
+            onChange={e => handleTargetInput(e.target.value)}
+            isCollateral={isSourceDai}
+            symbol={targetToken.symbol}
+            tokenImage={
+              targetToken.image
+                ? parseIpfsImage(targetToken.image)
+                : makeBlockie(address || ADDRESS_ZERO)
+            }
+            style={{ borderRadius: "0px 0px 12px 12px" }}
+            value={targetInput}
+            disabled={false}
+          />
+        </Styled.InputSection>
+        {insufficientBalance && (
+          <Styled.Insfficientbalance>
+            {address ? "Insufficient balance" : "Login with your wallet"}
+          </Styled.Insfficientbalance>
+        )}
 
-      {isConnected ? (
-        <Button
-          onClick={swapped ? handleSell : handleBuy}
-          disabled={isDisabled}
-          rounded
-          style={{ width: "100%", marginTop: "24px" }}
-        >
-          {swapped
-            ? `Swap ${metoken.symbol} for DAI`
-            : hasApprovedDai
-            ? `Swap DAI for ${metoken.symbol}`
-            : `Approve DAI and Swap for $${metoken?.symbol}`}
-          <ArrowForward fontSize="small" style={{ marginLeft: "8px" }} />
-        </Button>
-      ) : (
-        <WalletConnectButton
-          text={"Login to mint or burn"}
-          style={{
-            width: "100%",
-            marginTop: "24px",
-            backgroundColor: theme.palette.glass700,
-            color: "white",
-          }}
-        />
-      )}
-      <ShouldRender condition={formattedSourceTokenBalance !== "0"}>
-        <Styled.Stats>
-          <ShouldRender condition={isOwner}>
-            <Styled.Stat>
-              <Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass600}>
-                  Your {metoken.symbol} claim value
+        {isConnected ? (
+          <Button
+            onClick={swapped ? handleSell : handleBuy}
+            disabled={isDisabled}
+            rounded
+            style={{ width: "100%", marginTop: "24px" }}
+          >
+            {swapped
+              ? `Swap ${metoken.symbol} for DAI`
+              : hasApprovedDai
+              ? `Swap DAI for ${metoken.symbol}`
+              : `Approve DAI and Swap for $${metoken?.symbol}`}
+            <ArrowForward fontSize="small" style={{ marginLeft: "8px" }} />
+          </Button>
+        ) : (
+          <WalletConnectButton
+            text={"Login to mint or burn"}
+            style={{
+              width: "100%",
+              marginTop: "24px",
+              backgroundColor: theme.palette.glass700,
+              color: "white",
+            }}
+          />
+        )}
+
+        {/* <ShouldRender condition={formattedSourceTokenBalance !== "0"}>
+          <Styled.Stats>
+            <ShouldRender condition={isOwner}>
+              <Styled.Stat>
+                <Styled.StatLeft>
+                  <Typography variant="ui_sm" color={theme.palette.glass600}>
+                    Your {metoken.symbol} claim value
+                  </Typography>
+                  <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                    <IconButton sx={{ p: "0", ml: "6px" }}>
+                      <InfoOutlined fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Styled.StatLeft>
+                <Typography variant="ui_sm" color={theme.palette.glass900}>
+                  ${spendableHoldings}
                 </Typography>
-                <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                  <IconButton sx={{ p: "0", ml: "6px" }}>
-                    <InfoOutlined fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              </Styled.StatLeft>
-              <Typography variant="ui_sm" color={theme.palette.glass900}>
-                ${spendableHoldings}
+              </Styled.Stat>
+            </ShouldRender>
+
+            <ShouldRender condition={!isOwner}>
+              <Styled.Stat>
+                <Styled.StatLeft>
+                  <Typography variant="ui_sm" color={theme.palette.glass600}>
+                    Your {metoken.symbol} spend value
+                  </Typography>
+                  <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                    <IconButton sx={{ p: "0", ml: "6px" }}>
+                      <InfoOutlined fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Styled.StatLeft>
+                <Typography variant="ui_sm" color={theme.palette.glass900}>
+                  ${spendableHoldings}
+                </Typography>
+              </Styled.Stat>
+              <Styled.Stat>
+                <Styled.StatLeft>
+                  <Typography variant="ui_sm" color={theme.palette.glass600}>
+                    Your {metoken.symbol} sell value
+                  </Typography>
+                  <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                    <IconButton sx={{ p: "0", ml: "6px" }}>
+                      <InfoOutlined fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Styled.StatLeft>
+                <Typography variant="ui_sm" color={theme.palette.glass900}>
+                  ${sellableHoldings}
+                </Typography>
+              </Styled.Stat>
+            </ShouldRender>
+
+          </Styled.Stats>
+
+        </ShouldRender> */}
+
+        <ShouldRender condition={!metoken}>
+          <Typography variant="ui_sm" color={theme.palette.glass900}>
+            This user has not created a metoken yet
+          </Typography>
+        </ShouldRender>
+        <InteractionModal
+          open={!!modalMessage}
+          onClose={() => setModalMessage("")}
+          text={modalMessage}
+          txUrl={transactionUrl}
+        />
+      </Styled.TokenSwapContainer>
+
+      {isConnected && (
+        <Styled.TokenSwapContainer>
+          <Styled.Stat>
+            <Styled.StatLeft>
+              <Typography variant="ui_sm" color={theme.palette.glass600}>
+                {"Wallet balance"}
               </Typography>
-            </Styled.Stat>
-          </ShouldRender>
+              <Tooltip title="Your balance of this token in your wallet">
+                <IconButton sx={{ p: "0", ml: "6px" }}>
+                  <InfoOutlined fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </Styled.StatLeft>
+            <Typography variant="ui_sm" color={theme.palette.glass900}>
+              {formatNumber(formattedTargetTokenBalance)}&nbsp;{metoken.symbol}
+            </Typography>
+          </Styled.Stat>
+
           <ShouldRender condition={!isOwner}>
             <Styled.Stat>
               <Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass600}>
+                <Typography variant="ui_sm" color={theme.palette.glass400}>
                   Your {metoken.symbol} spend value
                 </Typography>
                 <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
@@ -413,9 +484,10 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
                 ${spendableHoldings}
               </Typography>
             </Styled.Stat>
+
             <Styled.Stat>
               <Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass600}>
+                <Typography variant="ui_sm" color={theme.palette.glass400}>
                   Your {metoken.symbol} sell value
                 </Typography>
                 <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
@@ -429,19 +501,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
               </Typography>
             </Styled.Stat>
           </ShouldRender>
-        </Styled.Stats>
-      </ShouldRender>
-      <ShouldRender condition={!metoken}>
-        <Typography variant="ui_sm" color={theme.palette.glass900}>
-          This user has not created a metoken yet
-        </Typography>
-      </ShouldRender>
-      <InteractionModal
-        open={!!modalMessage}
-        onClose={() => setModalMessage("")}
-        text={modalMessage}
-        txUrl={transactionUrl}
-      />
-    </Styled.TokenSwapContainer>
+        </Styled.TokenSwapContainer>
+      )}
+    </>
   );
 };

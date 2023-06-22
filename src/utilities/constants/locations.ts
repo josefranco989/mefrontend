@@ -1,6 +1,6 @@
 export const RootLocation = "/";
 
-export const CreateTokenLocation = "/create-token";
+export const CreateTokenLocation = "/create";
 
 export const DiscoverLocation = "/discover";
 

@@ -19,7 +19,6 @@ import { BookServiceModal } from "components/BookServiceModal";
 import { Signer } from "ethers";
 import { IUseBalances } from "hooks/contracts/useBalances";
 
-const { REACT_APP_DIAMOND_CONTRACT: DIAMOND_CONTRACT } = process.env;
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
 interface ServiceRowProps {
@@ -59,7 +58,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
   };
 
   useEffect(() => {
-    if (!DIAMOND_CONTRACT || !metoken) return;
+    if (!process.env.NEXT_PUBLIC_DIAMOND_CONTRACT || !metoken) return;
     (async () => {
       const res =
         token === "DAI"
