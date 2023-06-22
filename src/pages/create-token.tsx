@@ -28,9 +28,6 @@ import { toast } from "react-toastify";
 import { getTransactionUrl, hasApprovedDaiAllowance } from "web3/helpers";
 import { initializeProfile } from "api/users";
 import { useRouter } from "next/router";
-// Status
-import Backdrop from "@mui/material/Backdrop";
-import CircularProgress from "@mui/material/CircularProgress";
 // Steps
 import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
 import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
@@ -39,6 +36,7 @@ import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
 import { IInitializeUserArgs } from "api/users/types";
 import Button from "components/Button";
 import { onApprove } from "web3/approve";
+import MetokenInteractionModal from "components/Modal/MeTokenInteractionModal";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -55,6 +53,9 @@ const CreateToken = () => {
 
   const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
 
+  const [avatar, setAvatar] = useState("");
+  const [cover, setCover] = useState("");
+
   const [depositAmount, setDepositAmount] = useState("");
   const [email, setEmail] = useState("");
   const [tokenName, setTokenName] = useState("");
@@ -64,7 +65,6 @@ const CreateToken = () => {
   const [devconCode, setDevconCode] = useState("");
 
   const [balance, setBalance] = useState(0);
-  const [creating, setCreating] = useState(false);
 
   const [hub, setHub] = useState<HubDetails | undefined>(undefined);
   const [showModal, setShowModal] = useState(false);
@@ -127,42 +127,14 @@ const CreateToken = () => {
         process.env.NEXT_PUBLIC_DAI_CONTRACT &&
         process.env.NEXT_PUBLIC_VAULT_CONTRACT
       )
-    )
+    ) {
+      toast.error("Please, complete all the fields to continue.");
       return;
+    }
 
     // Creating status
-    setCreating(true);
     setShowModal(true);
     setModalMessage("Creating your meToken profile");
-
-    // const defaultPayload = {
-    //   address: "",
-    //   description: "",
-    //   email: "",
-    //   name: "",
-    //   ens: "",
-    //   username: "",
-    //   image: {
-    //     original: {
-    //       src: "",
-    //       mimeType: "",
-    //       height: 0,
-    //       width: 0,
-    //     },
-    //   },
-    //   background: {
-    //     original: {
-    //       src: "",
-    //       mimeType: "",
-    //       height: 0,
-    //       width: 0,
-    //     },
-    //   },
-    //   meToken: null,
-    //   metokenAddress: "",
-    //   metokenName: "",
-    //   metokenSymbol: "",
-    // };
 
     // FIXME: Backend is returning 404
     // const res = await initializeProfile(defaultPayload);
@@ -188,7 +160,6 @@ const CreateToken = () => {
         // eslint-disable-next-line no-console
         console.log("Error: ", error);
         toast.error("Error occurred when approving DAI.");
-        setCreating(false);
         setShowModal(false);
         setModalMessage("");
         setTransactionUrl("");
@@ -217,7 +188,6 @@ const CreateToken = () => {
       if (!tx) {
         console.log("ERROR ON TX");
         setShowModal(false);
-        setCreating(false);
         setModalMessage("");
         toast.error("Transaction failed.");
         return;
@@ -245,8 +215,8 @@ const CreateToken = () => {
         email,
         ens: ensName || "",
         username,
-        pfp: randomAvatar.src,
-        cover: randomBanner.src,
+        pfp: avatar != "" ? avatar : randomAvatar.src,
+        cover: cover != "" ? cover : randomBanner.src,
         metokenAddress: metoken?.address,
         metokenName: tokenName,
         metokenSymbol: tokenSymbol,
@@ -264,7 +234,6 @@ const CreateToken = () => {
       toast.error("Error!");
       console.log("Error on: ", e);
     } finally {
-      setCreating(false);
       setShowModal(false);
       setModalMessage("");
       setTransactionUrl("");
@@ -323,6 +292,10 @@ const CreateToken = () => {
                 <ComponentWrapper>
                   {step === 1 && (
                     <ProfileStep
+                      avatar={avatar}
+                      setAvatar={setAvatar}
+                      cover={cover}
+                      setCover={setCover}
                       username={username}
                       email={email}
                       description={description}
@@ -354,10 +327,13 @@ const CreateToken = () => {
             </>
           )}
         </Content>
+        <MetokenInteractionModal
+          onClose={() => setShowModal(false)}
+          open={showModal}
+          text={modalMessage}
+          txUrl={transactionUrl}
+        />
       </MainLayout>
-      <Backdrop sx={{ color: "#fff", zIndex: theme => theme.zIndex.drawer + 1 }} open={creating}>
-        <CircularProgress color="inherit" />
-      </Backdrop>
     </>
   );
 };

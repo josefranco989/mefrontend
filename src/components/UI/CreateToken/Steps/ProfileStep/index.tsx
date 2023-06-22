@@ -14,6 +14,10 @@ import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
 
 interface ProfileStepInput {
+  avatar: string;
+  setAvatar: any;
+  cover: string;
+  setCover: any;
   username: string;
   email: string;
   description: string;
@@ -22,6 +26,10 @@ interface ProfileStepInput {
 }
 
 const ProfileStep = ({
+  avatar,
+  setAvatar,
+  cover,
+  setCover,
   username,
   email,
   description,
@@ -30,12 +38,45 @@ const ProfileStep = ({
 }: ProfileStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [avatar, setAvatar] = useState("");
-  const [cover, setCover] = useState("");
+  const [errorUsername, setErrorUsername] = useState(false);
+  const [errorEmail, setErrorEmail] = useState(false);
+  const [errorBio, setErrorBio] = useState(false);
+
+  const handleNextStep = () => {
+    console.log(avatar, cover);
+
+    let erroredField = false;
+    if (username === "") {
+      setErrorUsername(true);
+      erroredField = true;
+    } else {
+      setErrorUsername(false);
+    }
+
+    if (email === "" || !email.includes("@")) {
+      setErrorEmail(true);
+      erroredField = true;
+    } else {
+      setErrorEmail(false);
+    }
+
+    if (description === "") {
+      setErrorBio(true);
+      erroredField = true;
+    } else {
+      setErrorBio(false);
+    }
+
+    if (!erroredField) {
+      setStep(2);
+    } else {
+      return;
+    }
+  };
 
   return (
     <ProfileWrapper>
-      {!isMobile && <ProfileHeading>Profile</ProfileHeading>}
+      {!isMobile && <ProfileHeading>{"Profile"}</ProfileHeading>}
       <ProfileDescription>{"Tell us about yourself!"}</ProfileDescription>
       <Separator />
       <InputContainer>
@@ -47,6 +88,7 @@ const ProfileStep = ({
           onChange={handleInputChange}
           name={"username"}
           value={username}
+          error={errorUsername ? "Username field is mandatory" : ""}
         />
         <CustomInput
           label="Email"
@@ -54,6 +96,7 @@ const ProfileStep = ({
           onChange={handleInputChange}
           name={"email"}
           value={email}
+          error={errorEmail ? "Please, enter a valid email" : ""}
         />
         <CustomInput
           label="Description"
@@ -62,11 +105,14 @@ const ProfileStep = ({
           textArea
           name={"description"}
           value={description}
+          error={errorBio ? "Description field is mandatory" : ""}
         />
 
         <Separator />
         <ButtonWrapper>
-          <Button onClick={() => setStep(2)}>Next</Button>
+          {/* <Button onClick={() => setStep(2)}>Next</Button> */}
+
+          <Button onClick={() => handleNextStep()}>Next</Button>
         </ButtonWrapper>
       </InputContainer>
     </ProfileWrapper>
