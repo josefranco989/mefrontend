@@ -17,8 +17,6 @@ const MenuItems = ({ showBanner }: { showBanner: boolean }) => {
 
   const router = useRouter();
 
-  console.log("SIDE>> ", isConnected, orbisProfile);
-
   const navItems = useMemo(() => {
     const filterNavItems = (item: INavItem) => {
       if (item.withAuth && !isConnected) return false;
