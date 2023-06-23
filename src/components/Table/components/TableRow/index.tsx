@@ -20,6 +20,7 @@ import TVLColumn from "../TvlColumn";
 import { IconButton } from "@mui/material";
 import { OpenInNew } from "@mui/icons-material";
 import * as Styled from "./styles";
+import Link from "next/link";
 
 const RowContent: React.FC<IRowContent> = ({ column, row, showActions }) => {
   const ACTIVITY_COLORS: { [key: string]: string } = {
@@ -49,7 +50,9 @@ const RowContent: React.FC<IRowContent> = ({ column, row, showActions }) => {
     const handledText = text.substr(0, 2) === "0x" ? formatAddress(text, null) : text;
     return (
       <Styled.ImageColumn>
-        <Avatar address={address} height={32} image={image} width={32} />
+        <Link href={`/profile/${address}`}>
+          <Avatar address={address} height={32} image={image} width={32} />
+        </Link>
         {column.cta ? (
           <Styled.RowText
             variant="ui_xs"

@@ -15,6 +15,8 @@ export const ButtonWrapper = styled("button")(({ theme }) => ({
   background: "none",
   border: "none",
   padding: "0",
+  display: "flex",
+  alignItems: "center",
   color: theme.palette.glass400,
   ...theme.typography.ui_text3,
   cursor: "pointer",

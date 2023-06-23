@@ -40,9 +40,9 @@ import MetokenInteractionModal from "components/Modal/MeTokenInteractionModal";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
-  ["services", 2],
-  ["apps", 3],
-  ["notifications", 4],
+  ["token", 2],
+  ["price", 3],
+  ["supply", 4],
 ]);
 
 const CreateToken = () => {
