@@ -12,15 +12,11 @@ const SecondarySidebar: FC<ISecondarySidebar> = ({ step, setStep }) => {
   // eslint-disable-next-line
   const [selected, setSlected] = useState(dropdownOptions[step - 1]);
 
-  // const setSelectedOption = (option: string) => {
-  //   setSlected(option);
-  //   const indexOf = dropdownOptions.indexOf(option);
-  //   setStep(indexOf + 1);
-  // };
-
-  const setStepWithOption = (step: number) => {
-    setStep(step);
-    setSlected(dropdownOptions[step - 1]);
+  const setStepWithOption = (newStep: number) => {
+    if (newStep < step) {
+      setStep(newStep);
+      setSlected(dropdownOptions[step - 1]);
+    }
   };
 
   return (
