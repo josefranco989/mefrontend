@@ -148,7 +148,12 @@ export default function AreaChartComponent({
           {dataTypes.map((dataType, i) => (
             <Styled.DataType key={`${dataType.value}-${i}`}>
               <Styled.DataValueSection>
-                <Styled.Value>${formatNumber(dataType.value)}</Styled.Value>
+                <Styled.Value>
+                  <>
+                    {dataType.label !== "Supply" && "$"}
+                    {formatNumber(dataType.value)}
+                  </>
+                </Styled.Value>
                 <Styled.Change>+{formatNumber(dataType.change)}%</Styled.Change>
               </Styled.DataValueSection>
               <Styled.DataLabel>

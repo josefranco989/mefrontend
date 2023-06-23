@@ -5,6 +5,10 @@ import { PriorityUsersComponent } from "components/UI/AdminPortal/PriorityUsers"
 import { withAdminRole } from "hoc/withAdminRole";
 import { breakpoints } from "styles/theme";
 
+export const AdminContainer = styled("div")(() => ({
+  marginTop: "52px",
+}));
+
 export const Container = styled("div")(() => ({
   display: "grid",
   width: "100vh",
@@ -20,11 +24,13 @@ export const Container = styled("div")(() => ({
 const Admin = () => {
   return (
     <MainLayout>
-      <Typography variant="ui_text2">Admin Panel</Typography>
-      <Container>
-        <AdminComponent />
-        <PriorityUsersComponent />
-      </Container>
+      <AdminContainer>
+        <Typography variant="p_text2">Admin Panel</Typography>
+        <Container>
+          <AdminComponent />
+          <PriorityUsersComponent />
+        </Container>
+      </AdminContainer>
     </MainLayout>
   );
 };
