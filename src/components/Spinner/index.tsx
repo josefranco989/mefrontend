@@ -1,25 +1,49 @@
-import { Box, CircularProgress } from "@mui/material";
-import { CSSProperties, FC } from "react";
-import theme from "styles/theme/theme";
+import { CSSProperties } from "react";
+import * as Styled from "./styles";
 
-interface SpinnerProps {
+interface ISpinner {
+  color?: string;
+  height?: number;
+  margin?: number;
   style?: CSSProperties;
+  width?: number;
 }
 
-export const Spinner: FC<SpinnerProps> = ({ style }) => {
+export function Spinner({ color, height, margin, style, width }: ISpinner): JSX.Element {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        pt: 6,
-        pl: 6,
-        pr: 6,
-        ...style,
-      }}
-    >
-      <CircularProgress sx={{ color: theme.palette.glass400 }} />
-    </Box>
+    <Styled.SpinnerContainer style={{ height, width, ...style }}>
+      <Styled.SpinnerInner
+        style={{
+          borderColor: `#FFFFFF ${color} ${color} ${color}`,
+          height: height && height * 1.15,
+          margin: margin && margin,
+          width: width && width * 1.15,
+        }}
+      />
+      <Styled.SpinnerInner
+        style={{
+          borderColor: `#FFFFFF ${color} ${color} ${color}`,
+          height: height && height * 1.15,
+          margin: margin && margin,
+          width: width && width * 1.15,
+        }}
+      />
+      <Styled.SpinnerInner
+        style={{
+          borderColor: `#FFFFFF ${color} ${color} ${color}`,
+          height: height && height * 1.15,
+          margin: margin && margin,
+          width: width && width * 1.15,
+        }}
+      />
+      <Styled.SpinnerInner
+        style={{
+          borderColor: `#FFFFFF ${color} ${color} ${color}`,
+          height: height && height * 1.15,
+          margin: margin && margin,
+          width: width && width * 1.15,
+        }}
+      />
+    </Styled.SpinnerContainer>
   );
-};
+}

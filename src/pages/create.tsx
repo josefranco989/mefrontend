@@ -19,14 +19,12 @@ import { useSearchParams } from "next/navigation";
 import { getHubDetailsFromServer } from "web3/hub";
 import { getBalance } from "web3/balance";
 import { formatCurrency } from "utilities/helpers";
-import { useOrbisContext } from "contexts/Orbis";
 import { useWallet } from "hooks/useWallet";
 import { HubDetails } from "web3/types";
 import { getRandomAvatar, getRandomIpfsBanner } from "utilities/helpers/upload";
 import { createMetoken, getMetoken } from "web3/metoken";
 import { toast } from "react-toastify";
 import { getTransactionUrl, hasApprovedDaiAllowance } from "web3/helpers";
-import { initializeProfile } from "api/users";
 import { useRouter } from "next/router";
 // Steps
 import ProfileStep from "components/UI/CreateToken/Steps/ProfileStep";
@@ -34,9 +32,12 @@ import TokenStep from "components/UI/CreateToken/Steps/TokenStep";
 import PriceStep from "components/UI/CreateToken/Steps/PriceStep";
 import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
 import { IInitializeUserArgs } from "api/users/types";
-import Button from "components/Button";
 import { onApprove } from "web3/approve";
 import MetokenInteractionModal from "components/Modal/MeTokenInteractionModal";
+import { useAuth } from "contexts/Auth";
+import { ICreateTokenData } from "components/UI/CreateToken/types";
+import { WalletConnectButton } from "components/WalletButton";
+import theme from "styles/theme/theme";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -45,24 +46,13 @@ const stepTabMap = new Map<string, number>([
   ["notifications", 4],
 ]);
 
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
+
 const CreateToken = () => {
   const router = useRouter();
 
-  const { isConnected } = useOrbisContext();
+  const { isConnected, updateProfile } = useAuth();
   const { address, provider, ensName, signer } = useWallet();
-
-  const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
-
-  const [avatar, setAvatar] = useState("");
-  const [cover, setCover] = useState("");
-
-  const [depositAmount, setDepositAmount] = useState("");
-  const [email, setEmail] = useState("");
-  const [tokenName, setTokenName] = useState("");
-  const [tokenSymbol, setTokenSymbol] = useState("");
-  const [username, setUsername] = useState("");
-  const [description, setDescription] = useState("");
-  const [devconCode, setDevconCode] = useState("");
 
   const [balance, setBalance] = useState(0);
 
@@ -79,54 +69,60 @@ const CreateToken = () => {
       if (hubDetails) setHub(hubDetails);
       // TODO: Add functionality for token dropdown menu
       const res = await getBalance(provider, process.env.NEXT_PUBLIC_DAI_CONTRACT, address);
-      setBalance(Number(formatCurrency(res, tokenSymbol)));
+      setBalance(Number(formatCurrency(res, "DAI")));
     })();
     // eslint-disable-next-line
   }, [address, provider]);
 
+  const [createTokenData, setCreateTokenData] = useState<ICreateTokenData>({
+    username: "",
+    description: "",
+    avatar: "",
+    cover: "",
+    depositAmount: "",
+    email: "",
+    tokenName: "",
+    tokenSymbol: "",
+  });
+
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
     const { name, value } = e.target;
-    switch (name) {
-      case "avatar":
-        setAvatar(value);
-        break;
-      case "username":
-        setUsername(value);
-        break;
-      case "email":
-        setEmail(value);
-        break;
-      case "description":
-        setDescription(value);
-        break;
-      case "metoken-name":
-        setTokenName(value);
-        break;
-      case "metoken-symbol":
-        if (value.length <= 5) setTokenSymbol(value.replace(/\$/, "").toUpperCase());
-        break;
-      case "amount":
-        if (!isNaN(Number(value)) && Number(value) >= 0) setDepositAmount(value);
-        break;
-      case "devcon-code":
-        setDevconCode(value);
-        break;
-      default:
-        return;
+    if (name === "tokenSymbol") {
+      if (value.length <= 5)
+        setCreateTokenData({
+          ...createTokenData,
+          [name]: value.replace(/\$/, "").toUpperCase(),
+        });
+      return;
     }
+    if (name === "depositAmount") {
+      if (!isNaN(Number(value)) && Number(value) >= 0)
+        setCreateTokenData({
+          ...createTokenData,
+          [name]: value,
+        });
+      return;
+    }
+    setCreateTokenData({
+      ...createTokenData,
+      [name]: value,
+    });
+  };
+
+  const handleSetTokenData = (name: string, value: string) => {
+    setCreateTokenData({
+      ...createTokenData,
+      [name]: value,
+    });
   };
 
   const handleComplete = async () => {
-    console.log(username, email, tokenName, tokenSymbol, depositAmount);
-
     if (
       !(
         chainId &&
         hub &&
         provider &&
         address &&
-        tokenName &&
-        tokenSymbol &&
         process.env.NEXT_PUBLIC_DAI_CONTRACT &&
         process.env.NEXT_PUBLIC_VAULT_CONTRACT
       )
@@ -139,14 +135,10 @@ const CreateToken = () => {
     setShowModal(true);
     setModalMessage("Creating your meToken profile");
 
-    // FIXME: Backend is returning 404
-    // const res = await initializeProfile(defaultPayload);
-
     const randomBanner = getRandomIpfsBanner();
     const randomAvatar = await getRandomAvatar(address);
 
-    if (depositAmount !== "" && depositAmount !== "0") {
-      console.log("Approving DAI....");
+    if (createTokenData.depositAmount !== "" && createTokenData.depositAmount !== "0") {
       setModalMessage("Approving DAI");
       try {
         const hasApproved = await hasApprovedDaiAllowance(provider, signer, address);
@@ -171,7 +163,8 @@ const CreateToken = () => {
     }
 
     setModalMessage("Creating your meToken");
-    const cleansedDepositAmount = depositAmount === "" ? "0" : depositAmount;
+    const cleansedDepositAmount =
+      createTokenData.depositAmount === "" ? "0" : createTokenData.depositAmount;
 
     try {
       // Execute TX only from sender (not code yet)
@@ -179,14 +172,12 @@ const CreateToken = () => {
         // FIXME: Adapt types from wagmi provider to ethers/Web3Provider
         provider,
         signer,
-        tokenName,
-        tokenSymbol,
+        createTokenData.tokenName,
+        createTokenData.tokenSymbol,
         cleansedDepositAmount,
         address,
         hub.id,
       );
-
-      console.log("> executed tx: ", tx);
 
       if (!tx) {
         console.log("ERROR ON TX");
@@ -197,41 +188,26 @@ const CreateToken = () => {
       }
 
       const transactionUrl = getTransactionUrl(+chainId, tx.hash);
-      console.log("> txUrl: ", transactionUrl);
-
       setTransactionUrl(transactionUrl);
-
-      if (devconCode === "") await tx.wait();
 
       toast.success("meToken created!");
       setModalMessage("Updating your meToken profile");
 
       const metoken = await getMetoken(address);
-
-      // TODO must have metoken by this time.
       if (!metoken) return;
-      console.log("> created meToken: ", metoken);
-
       const updateProfileArgs: IInitializeUserArgs = {
         address: address,
-        description: "",
-        email,
+        username: createTokenData.username,
+        description: createTokenData.description,
+        email: createTokenData.email,
         ens: ensName || "",
-        username,
-        pfp: avatar != "" ? avatar : randomAvatar.src,
-        cover: cover != "" ? cover : randomBanner.src,
+        pfp: createTokenData.avatar != "" ? createTokenData.avatar : randomAvatar.src,
+        cover: createTokenData.cover != "" ? createTokenData.cover : randomBanner.src,
         metokenAddress: metoken?.address,
-        metokenName: tokenName,
-        metokenSymbol: tokenSymbol,
+        metokenName: createTokenData.tokenName,
+        metokenSymbol: createTokenData.tokenSymbol,
       };
-
-      console.log("> updating metoken with attrs: ", updateProfileArgs);
-
-      const serverResponse = await initializeProfile(updateProfileArgs);
-
-      console.log("> updated: ", serverResponse);
-
-      console.log(tx);
+      await updateProfile(updateProfileArgs);
       router.push("/discover");
     } catch (e) {
       toast.error("Error!");
@@ -243,7 +219,6 @@ const CreateToken = () => {
     }
   };
 
-  // const { search } = useLocation();
   const searchParams = useSearchParams();
   const landingTab = searchParams.get("tab");
 
@@ -256,88 +231,78 @@ const CreateToken = () => {
   const [step, setStep] = useState<number>(getTabStep);
 
   return (
-    <>
-      <MainLayout>
-        <Content>
-          <Heading>{"Create your meToken"}</Heading>
-
-          {!isConnected && (
-            <Container>
-              <Banner
-                style={{ backgroundImage: `url(/images/newmetoken/create-metoken-banner.png)` }}
-              />
-              <Form>
-                <Section>
-                  <Info>
-                    <InfoHeading>{"Connect to Ceramic"}</InfoHeading>
-                    <InfoParagraph>
-                      {"Before you create your own meToken, you need to connect toCeramic."}
-                    </InfoParagraph>
-                  </Info>
-                  <Inputs>
-                    <Button
-                    // Fix Types
-                    // onClick={connect}
-                    >
-                      Connect
-                    </Button>
-                  </Inputs>
-                </Section>
-              </Form>
-            </Container>
-          )}
-
-          {isConnected && (
-            <>
-              <ComponentSection>
-                <SecondarySidebar step={step} setStep={setStep} />
-
-                <ComponentWrapper>
-                  {step === 1 && (
-                    <ProfileStep
-                      avatar={avatar}
-                      setAvatar={setAvatar}
-                      cover={cover}
-                      setCover={setCover}
-                      username={username}
-                      email={email}
-                      description={description}
-                      setStep={setStep}
-                      handleInputChange={handleInputChange}
-                    />
-                  )}
-                  {step === 2 && (
-                    <TokenStep
-                      tokenName={tokenName}
-                      tokenSymbol={tokenSymbol}
-                      setStep={setStep}
-                      handleInputChange={handleInputChange}
-                    />
-                  )}
-                  {step === 3 && <PriceStep setStep={setStep} />}
-                  {step === 4 && (
-                    <SupplyStep
-                      depositAmount={depositAmount}
-                      setDepositAmount={setDepositAmount}
-                      balance={balance}
-                      tokenSymbol={tokenSymbol}
-                      setStep={setStep}
-                      handleComplete={handleComplete}
-                    />
-                  )}
-                </ComponentWrapper>
-              </ComponentSection>
-            </>
-          )}
-        </Content>
-        <MetokenInteractionModal
-          onClose={() => setShowModal(false)}
-          open={showModal}
-          text={modalMessage}
-          txUrl={transactionUrl}
-        />
-      </MainLayout>
-    </>
+    <MainLayout>
+      <Content>
+        <Heading>{"Create your meToken"}</Heading>
+        {!isConnected && (
+          <Container>
+            <Banner
+              style={{ backgroundImage: `url(/images/newmetoken/create-metoken-banner.png)` }}
+            />
+            <Form>
+              <Section>
+                <Info>
+                  <InfoHeading>{"Connect to Ceramic"}</InfoHeading>
+                  <InfoParagraph>
+                    {"Before you create your own meToken, you need to connect toCeramic."}
+                  </InfoParagraph>
+                </Info>
+                <Inputs>
+                  <WalletConnectButton
+                    text={"Connect your wallet"}
+                    style={{
+                      width: "100%",
+                      marginTop: "24px",
+                      backgroundColor: theme.palette.glass700,
+                      color: "white",
+                    }}
+                  />
+                </Inputs>
+              </Section>
+            </Form>
+          </Container>
+        )}
+        {isConnected && (
+          <ComponentSection>
+            <SecondarySidebar step={step} setStep={setStep} />
+            <ComponentWrapper>
+              {step === 1 && (
+                <ProfileStep
+                  createTokenData={createTokenData}
+                  setStep={setStep}
+                  handleInputChange={handleInputChange}
+                  handleSetTokenData={handleSetTokenData}
+                />
+              )}
+              {step === 2 && (
+                <TokenStep
+                  createTokenData={createTokenData}
+                  setStep={setStep}
+                  handleInputChange={handleInputChange}
+                />
+              )}
+              {step === 3 && <PriceStep setStep={setStep} />}
+              {step === 4 && (
+                <SupplyStep
+                  createTokenData={createTokenData}
+                  handleSetTokenData={handleSetTokenData}
+                  handleInputChange={handleInputChange}
+                  balance={balance}
+                  setStep={setStep}
+                  handleComplete={handleComplete}
+                />
+              )}
+            </ComponentWrapper>
+          </ComponentSection>
+        )}
+      </Content>
+      <MetokenInteractionModal
+        onClose={() => setShowModal(false)}
+        open={showModal}
+        text={modalMessage}
+        txUrl={transactionUrl}
+      />
+    </MainLayout>
   );
 };
 
