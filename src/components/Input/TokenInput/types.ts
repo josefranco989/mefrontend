@@ -2,6 +2,7 @@ import { CSSProperties } from "react";
 
 export type TokenInputProps = {
   address: string;
+  name?: string;
   balance: number | string;
   disabled?: boolean;
   inputStyle?: CSSProperties;

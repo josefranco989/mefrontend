@@ -28,7 +28,7 @@ export default function MetokenInteractionModal({
           <Styled.Caption>
             View transaction on etherscan{" "}
             <a href={txUrl} rel="noreferrer" target="_blank">
-              linl
+              link
             </a>
           </Styled.Caption>
         ) : (

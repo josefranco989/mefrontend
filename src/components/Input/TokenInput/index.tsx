@@ -17,6 +17,7 @@ const TokenInput = ({
   style,
   symbol,
   value,
+  name,
 }: TokenInputProps) => {
   const parsedValue = !isNaN(Number(value)) ? value : value.replace(/,/g, "");
 
@@ -25,6 +26,7 @@ const TokenInput = ({
       <div>
         <Styled.Input
           disabled={disabled}
+          name={name}
           onChange={onChange}
           placeholder="0.00"
           style={{ ...inputStyle }}

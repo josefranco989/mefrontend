@@ -11,9 +11,12 @@ import {
 } from "./styles";
 import { parseIpfsImage } from "utilities/helpers";
 import { handleImageUpload } from "utilities/helpers/upload";
+import { ShouldRender } from "components/ShoulRender";
+import { Spinner } from "components/Spinner";
 
 interface PictureInputProps {
   id?: string;
+  name?: string;
   label: string;
   src: string;
   setSrc: React.Dispatch<React.SetStateAction<string>>;
@@ -23,7 +26,7 @@ interface PictureInputProps {
 
 const uploadImagePath = "/images/icons/input/upload.svg";
 
-const PictureInput = ({ id, label, src, setSrc, type }: PictureInputProps) => {
+const PictureInput = ({ id, label, name, src, setSrc, type }: PictureInputProps) => {
   // eslint-disable-next-line
   const [loading, setLoading] = useState(false);
 
@@ -60,22 +63,32 @@ const PictureInput = ({ id, label, src, setSrc, type }: PictureInputProps) => {
         </LabelContainer>
       )}
 
-      <input id={id} style={{ display: "none" }} onChange={onImgUpload} type={"file"} />
+      <input id={id} name={name} style={{ display: "none" }} onChange={onImgUpload} type={"file"} />
 
       {type === "avatar" && (
         <label htmlFor={id}>
           <AvatarContainer>
-            {src !== "" && <Avatar alt="Avatar" src={src} />}
-            <Upload alt="Upload" src={uploadImagePath} className="upload" />
+            <ShouldRender condition={loading}>
+              <Spinner color="#4486E9" height={25} margin={0} width={25} />
+            </ShouldRender>
+            <ShouldRender condition={!loading}>
+              {src !== "" && <Avatar alt="Avatar" src={src} />}
+              <Upload alt="Upload" src={uploadImagePath} className="upload" />
+            </ShouldRender>
           </AvatarContainer>
         </label>
       )}
 
       {type === "cover" && (
-        <label htmlFor={type}>
+        <label htmlFor={id}>
           <BannerContainer>
-            {src !== "" && <Banner alt="Banner" src={src} />}
-            <Upload alt="Upload" src={uploadImagePath} className="upload" />
+            <ShouldRender condition={loading}>
+              <Spinner color="#4486E9" height={30} margin={0} width={30} />
+            </ShouldRender>
+            <ShouldRender condition={!loading}>
+              {src !== "" && <Banner alt="Banner" src={src} />}
+              <Upload alt="Upload" src={uploadImagePath} className="upload" />
+            </ShouldRender>
           </BannerContainer>
         </label>
       )}
