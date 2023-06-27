@@ -40,6 +40,7 @@ import theme from "styles/theme/theme";
 import { useOrbisContext } from "contexts/Orbis";
 import { InteractionModal } from "components/InteractionModal";
 import { ADDRESS_ZERO } from "web3/constants";
+import { withMetoken } from "hoc/withMetoken";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -316,4 +317,4 @@ const CreateToken = () => {
   );
 };
 
-export default CreateToken;
+export default withMetoken(CreateToken);

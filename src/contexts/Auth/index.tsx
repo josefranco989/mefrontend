@@ -29,7 +29,7 @@ interface IAuthContext {
   publicProfile: IPublicProfile | undefined;
   orbisProfile: IOrbisProfile | undefined;
   loading: boolean;
-  isAdmin: boolean;
+  role: IRole;
   isConnected: boolean;
   hasMigrated: boolean;
   followers: IOrbisFollowers[] | undefined;
@@ -50,11 +50,11 @@ export const AuthContext = createContext<IAuthContext>({
   updateSettings: async (payload: IUpdateSettingsArgs) => {
     return false;
   },
+  role: IRole.GUEST,
   publicProfile: undefined,
   orbisProfile: undefined,
   loading: false,
   isConnected: false,
-  isAdmin: false,
   hasMigrated: false,
   followers: undefined,
   followings: undefined,
@@ -85,7 +85,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [followings, setFollowings] = useState<IOrbisFollowing[]>([]);
   const [hasMigrated, setHasMigrated] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [role, setRole] = useState<IRole>(IRole.GUEST);
   // FIXME: Experimental
   const [unreadMessages, setUnreadMessages] = useState(0);
   const { connectXmtp, initXmtp, conversations } = useXmtp();
@@ -108,7 +108,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       const signature = await signTypedDataAsync(typedData);
       const loginResponse = await login(address.toLowerCase(), signature);
       const { user, tokens } = loginResponse;
-      setIsAdmin(user.role === IRole.ADMIN);
+      setRole(user.role);
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
       setPublicProfile(user.publicProfile);
@@ -247,7 +247,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       setLoading(true);
       try {
         const user = await getProfile();
-        setIsAdmin(user.role === IRole.ADMIN);
+        setRole(user.role);
         setPublicProfile(user.publicProfile);
         const { hasMigrated: _hasMigrated } = user.attributes;
         const data = await getOrbisData(address);
@@ -279,7 +279,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         updateSettings,
         publicProfile,
         isConnected,
-        isAdmin,
+        role,
         loading,
         hasMigrated,
         followers,
