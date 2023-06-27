@@ -93,6 +93,7 @@ const SupplyStep = ({
             <TokenSwapContainer>
               <TokenInput
                 address={""}
+                name={"depositAmount"}
                 balance={balance}
                 onChange={handleInputChange}
                 onMax={onMax}

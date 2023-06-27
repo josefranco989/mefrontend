@@ -98,7 +98,6 @@ export const getMetoken = async (
       process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
       hubId,
     );
-
     if (!curveDetails) return null;
     const baseY = BigNumber.from(curveDetails[0]);
     const reserveWeight = BigNumber.from(curveDetails[2]);

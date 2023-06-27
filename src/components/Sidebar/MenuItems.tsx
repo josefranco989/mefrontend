@@ -15,8 +15,6 @@ const MenuItems = ({ showBanner }: { showBanner: boolean }) => {
   const metoken = orbisProfile?.metoken;
   const address = orbisProfile?.address;
 
-  console.log("PROFILE> ", orbisProfile);
-
   const router = useRouter();
 
   const navItems = useMemo(() => {

@@ -5,8 +5,9 @@ import {
   getProfile,
   updateProfile as updateProfileApi,
   updateSettings as updateSettingsApi,
+  initializeProfile as initializeProfileApi,
 } from "api/users";
-import { ISettings, IUpdateSettingsArgs } from "api/users/types";
+import { IInitializeUserArgs, ISettings, IUpdateSettingsArgs } from "api/users/types";
 import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
 import { useXmtp } from "contexts/Xmtp";
@@ -21,6 +22,8 @@ interface IAuthContext {
   disconnectWallet: () => Promise<void>;
   // eslint-disable-next-line
   updateProfile: (newProfile: Partial<IOrbisProfile>) => Promise<void>;
+  // eslint-disable-next-line
+  initializeProfile: (newProfile: IInitializeUserArgs) => Promise<void>;
   // eslint-disable-next-line
   updateSettings: (payload: IUpdateSettingsArgs) => Promise<boolean>;
   publicProfile: IPublicProfile | undefined;
@@ -41,6 +44,8 @@ export const AuthContext = createContext<IAuthContext>({
   disconnectWallet: async () => {},
   // eslint-disable-next-line
   updateProfile: async (newProfile: Partial<IOrbisProfile>) => {},
+  // eslint-disable-next-line
+  initializeProfile: async (newProfile: IInitializeUserArgs) => {},
   // eslint-disable-next-line
   updateSettings: async (payload: IUpdateSettingsArgs) => {
     return false;
@@ -182,6 +187,49 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     });
   };
 
+  const initializeProfile = async (newProfile: IInitializeUserArgs) => {
+    if (!signer) return;
+    if (!orbisConnected) {
+      await connect(signer);
+      return;
+    }
+    if (!orbisConnected || !publicProfile) return;
+    const data: IOrbisProfile = {
+      address: newProfile.address,
+      ens: newProfile.ens || "",
+      username: newProfile.username,
+      description: newProfile.description,
+      pfp: newProfile.pfp || "",
+      cover: newProfile.cover || "",
+      services: [],
+      metoken: {
+        address: newProfile.metoken?.address || "",
+        name: newProfile.metoken?.name || "",
+        symbol: newProfile.metoken?.symbol || "",
+      },
+    };
+    await updateOrbisPorifle(data);
+    await initializeProfileApi(newProfile);
+    setOrbisProfile(data);
+    setPublicProfile({
+      ...publicProfile,
+      id: publicProfile.id || "",
+      userId: publicProfile.userId || "",
+      address: newProfile.address,
+      ens: newProfile.ens || "",
+      username: newProfile.username,
+      description: newProfile.description,
+      pfp: newProfile.pfp || "",
+      cover: newProfile.cover || "",
+      services: [],
+      metoken: {
+        address: newProfile.metoken.address,
+        name: newProfile.metoken.name,
+        symbol: newProfile.metoken.symbol,
+      },
+    });
+  };
+
   const updateSettings = async (payload: IUpdateSettingsArgs) => {
     try {
       const updatedSettings = await updateSettingsApi(payload);
@@ -226,6 +274,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         connectWallet,
         disconnectWallet,
         updateProfile,
+        initializeProfile,
         orbisProfile,
         updateSettings,
         publicProfile,

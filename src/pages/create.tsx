@@ -33,11 +33,13 @@ import PriceStep from "components/UI/CreateToken/Steps/PriceStep";
 import SupplyStep from "components/UI/CreateToken/Steps/SupplyStep";
 import { IInitializeUserArgs } from "api/users/types";
 import { onApprove } from "web3/approve";
-import MetokenInteractionModal from "components/Modal/MeTokenInteractionModal";
 import { useAuth } from "contexts/Auth";
 import { ICreateTokenData } from "components/UI/CreateToken/types";
 import { WalletConnectButton } from "components/WalletButton";
 import theme from "styles/theme/theme";
+import { useOrbisContext } from "contexts/Orbis";
+import { InteractionModal } from "components/InteractionModal";
+import { ADDRESS_ZERO } from "web3/constants";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -51,7 +53,9 @@ const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
 const CreateToken = () => {
   const router = useRouter();
 
-  const { isConnected, updateProfile } = useAuth();
+  const { isConnected: orbisConnected, connect } = useOrbisContext();
+
+  const { isConnected, initializeProfile } = useAuth();
   const { address, provider, ensName, signer } = useWallet();
 
   const [balance, setBalance] = useState(0);
@@ -117,6 +121,10 @@ const CreateToken = () => {
   };
 
   const handleComplete = async () => {
+    if (!orbisConnected) {
+      if (signer) await connect(signer);
+      return;
+    }
     if (
       !(
         chainId &&
@@ -189,12 +197,12 @@ const CreateToken = () => {
 
       const transactionUrl = getTransactionUrl(+chainId, tx.hash);
       setTransactionUrl(transactionUrl);
-
+      await tx.wait();
       toast.success("meToken created!");
       setModalMessage("Updating your meToken profile");
 
       const metoken = await getMetoken(address);
-      if (!metoken) return;
+
       const updateProfileArgs: IInitializeUserArgs = {
         address: address,
         username: createTokenData.username,
@@ -203,11 +211,13 @@ const CreateToken = () => {
         ens: ensName || "",
         pfp: createTokenData.avatar != "" ? createTokenData.avatar : randomAvatar.src,
         cover: createTokenData.cover != "" ? createTokenData.cover : randomBanner.src,
-        metokenAddress: metoken?.address,
-        metokenName: createTokenData.tokenName,
-        metokenSymbol: createTokenData.tokenSymbol,
+        metoken: {
+          address: metoken?.address || ADDRESS_ZERO,
+          name: createTokenData.tokenName,
+          symbol: createTokenData.tokenSymbol,
+        },
       };
-      await updateProfile(updateProfileArgs);
+      await initializeProfile(updateProfileArgs);
       router.push("/discover");
     } catch (e) {
       toast.error("Error!");
@@ -296,7 +306,7 @@ const CreateToken = () => {
           </ComponentSection>
         )}
       </Content>
-      <MetokenInteractionModal
+      <InteractionModal
         onClose={() => setShowModal(false)}
         open={showModal}
         text={modalMessage}

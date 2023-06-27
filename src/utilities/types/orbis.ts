@@ -1,6 +1,7 @@
 import { IPublicProfile } from "./auth";
 
-export interface IOrbisProfile extends Omit<IPublicProfile, "id" | "userId"> {}
+export interface IOrbisProfile
+  extends Omit<IPublicProfile, "id" | "userId" | "createdAt" | "updatedAt"> {}
 
 export interface IServiceInput {
   name: string;
