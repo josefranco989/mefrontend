@@ -60,7 +60,6 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
   }, [transactions]);
 
   const filteredTransactions = useMemo(() => {
-    console.log(fetchedTransactions);
     return fetchedTransactions.filter(
       // eslint-disable-next-line
       (tx: any) => {

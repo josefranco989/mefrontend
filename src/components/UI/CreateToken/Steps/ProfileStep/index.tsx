@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,
@@ -12,66 +12,63 @@ import { breakpoints } from "styles/theme";
 import PictureInput from "components/Input/PictureInput";
 import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
+import { ICreateTokenData } from "../../types";
+import { validateFormData } from "utilities/helpers/validators";
+import { KeyValuePair } from "utilities/types";
 
 interface ProfileStepInput {
-  avatar: string;
-  setAvatar: any;
-  cover: string;
-  setCover: any;
-  username: string;
-  email: string;
-  description: string;
-  handleInputChange: any;
+  createTokenData: ICreateTokenData;
+  // eslint-disable-next-line
+  handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => void;
+  // eslint-disable-next-line
+  handleSetTokenData: (name: string, value: string) => void;
   setStep: Dispatch<SetStateAction<number>>;
 }
 
 const ProfileStep = ({
-  avatar,
-  setAvatar,
-  cover,
-  setCover,
-  username,
-  email,
-  description,
+  createTokenData,
   handleInputChange,
+  handleSetTokenData,
   setStep,
 }: ProfileStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [errorUsername, setErrorUsername] = useState(false);
-  const [errorEmail, setErrorEmail] = useState(false);
-  const [errorBio, setErrorBio] = useState(false);
+  const { username, email, description } = createTokenData;
+  const [avatar, setAvatar] = useState("");
+  const [cover, setCover] = useState("");
+
+  const [errors, setErrors] = useState<KeyValuePair<string>>({
+    username: "",
+    description: "",
+    email: "",
+  });
+
+  useEffect(() => {
+    handleSetTokenData("avatar", avatar);
+    // eslint-disable-next-line
+  }, [avatar]);
+
+  useEffect(() => {
+    handleSetTokenData("cover", cover);
+    // eslint-disable-next-line
+  }, [cover]);
 
   const handleNextStep = () => {
-    console.log(avatar, cover);
-
-    let erroredField = false;
-    if (username === "") {
-      setErrorUsername(true);
-      erroredField = true;
-    } else {
-      setErrorUsername(false);
-    }
-
-    if (email === "" || !email.includes("@")) {
-      setErrorEmail(true);
-      erroredField = true;
-    } else {
-      setErrorEmail(false);
-    }
-
-    if (description === "") {
-      setErrorBio(true);
-      erroredField = true;
-    } else {
-      setErrorBio(false);
-    }
-
-    if (!erroredField) {
-      setStep(2);
-    } else {
+    const { status, errors } = validateFormData(createTokenData, [
+      "username",
+      "email",
+      "description",
+    ]);
+    if (!status) {
+      setErrors(errors);
       return;
     }
+    setStep(2);
+  };
+
+  const onInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+    setErrors({});
+    handleInputChange(e);
   };
 
   return (
@@ -80,38 +77,50 @@ const ProfileStep = ({
       <ProfileDescription>{"Tell us about yourself!"}</ProfileDescription>
       <Separator />
       <InputContainer>
-        <PictureInput label="Avatar" type="avatar" src={avatar} setSrc={setAvatar} />
-        <PictureInput label="Banner" type="cover" src={cover} setSrc={setCover} />
+        <PictureInput
+          id="avatar"
+          label="Avatar"
+          name="avatar"
+          type="avatar"
+          src={avatar}
+          setSrc={setAvatar}
+        />
+        <PictureInput
+          id="cover"
+          label="Cover"
+          name="cover"
+          type="cover"
+          src={cover}
+          setSrc={setCover}
+        />
         <CustomInput
           label="Username"
           placeholder="Vitalik Buterin"
-          onChange={handleInputChange}
+          onChange={onInputChange}
           name={"username"}
           value={username}
-          error={errorUsername ? "Username field is mandatory" : ""}
+          error={errors.username}
         />
         <CustomInput
           label="Email"
           placeholder="vitalik@buterin.com"
-          onChange={handleInputChange}
+          onChange={onInputChange}
           name={"email"}
           value={email}
-          error={errorEmail ? "Please, enter a valid email" : ""}
+          error={errors.email}
         />
         <CustomInput
           label="Description"
           placeholder="Wiz kid & crypto fanatic"
-          onChange={handleInputChange}
+          onChange={onInputChange}
           textArea
           name={"description"}
           value={description}
-          error={errorBio ? "Description field is mandatory" : ""}
+          error={errors.description}
         />
 
         <Separator />
         <ButtonWrapper>
-          {/* <Button onClick={() => setStep(2)}>Next</Button> */}
-
           <Button onClick={() => handleNextStep()}>Next</Button>
         </ButtonWrapper>
       </InputContainer>

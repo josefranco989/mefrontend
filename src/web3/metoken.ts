@@ -21,15 +21,6 @@ export const createMetoken = async (
   creator: string,
   hubId: number,
 ): Promise<providers.TransactionResponse | null> => {
-  console.log(
-    "> DEBUG: Creating METOKEN > ",
-    tokenName,
-    tokenSymbol,
-    depositAmount,
-    creator,
-    hubId,
-  );
-
   if (
     !process.env.NEXT_PUBLIC_DAI_CONTRACT ||
     !process.env.NEXT_PUBLIC_DIAMOND_CONTRACT ||
@@ -49,21 +40,12 @@ export const createMetoken = async (
     }
   }
 
-  console.log("After Allowance");
-
   const abi = new utils.Interface([
     "function subscribe(string calldata, string calldata, uint256, uint256) external",
   ]);
-
   const registryContract = new Contract(process.env.NEXT_PUBLIC_DIAMOND_CONTRACT, abi, signer);
-
-  console.log("After Allowance 2");
-
   const parsedAmount = utils.parseUnits(depositAmount.toString(), 18);
-  console.log("ParsedAmount: ", parsedAmount);
-
   const registerTx = await registryContract.subscribe(tokenName, tokenSymbol, hubId, parsedAmount);
-
   return registerTx;
 };
 
@@ -116,7 +98,6 @@ export const getMetoken = async (
       process.env.NEXT_PUBLIC_DIAMOND_CONTRACT,
       hubId,
     );
-
     if (!curveDetails) return null;
     const baseY = BigNumber.from(curveDetails[0]);
     const reserveWeight = BigNumber.from(curveDetails[2]);

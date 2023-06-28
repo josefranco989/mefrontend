@@ -11,42 +11,41 @@ import {
 import { breakpoints } from "styles/theme";
 import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
+import { ICreateTokenData } from "../../types";
+import { KeyValuePair } from "utilities/types";
+import { validateFormData } from "utilities/helpers/validators";
 
 interface TokenStepInput {
-  tokenName: string;
-  tokenSymbol: string;
+  createTokenData: ICreateTokenData;
   handleInputChange: any;
   setStep: Dispatch<SetStateAction<number>>;
 }
 
-const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: TokenStepInput) => {
+const TokenStep = ({ createTokenData, setStep, handleInputChange }: TokenStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [errorTokenName, setErrorTokenName] = useState(false);
-  const [errorTokenSymbol, setErrorTokenSymbol] = useState(false);
+  const [errors, setErrors] = useState<KeyValuePair<string>>({
+    username: "",
+    description: "",
+    email: "",
+  });
+
+  const { tokenName, tokenSymbol } = createTokenData;
 
   const handleNextStep = () => {
-    let erroredField = false;
-    if (tokenName === "") {
-      setErrorTokenName(true);
-      erroredField = true;
-    } else {
-      setErrorTokenName(false);
-    }
-
-    if (tokenSymbol === "") {
-      setErrorTokenSymbol(true);
-      erroredField = true;
-    } else {
-      setErrorTokenSymbol(false);
-    }
-
-    if (!erroredField) {
-      setStep(3);
-    } else {
+    const { status, errors } = validateFormData(createTokenData, ["tokenName", "tokenSymbol"]);
+    if (!status) {
+      setErrors(errors);
       return;
     }
+    setStep(3);
   };
+
+  const onInputChange = (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => {
+    setErrors({});
+    handleInputChange(e);
+  };
+
   return (
     <ProfileWrapper>
       {!isMobile && <ProfileHeading>Token</ProfileHeading>}
@@ -59,19 +58,21 @@ const TokenStep = ({ tokenName, tokenSymbol, setStep, handleInputChange }: Token
         <CustomInput
           label="meToken Name"
           placeholder="Joy's meToken"
-          onChange={handleInputChange}
-          name={"metoken-name"}
+          onChange={onInputChange}
+          name={"tokenName"}
           value={tokenName}
-          error={errorTokenName ? "Please, enter a valid token name" : ""}
+          error={errors.tokenName}
+          // error={errorTokenName ? "Please, enter a valid token name" : ""}
         />
 
         <CustomInput
           label="meToken Symbol"
           placeholder="$JOY"
-          onChange={handleInputChange}
-          name={"metoken-symbol"}
+          onChange={onInputChange}
+          name={"tokenSymbol"}
           value={tokenSymbol}
-          error={errorTokenSymbol ? "Please, enter a valid token symbol" : ""}
+          error={errors.tokenSymbol}
+          // error={errorTokenSymbol ? "Please, enter a valid token symbol" : ""}
         />
         <Separator />
         <ButtonWrapper>

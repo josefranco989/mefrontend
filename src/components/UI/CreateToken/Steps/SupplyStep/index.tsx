@@ -13,42 +13,43 @@ import {
 import { breakpoints } from "styles/theme";
 import Button from "components/Button";
 import TokenInput from "components/Input/TokenInput";
-import { BigNumber } from "ethers";
+import { ICreateTokenData } from "../../types";
 
 interface SupplyStepInput {
-  depositAmount: string;
-  tokenSymbol: string;
+  createTokenData: ICreateTokenData;
   balance: number;
-  setDepositAmount: any;
   handleComplete: any;
+  // eslint-disable-next-line
+  handleSetTokenData: (name: string, value: string) => void;
+  // eslint-disable-next-line
+  handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => void;
   setStep: Dispatch<SetStateAction<number>>;
 }
 
 const SupplyStep = ({
-  tokenSymbol,
-  depositAmount,
+  createTokenData,
   balance,
-  setDepositAmount,
   setStep,
+  handleSetTokenData,
+  handleInputChange,
   handleComplete,
 }: SupplyStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   const [isInvesting, setIsInvesting] = useState(false);
-  const [targetMinted, setTargetMinted] = useState<BigNumber>();
+  const { depositAmount, tokenSymbol } = createTokenData;
 
   const handleCheckInvesting = () => {
-    // Clean depositAmount value if user decides not to invest
     if (isInvesting) {
       setIsInvesting(false);
-      setDepositAmount(0);
+      handleSetTokenData("depositAmount", "0");
     } else {
       setIsInvesting(true);
     }
   };
 
-  const handleChangeInputValue = async (newAmount: any) => {
-    console.log("Change Value: ", newAmount);
+  const onMax = () => {
+    handleSetTokenData("depositAmount", balance.toString());
   };
 
   return (
@@ -92,14 +93,10 @@ const SupplyStep = ({
             <TokenSwapContainer>
               <TokenInput
                 address={""}
+                name={"depositAmount"}
                 balance={balance}
-                onChange={e => {
-                  if (!isNaN(Number(e.target.value)) && Number(e.target.value) >= 0) {
-                    setDepositAmount(e.target.value);
-                    handleChangeInputValue(e.target.value);
-                  }
-                }}
-                onMax={() => setDepositAmount(balance)}
+                onChange={handleInputChange}
+                onMax={onMax}
                 isCollateral={true}
                 symbol={"DAI"}
                 tokenImage={"/images/logos/dai.png"}
