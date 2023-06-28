@@ -6,5 +6,5 @@ const Image = styled("img")({
 });
 
 export default function NavbarLogo() {
-  return <Image src="/images/metokens_logo.svg" />;
+  return <Image src="/images/metokens_logo.svg" alt="logo" />;
 }

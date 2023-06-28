@@ -5,12 +5,14 @@ import { XmtpContext } from "contexts/Xmtp";
 
 export type ChatContextType = {
   chats: IFormattedConversation[];
+  // eslint-disable-next-line
   updateChats: (peerAddress: string) => void;
   loadingChats: boolean;
 };
 
 export const ChatContext = createContext<ChatContextType>({
   chats: [],
+  // eslint-disable-next-line
   updateChats: (peerAddress: string) => {
     return;
   },

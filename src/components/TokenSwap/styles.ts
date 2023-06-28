@@ -7,7 +7,7 @@ export const TokenSwapContainer = styled("div")(({ theme }) => ({
   padding: "32px 16px",
 }));
 
-export const InputSection = styled("div")(({ theme }) => ({
+export const InputSection = styled("div")(({}) => ({
   position: "relative",
 }));
 
@@ -27,7 +27,7 @@ export const SwitchContainer = styled("div")(({ theme }) => ({
   width: "40px",
 }));
 
-export const Switch = styled("img")(({ theme }) => ({
+export const Switch = styled("img")(({}) => ({
   height: "20px",
   width: "20px",
   userSelect: "none",
@@ -41,19 +41,19 @@ export const Insfficientbalance = styled("p")(({ theme }) => ({
   marginTop: "8px",
 }));
 
-export const Stats = styled("div")(({ theme }) => ({
+export const Stats = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   marginTop: "32px",
 }));
 
-export const Stat = styled("div")(({ theme }) => ({
+export const Stat = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
 }));
 
-export const StatLeft = styled("div")(({ theme }) => ({
+export const StatLeft = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
 }));

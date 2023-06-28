@@ -1,10 +1,9 @@
 import { styled } from "@mui/material/styles";
-import { Box, BoxProps, Card, CardProps, Typography, TypographyProps } from "@mui/material";
-import { breakpoints } from "styles/theme";
+import { Box, BoxProps, Card, CardProps } from "@mui/material";
 
-export const DiscoverBox = styled(Box)<BoxProps>(({ theme }) => ({}));
+export const DiscoverBox = styled(Box)<BoxProps>(({}) => ({}));
 
-export const DiscoverBoxHeader = styled("div")(({ theme }) => ({
+export const DiscoverBoxHeader = styled("div")(({}) => ({
   paddingInline: "0px",
   marginTop: "52px",
   width: "70%",
@@ -23,7 +22,7 @@ export const DiscoverCards = styled(Card)<CardProps>(({ theme }) => ({
   },
 }));
 
-export const DiscoverCardsBox = styled(Box)<BoxProps>(({ theme }) => ({
+export const DiscoverCardsBox = styled(Box)<BoxProps>(({}) => ({
   display: "grid",
   gridTemplateColumns: "repeat(4, minmax(275px, 1fr))",
   gridGap: "1rem",
@@ -33,12 +32,12 @@ export const DiscoverCardsBox = styled(Box)<BoxProps>(({ theme }) => ({
   },
 }));
 
-export const DiscoverCardContent = styled("div")(({ theme }) => ({
+export const DiscoverCardContent = styled("div")(({}) => ({
   paddingInline: "16px",
   marginBlock: "56px 16px",
 }));
 
-export const DiscoverCardContentTop = styled("div")(({ theme }) => ({
+export const DiscoverCardContentTop = styled("div")(({}) => ({
   alignItems: "flex-start",
   display: "flex",
   justifyContent: "space-between",

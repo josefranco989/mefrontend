@@ -2,10 +2,12 @@ import { useCallback, useReducer } from "react";
 import { Message } from "@xmtp/xmtp-js";
 import { MessageStoreEvent } from "contexts/Xmtp";
 
+// eslint-disable-next-line
 type MessageDeduper = (message: Message) => boolean;
 type MessageStore = { [address: string]: Message[] };
 
 export interface IMessageStore {
+  // eslint-disable-next-line
   getMessages: (peerAddress: string) => Message[];
   dispatchMessages: React.Dispatch<MessageStoreEvent>;
 }

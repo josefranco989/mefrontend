@@ -13,8 +13,6 @@ interface ServiceComponentProps {
   metoken: IMetokenDetails | null;
   orbisProfile: IOrbisProfile | null;
   balances: IUseBalances;
-  // refreshProfie: () => void;
-  // updateMeTokenState: () => Promise<void>;
 }
 
 const ServicesComponent = ({ metoken, orbisProfile, balances }: ServiceComponentProps) => {
@@ -22,7 +20,11 @@ const ServicesComponent = ({ metoken, orbisProfile, balances }: ServiceComponent
   const { address } = useWallet();
   const router = useRouter();
 
-  const ownProfile = address?.toLowerCase() === orbisProfile?.address?.toLowerCase();
+  const ownProfile =
+    !!address &&
+    !!orbisProfile &&
+    !!orbisProfile.address &&
+    address.toLowerCase() === orbisProfile.address.toLowerCase();
 
   const onAddUtility = () => {
     router.push("/settings?tab=services");
@@ -42,8 +44,6 @@ const ServicesComponent = ({ metoken, orbisProfile, balances }: ServiceComponent
               profile={orbisProfile}
               metoken={metoken}
               balances={balances}
-              // refreshProfie={refreshProfie}
-              // updateMeTokenState={updateMeTokenState}
             />
           );
         })}

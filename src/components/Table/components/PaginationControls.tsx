@@ -43,6 +43,7 @@ interface IPaginationControls {
   totalPages: number;
   onPageBack: () => void;
   onPageForward: () => void;
+  // eslint-disable-next-line
   onSelectPage: (index: number) => void;
 }
 

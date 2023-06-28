@@ -1,7 +1,6 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
-export const ServicesWrapper = styled("div")(({ theme }) => ({}));
+export const ServicesWrapper = styled("div")(({}) => ({}));
 
 export const ServicesHeading = styled("div")(({ theme }) => ({
   ...theme.typography.ui_text3,

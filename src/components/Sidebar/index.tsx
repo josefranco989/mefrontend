@@ -7,6 +7,7 @@ import MenuItems from "./MenuItems";
 import MenuItemsMobile from "./MenuItemsMobile";
 import { WalletConnectButton } from "components/WalletButton";
 import Banner from "components/Banner";
+import { useReadSessionStorage } from "hooks/useSessionStorage";
 
 const drawerWidth = 240;
 
@@ -22,14 +23,19 @@ export default function Sidebar(props: Props) {
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
-  const [state, setState] = React.useState({
-    top: false,
-    left: false,
-    bottom: false,
-    right: true,
-  });
+  // useEffect hook will render on client side
+  // Needed to use sessionStorage
+  React.useEffect(() => {
+    if (sessionStorage.getItem("showBanner") === "false") {
+      setShowBanner(false);
+    } else {
+      setShowBanner(true);
+    }
+  }, []);
 
-  const [showBanner, setShowBanner] = React.useState(true);
+  const [showBanner, setShowBanner] = React.useState(
+    useReadSessionStorage("showBanner") == "false" ? false : true,
+  );
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -84,7 +90,7 @@ export default function Sidebar(props: Props) {
             }}
           >
             <div style={{ height: "100%", position: "relative" }}>
-              <MenuItemsMobile />
+              <MenuItemsMobile showBanner={showBanner} />
 
               <div style={{ position: "absolute", bottom: "16px", paddingLeft: "16px" }}>
                 <WalletConnectButton />

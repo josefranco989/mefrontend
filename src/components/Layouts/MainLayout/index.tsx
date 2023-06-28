@@ -1,8 +1,7 @@
 import { ReactNode } from "react";
 import { styled } from "@mui/material/styles";
-import Sidebar from "components/Sidebar";
-import MeTokensAppBar from "components/Navbar/index";
 import Footer from "./Footer";
+import dynamic from "next/dynamic";
 
 const Breakpoints = {
   xs: 320,
@@ -11,12 +10,12 @@ const Breakpoints = {
   lg: 1600,
 };
 
-const Container = styled("div")(({ theme }) => ({
+const Container = styled("div")(({}) => ({
   minHeight: "100vh",
   position: "relative",
 }));
 
-const Content = styled("div")(({ theme }) => ({
+const Content = styled("div")(({}) => ({
   minHeight: "calc(100vh - 378px)",
   padding: "80px 16px 320px 16px",
   // padding: "80px 0px 320px 0px",
@@ -27,10 +26,13 @@ const Content = styled("div")(({ theme }) => ({
   },
 }));
 
+const Sidebar = dynamic(() => import("../../Sidebar/index"), {
+  ssr: false,
+});
+
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
     <Container>
-      {/* <MeTokensAppBar /> */}
       <Sidebar />
       <Content>{children}</Content>
       <Footer />

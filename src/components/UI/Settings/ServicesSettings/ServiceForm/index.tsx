@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "components/Button";
 import { ButtonWrapper, InputContainer } from "./styles";
 import CustomInput from "components/Input/CustomInput";

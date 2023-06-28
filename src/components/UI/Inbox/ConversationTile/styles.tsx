@@ -1,5 +1,4 @@
 import { styled } from "@mui/material";
-import { Breakpoints } from "styles/theme/breakpoints";
 
 export const TileContainer = styled("div")(({ theme }) => ({
   width: "100%",
@@ -26,13 +25,13 @@ export const TileContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ContentContainer = styled("div")(({ theme }) => ({
+export const ContentContainer = styled("div")(({}) => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
 }));
 
-export const RightSection = styled("div")(({ theme }) => ({
+export const RightSection = styled("div")(({}) => ({
   display: "flex",
   paddingLeft: "10px",
   height: "100%",

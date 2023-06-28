@@ -1,7 +1,6 @@
 import { styled } from "@mui/material";
-import { Breakpoints } from "styles/theme/breakpoints";
 
-export const Container = styled("div")(({ theme }) => ({
+export const Container = styled("div")(({}) => ({
   "&:last-child": {
     marginBottom: "16px",
   },
@@ -26,7 +25,7 @@ export const Timestamp = styled("div")(({ theme }) => ({
   marginBottom: "4px",
 }));
 
-export const Received = styled("div")(({ theme }) => ({
+export const Received = styled("div")(({}) => ({
   alignSelf: "flex-end",
   marginLeft: "4px",
 }));

@@ -10,7 +10,9 @@ type InputProps = {
   type?: string;
   name: string;
   value: string | number;
+  // eslint-disable-next-line
   onChange?: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  // eslint-disable-next-line
   onKeyDown?: (e: React.KeyboardEvent<HTMLTextAreaElement>) => void;
   optional?: boolean;
   optionalText?: string;

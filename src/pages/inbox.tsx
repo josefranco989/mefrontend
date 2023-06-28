@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useMediaQuery } from "@mui/material";
 import MainLayout from "components/Layouts/MainLayout";
-import { breakpoints } from "styles/theme";
 import { IUserSearchResult } from "components/UI/Inbox/types";
 import { useWallet } from "hooks/useWallet";
 import { useXmtp } from "contexts/Xmtp";
@@ -32,8 +31,6 @@ const Inbox = () => {
   const { chats } = useChats();
 
   const [userConversations, setUserConversations] = useState<IFormattedConversation[]>(chats);
-
-  const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [convFilter, setConvFilter] = useState<string>("holders");
@@ -104,6 +101,7 @@ const Inbox = () => {
       const profileMap: KeyValuePair<IOrbisProfile> = Object.fromEntries(profileEntries);
       setOrbisProfileMap(profileMap);
     })();
+    // eslint-disable-next-line
   }, [connected, conversations]);
 
   useEffect(() => {

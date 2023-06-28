@@ -19,7 +19,6 @@ import { BookServiceModal } from "components/BookServiceModal";
 import { Signer } from "ethers";
 import { IUseBalances } from "hooks/contracts/useBalances";
 
-const { REACT_APP_DIAMOND_CONTRACT: DIAMOND_CONTRACT } = process.env;
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
 interface ServiceRowProps {
@@ -59,7 +58,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
   };
 
   useEffect(() => {
-    if (!DIAMOND_CONTRACT || !metoken) return;
+    if (!process.env.NEXT_PUBLIC_DIAMOND_CONTRACT || !metoken) return;
     (async () => {
       const res =
         token === "DAI"
@@ -72,6 +71,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
       const formattedCurrency = formatCurrency(res.toString(), token);
       setCollateralAmount(formattedCurrency);
     })();
+    // eslint-disable-next-line
   }, [metoken, cost, token, address]);
 
   const onBookService = async (memo = "") => {

@@ -10,7 +10,7 @@ export const WalletButton = styled(Button)<ButtonProps>(({ theme }) => ({
   textTransform: "lowercase",
 }));
 
-export const ConnectorModalBox = styled(Box)(({ theme }) => ({
+export const ConnectorModalBox = styled(Box)(({}) => ({
   position: "absolute",
   top: "50%",
   left: "50%",
@@ -43,7 +43,7 @@ export const Header = styled("div")({
   marginBottom: "12px",
 });
 
-export const ConnectButton = styled(Button)<ButtonProps>(({ theme }) => ({
+export const ConnectButton = styled(Button)<ButtonProps>(({}) => ({
   fontSize: "16px",
   height: "64px",
   padding: "0 20px",

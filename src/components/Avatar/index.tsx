@@ -14,13 +14,13 @@ interface IAvatar {
   width: number;
 }
 
-const AvatarImage = styled("img")(({ theme }) => ({
+const AvatarImage = styled("img")(() => ({
   borderRadius: "50%",
   cursor: "pointer",
   userSelect: "none",
 }));
 
-const AvatarBackground = styled("div")(({ theme }) => ({
+const AvatarBackground = styled("div")(() => ({
   alignItems: "center",
   borderRadius: "50%",
   cursor: "pointer",
@@ -29,7 +29,7 @@ const AvatarBackground = styled("div")(({ theme }) => ({
   userSelect: "none",
 }));
 
-export const Avatar = ({ address, children, height, image, onChange, style, width }: IAvatar) => {
+export const Avatar = ({ address, children, height, image, style, width }: IAvatar) => {
   return children ? (
     <AvatarBackground
       style={{

@@ -4,13 +4,15 @@ export interface IInitializeUserArgs {
   address: string;
   email: string;
   username: string;
-  metokenAddress: string;
-  metokenName: string;
-  metokenSymbol: string;
+  description: string;
+  metoken: {
+    address: string;
+    name: string;
+    symbol: string;
+  };
   ens?: string;
   pfp?: string;
   cover?: string;
-  description?: string;
 }
 
 export interface IUpdateUserArgs {
@@ -25,8 +27,11 @@ export interface IUpdateUserArgs {
 }
 
 export enum Role {
+  // eslint-disable-next-line
   ADMIN,
+  // eslint-disable-next-line
   USER,
+  // eslint-disable-next-line
   GUEST,
 }
 

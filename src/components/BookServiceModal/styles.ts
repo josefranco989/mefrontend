@@ -30,7 +30,7 @@ export const CostSection = styled("div")(({ theme }) => ({
   alignItems: "flex-start",
 }));
 
-export const CostLeft = styled("div")(({ theme }) => ({
+export const CostLeft = styled("div")(() => ({
   display: "flex",
   alignItems: "center",
   gap: "8px",
@@ -41,7 +41,7 @@ export const LeftTokenName = styled(Typography)<TypographyProps>(({ theme }) => 
   color: theme.palette.glass900,
 }));
 
-export const CostRight = styled("div")(({ theme }) => ({
+export const CostRight = styled("div")(() => ({
   display: "flex",
   flexDirection: "column",
   alignItems: "flex-end",
@@ -85,7 +85,7 @@ export const InterfaceSection = styled("div")(({ theme }) => ({
   borderTop: `1px solid ${theme.palette.glass300}`,
 }));
 
-export const LoadingMessageText = styled(Typography)<TypographyProps>(({ theme }) => ({}));
+export const LoadingMessageText = styled(Typography)<TypographyProps>(() => ({}));
 
 export const Caption = styled(Typography)<TypographyProps>(({ theme }) => ({
   ...theme.typography.ui_sm,
@@ -97,16 +97,10 @@ export const Caption = styled(Typography)<TypographyProps>(({ theme }) => ({
   width: "100%",
 }));
 
-export const NewWindow = styled("img")(({ theme }) => ({
+export const NewWindow = styled("img")(() => ({
   cursor: "pointer",
   height: "18px",
   margin: "2px 0px 0px 8px",
   userSelect: "none",
   width: "18px",
 }));
-
-// export const useStyles = createUseStyles((theme: MeTokensTheme) => ({
-//   loadingMessageText: {
-//     marginLeft: "12px",
-//   },
-// }));

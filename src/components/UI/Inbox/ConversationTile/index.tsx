@@ -11,6 +11,7 @@ interface ConversationTileProps {
   //FIXME: Content not present on Message
   conversation: IFormattedConversation | any;
   active: boolean;
+  // eslint-disable-next-line
   handleSelectConversation: (peerAddress: string) => void;
   orbisProfile: IOrbisProfile;
 }
@@ -18,7 +19,7 @@ interface ConversationTileProps {
 const ConversationTile = ({
   conversation,
   handleSelectConversation,
-  active,
+  // active,
   orbisProfile,
 }: ConversationTileProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);

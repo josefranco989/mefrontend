@@ -78,8 +78,8 @@ const ProfileSettings = () => {
       </ProfileDescription>
       <Separator />
       <InputContainer>
-        <PictureInput label="Aavatar" type="avatar" src={avatar} setSrc={setAvatar} />
-        <PictureInput label="Banner" type="cover" src={cover} setSrc={setCover} />
+        <PictureInput label="Aavatar" id="avatar" type="avatar" src={avatar} setSrc={setAvatar} />
+        <PictureInput label="Banner" id="cover" type="cover" src={cover} setSrc={setCover} />
         <CustomInput
           label="Username"
           placeholder="Vitalik Butin"

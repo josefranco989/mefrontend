@@ -1,10 +1,11 @@
 import { TextField, TextFieldProps, Typography, TypographyProps, styled } from "@mui/material";
 import { Breakpoints } from "styles/theme/breakpoints";
 
-export const SearchContainer = styled("div")(({ theme }) => ({
+export const SearchContainer = styled("div")(({}) => ({
   marginRight: "auto",
   position: "relative",
   width: "100%",
+
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     paddingLeft: "142px",
     width: "50%",
@@ -30,6 +31,7 @@ export const SearchMenu = styled("div")(({ theme }) => ({
   top: "53.5px",
   width: "100vw",
   zIndex: 100,
+
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     width: "100%",
   },
@@ -50,7 +52,7 @@ export const SearchResults = styled("div")(({ theme }) => ({
   },
 }));
 
-export const SearchResult = styled("div")(({ theme }) => ({
+export const SearchResult = styled("div")(({}) => ({
   alignItems: "center",
   cursor: "pointer",
   display: "flex",
@@ -59,14 +61,14 @@ export const SearchResult = styled("div")(({ theme }) => ({
   width: "100%",
 }));
 
-export const ResultLeft = styled("div")(({ theme }) => ({
+export const ResultLeft = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   gap: "8px",
   width: "30%",
 }));
 
-export const TvlContainer = styled("div")(({ theme }) => ({
+export const TvlContainer = styled("div")(({}) => ({
   display: "flex",
   gap: "4px",
 }));

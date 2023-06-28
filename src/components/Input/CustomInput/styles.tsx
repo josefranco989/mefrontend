@@ -1,18 +1,18 @@
 import { styled } from "@mui/material";
 
-export const Container = styled("div")(({ theme }) => ({
+export const Container = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
 }));
 
-export const LabelContainer = styled("div")(({ theme }) => ({
+export const LabelContainer = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   justifyContent: "space-between",
   marginBottom: "8px",
 }));
 
-export const LabelInnerContainer = styled("div")(({ theme }) => ({
+export const LabelInnerContainer = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   gap: "8px",

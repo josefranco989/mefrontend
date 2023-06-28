@@ -4,13 +4,10 @@ import { useAuth } from "contexts/Auth";
 import { useWallet } from "hooks/useWallet";
 import { formatCurrency, parseCurrencyAsBigNumber } from "utilities/helpers";
 import { ADDRESS_ZERO } from "web3/constants";
-import { calculateAssetsReturned, calculateMeTokensMinted } from "utilities/helpers";
 import { IServiceRowProps } from "./types";
 import caret from "@public/images/icons/caret.svg";
 import * as Styled from "./styles";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
-
-const { REACT_APP_DIAMOND_CONTRACT: DIAMOND_CONTRACT } = process.env;
 
 export const ServiceRow: FC<IServiceRowProps> = ({
   service,
@@ -41,6 +38,7 @@ export const ServiceRow: FC<IServiceRowProps> = ({
       const formattedCurrency = formatCurrency(res.toString(), token);
       setCollateralAmount(formattedCurrency);
     })();
+    // eslint-disable-next-line
   }, [metoken, provider, cost, token, address]);
 
   return (

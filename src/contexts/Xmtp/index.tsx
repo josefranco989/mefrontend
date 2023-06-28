@@ -26,10 +26,13 @@ export type XmtpContextType = {
   conversations: Conversation[];
   loadingConversations: boolean;
   // FIXME: Fix Types
+  // eslint-disable-next-line
   initXmtp: (passedWallet: any) => Promise<void>;
+  // eslint-disable-next-line
   getMessages: (peerAddress: string) => Message[];
   dispatchMessages?: Dispatch<MessageStoreEvent>;
   // FIXME: Fix Types
+  // eslint-disable-next-line
   connectXmtp: (wallet: any) => void;
   disconnectXmtp: () => void;
 };

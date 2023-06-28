@@ -1,16 +1,9 @@
-import { Typography, useMediaQuery } from "@mui/material";
-import { Message as TMessage } from "@xmtp/xmtp-js";
-import { Breakpoints } from "styles/theme/breakpoints";
-import * as Styled from "./styles";
-import Avatar from "components/Avatar";
-import { parseIpfsImage } from "utilities/helpers";
-import { useRouter } from "next/router";
-import { ProfileLocation } from "Locations";
-import Button from "components/Button";
-import { useWallet } from "hooks/useWallet";
 import moment from "moment";
-import { theme } from "styles/theme";
 import Linkify from "linkify-react";
+import { Typography } from "@mui/material";
+import { useWallet } from "hooks/useWallet";
+import { theme } from "styles/theme";
+import * as Styled from "./styles";
 
 type MessageProps = {
   message: any;
@@ -49,7 +42,7 @@ const Message = ({ message, dateHasChanged }: MessageProps) => {
 
         {you && (
           <Styled.Received>
-            <img src="/images/inbox/received.svg" />
+            <img src="/images/inbox/received.svg" alt="received" />
           </Styled.Received>
         )}
       </Styled.Wrapper>

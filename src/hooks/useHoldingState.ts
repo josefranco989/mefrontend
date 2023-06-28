@@ -4,7 +4,6 @@ import { fillMissingCandles } from "components/UI/Profile/ChartsSection/TvlChart
 import { getHoldingState } from "graphql/getHoldingState";
 import { ProfileLocation } from "Locations";
 import { useCallback, useEffect, useState } from "react";
-import { handleGetProfile, SelfIdProfile } from "utils/selfId";
 import {
   calculatePercentageChange,
   formatNumber,
@@ -12,7 +11,7 @@ import {
 } from "utilities/helpers";
 import { MILLISECONDS_WEEK } from "utilities/constants";
 import { getResolvedAddress } from "web3/helpers";
-import { FormattedHoldingState, MeToken, MeToken2 } from "web3/types";
+import { FormattedHoldingState, MeToken2 } from "web3/types";
 import { useRouter } from "next/router";
 import { IOrbisProfile } from "utilities/types";
 import { IMetokenDetails } from "utilities/types/metoken";

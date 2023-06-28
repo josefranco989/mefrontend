@@ -11,7 +11,9 @@ export const OrbisContext = createContext<IOrbisContext>({
   connect: async () => undefined,
   disconnect: async () => undefined,
   updateOrbisPorifle: async () => false,
+  // eslint-disable-next-line
   onFollow: async (did: string) => false,
+  // eslint-disable-next-line
   onUnfollow: async (did: string) => false,
   profile: undefined,
   errors: {},

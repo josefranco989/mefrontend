@@ -2,8 +2,11 @@ import { IMetokenConfig } from "./metoken";
 import { IService } from "./orbis";
 
 export enum IRole {
+  // eslint-disable-next-line
   ADMIN = "ADMIN",
+  // eslint-disable-next-line
   USER = "USER",
+  // eslint-disable-next-line
   GUEST = "GUEST",
 }
 

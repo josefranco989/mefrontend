@@ -1,14 +1,13 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
-export const InputContainer = styled("div")(({ theme }) => ({
+export const InputContainer = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   marginTop: "24px",
   gap: "16px",
 }));
 
-export const ButtonWrapper = styled("div")(({ theme }) => ({
+export const ButtonWrapper = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "flex-end",
 

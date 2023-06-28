@@ -10,6 +10,7 @@ export const Redirect: React.FC<RedirectProps> = ({ to }) => {
 
   useEffect(() => {
     router.push(to);
+    // eslint-disable-next-line
   }, []);
 
   // TODO Decide if we want to render a loader here.

@@ -12,20 +12,20 @@ export const Header = styled("div")(({ theme }) => ({
   },
 }));
 
-export const HeaderLeft = styled("div")(({ theme }) => ({
+export const HeaderLeft = styled("div")(({}) => ({
   alingItems: "center",
   display: "flex",
   gap: "8px",
 }));
 
-export const Caret = styled("img")(({ theme }) => ({
+export const Caret = styled("img")(({}) => ({
   cursor: "pointer",
   marginRight: "17px",
   "-webkit-transform": "scaleX(-1)",
   transform: "scaleX(-1)",
 }));
 
-export const AvatarWrapper = styled("button")(({ theme }) => ({
+export const AvatarWrapper = styled("button")(({}) => ({
   borderRadius: "50%",
   display: "flex",
   justifyContent: "center",
@@ -37,13 +37,13 @@ export const AvatarWrapper = styled("button")(({ theme }) => ({
   outline: "none",
 }));
 
-export const NameAndSymbol = styled("div")(({ theme }) => ({
+export const NameAndSymbol = styled("div")(({}) => ({
   alignSelf: "center",
   display: "flex",
   flexDirection: "column",
 }));
 
-export const HeaderRight = styled("div")(({ theme }) => ({
+export const HeaderRight = styled("div")(({}) => ({
   display: "flex",
   gap: "8px",
 }));

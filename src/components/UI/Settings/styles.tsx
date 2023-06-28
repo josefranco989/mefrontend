@@ -1,7 +1,7 @@
 import { styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 
-export const Content = styled("div")(({ theme }) => ({
+export const Content = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
 }));
@@ -14,7 +14,7 @@ export const Heading = styled("div")(({ theme }) => ({
   marginBottom: "16px",
 }));
 
-export const ComponentSection = styled("div")(({ theme }) => ({
+export const ComponentSection = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
@@ -22,6 +22,6 @@ export const ComponentSection = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ComponentWrapper = styled("div")(({ theme }) => ({
+export const ComponentWrapper = styled("div")(({}) => ({
   width: "min(437px, 100%)",
 }));

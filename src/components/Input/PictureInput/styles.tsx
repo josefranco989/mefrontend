@@ -1,14 +1,13 @@
 import { styled } from "@mui/material";
-import { breakpoints } from "styles/theme";
 
-export const LabelContainer = styled("div")(({ theme }) => ({
+export const LabelContainer = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   justifyContent: "space-between",
   marginBottom: "8px",
 }));
 
-export const LabelInnerContainer = styled("div")(({ theme }) => ({
+export const LabelInnerContainer = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   gap: "8px",
@@ -22,7 +21,7 @@ export const Label = styled("label")(({ theme }) => ({
   gap: "8px",
 }));
 
-export const AvatarContainer = styled("div")(({ theme }) => ({
+export const AvatarContainer = styled("div")(({}) => ({
   width: "100px",
   height: "100px",
   background: "#F8FAFC",
@@ -48,16 +47,16 @@ export const AvatarContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export const Avatar = styled("img")(({ theme }) => ({}));
+export const Avatar = styled("img")(({}) => ({}));
 
-export const Banner = styled("img")(({ theme }) => ({}));
+export const Banner = styled("img")(({}) => ({}));
 
-export const Upload = styled("img")(({ theme }) => ({
+export const Upload = styled("img")(({}) => ({
   background: "rgba(255, 255, 255, 0.7)",
   borderRadius: "50%",
 }));
 
-export const BannerContainer = styled("div")(({ theme }) => ({
+export const BannerContainer = styled("div")(({}) => ({
   width: "100%",
   height: "104px",
   background: "#F8FAFC",

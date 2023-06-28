@@ -1,4 +1,4 @@
-import { formatAddress, getShortenedAddress } from "utilities/helpers";
+import { formatAddress } from "utilities/helpers";
 import { ProfileItems, SocialContainer, SocialIcon } from "./styles";
 
 type ProfileSocialDetailsProps = {
@@ -17,7 +17,6 @@ const ProfileSocialDetails = ({ ensName, id }: ProfileSocialDetailsProps) => {
       >
         <SocialIcon src="/images/profile/ethereum.svg" />
         <div>{id.includes(".eth") ? id : formatAddress(id, ensName)}</div>
-        {/* <div>{getShortenedAddress(id, 4)}</div> */}
       </SocialContainer>
     </ProfileItems>
   );

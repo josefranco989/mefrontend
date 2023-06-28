@@ -1,7 +1,7 @@
 import { styled } from "@mui/material/styles";
 import { breakpoints } from "styles/theme";
 
-export const ProfilePageContainer = styled("div")(({ theme }) => ({
+export const ProfilePageContainer = styled("div")(({}) => ({
   alignItems: "flex-start",
   display: "flex",
   flexDirection: "column",
@@ -13,7 +13,7 @@ export const ProfilePageContainer = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ProfilePageContainerLeft = styled("div")(({ theme }) => ({
+export const ProfilePageContainerLeft = styled("div")(({}) => ({
   width: "100%",
   [`@media (min-width: ${breakpoints.sm}px)`]: {
     width: "95%",
@@ -23,7 +23,7 @@ export const ProfilePageContainerLeft = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ProfilePageContainerRight = styled("div")(({ theme }) => ({
+export const ProfilePageContainerRight = styled("div")(({}) => ({
   display: "none",
   [`@media (min-width: ${breakpoints.sm}px)`]: {
     display: "initial",
@@ -32,7 +32,7 @@ export const ProfilePageContainerRight = styled("div")(({ theme }) => ({
   },
 }));
 
-export const ProfilePageTokenSwapContainer = styled("div")(({ theme }) => ({
+export const ProfilePageTokenSwapContainer = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column-reverse",
   gap: "40px",
@@ -53,14 +53,14 @@ export const Divider = styled("div")(({ theme }) => ({
   height: "1px",
 }));
 
-export const ChartSection = styled("div")(({ theme }) => ({
+export const ChartSection = styled("div")(({}) => ({
   paddingInline: "16px",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
     paddingInline: "0px",
   },
 }));
 
-export const ProfileItems = styled("div")(({ theme }) => ({
+export const ProfileItems = styled("div")(({}) => ({
   alignItems: "center",
   display: "flex",
   gap: "32px",
@@ -74,7 +74,6 @@ export const SocialContainer = styled("a")(({ theme }) => ({
   gap: "8px",
 }));
 
-export const SocialIcon = styled("img")(({ theme }) => ({
+export const SocialIcon = styled("img")(({}) => ({
   cursor: "pointer",
-  // width: '24px',
 }));

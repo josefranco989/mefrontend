@@ -1,10 +1,9 @@
 import { Typography, useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { styled } from "@mui/material/styles";
-import { keyframes } from "@mui/system";
 import Skeleton, { SkeletonProps } from "@mui/material/Skeleton";
 
-const Container = styled("div")(({ theme }) => ({
+const Container = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   gap: "24px",
@@ -15,17 +14,17 @@ const Container = styled("div")(({ theme }) => ({
   },
 }));
 
-const LeftColumn = styled("div")(({ theme }) => ({
+const LeftColumn = styled("div")(({}) => ({
   width: "100%",
 }));
 
-const ProfileHeader = styled(Skeleton)<SkeletonProps>(({ theme }) => ({
+const ProfileHeader = styled(Skeleton)<SkeletonProps>(({}) => ({
   borderRadius: "12px",
   height: "460px",
   width: "100%",
 }));
 
-const TokenSwap = styled(Skeleton)<SkeletonProps>(({ theme }) => ({
+const TokenSwap = styled(Skeleton)<SkeletonProps>(({}) => ({
   borderRadius: "12px",
   height: "373px",
   marginTop: "0px",
@@ -43,12 +42,12 @@ const Divider = styled(Skeleton)<SkeletonProps>(({ theme }) => ({
   marginBlock: "40px",
 }));
 
-const Chart = styled(Skeleton)<SkeletonProps>(({ theme }) => ({
+const Chart = styled(Skeleton)<SkeletonProps>(({}) => ({
   borderRadius: "12px",
   height: "290px",
 }));
 
-const TableHeader = styled(Skeleton)<SkeletonProps>(({ theme }) => ({
+const TableHeader = styled(Skeleton)<SkeletonProps>(({}) => ({
   borderRadius: "12px",
   height: "56px",
   marginBottom: "24px",

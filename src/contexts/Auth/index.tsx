@@ -1,29 +1,35 @@
+import { FC, ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { getTypedData, login } from "api/auth";
 import { TokenService } from "api/token";
 import {
   getProfile,
   updateProfile as updateProfileApi,
   updateSettings as updateSettingsApi,
+  initializeProfile as initializeProfileApi,
 } from "api/users";
-import { ISettings, IUpdateSettingsArgs } from "api/users/types";
+import { IInitializeUserArgs, ISettings, IUpdateSettingsArgs } from "api/users/types";
 import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
 import { useXmtp } from "contexts/Xmtp";
 import { useWallet } from "hooks/useWallet";
-import { FC, ReactNode, createContext, useContext, useEffect, useState } from "react";
 import { clearLocalStorage, getOrbisData } from "utilities/helpers";
 import { IOrbisProfile, IPublicProfile, IRole } from "utilities/types";
 import { Connector } from "wagmi";
 
 interface IAuthContext {
+  // eslint-disable-next-line
   connectWallet: (connector: Connector, chainId: number) => Promise<void>;
   disconnectWallet: () => Promise<void>;
+  // eslint-disable-next-line
   updateProfile: (newProfile: Partial<IOrbisProfile>) => Promise<void>;
+  // eslint-disable-next-line
+  initializeProfile: (newProfile: IInitializeUserArgs) => Promise<void>;
+  // eslint-disable-next-line
   updateSettings: (payload: IUpdateSettingsArgs) => Promise<boolean>;
   publicProfile: IPublicProfile | undefined;
   orbisProfile: IOrbisProfile | undefined;
   loading: boolean;
-  isAdmin: boolean;
+  role: IRole;
   isConnected: boolean;
   hasMigrated: boolean;
   followers: IOrbisFollowers[] | undefined;
@@ -33,17 +39,22 @@ interface IAuthContext {
 }
 
 export const AuthContext = createContext<IAuthContext>({
+  // eslint-disable-next-line
   connectWallet: async (connector: Connector) => {},
   disconnectWallet: async () => {},
+  // eslint-disable-next-line
   updateProfile: async (newProfile: Partial<IOrbisProfile>) => {},
+  // eslint-disable-next-line
+  initializeProfile: async (newProfile: IInitializeUserArgs) => {},
+  // eslint-disable-next-line
   updateSettings: async (payload: IUpdateSettingsArgs) => {
     return false;
   },
+  role: IRole.GUEST,
   publicProfile: undefined,
   orbisProfile: undefined,
   loading: false,
   isConnected: false,
-  isAdmin: false,
   hasMigrated: false,
   followers: undefined,
   followings: undefined,
@@ -74,7 +85,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [followings, setFollowings] = useState<IOrbisFollowing[]>([]);
   const [hasMigrated, setHasMigrated] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [role, setRole] = useState<IRole>(IRole.GUEST);
   // FIXME: Experimental
   const [unreadMessages, setUnreadMessages] = useState(0);
   const { connectXmtp, initXmtp, conversations } = useXmtp();
@@ -97,7 +108,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       const signature = await signTypedDataAsync(typedData);
       const loginResponse = await login(address.toLowerCase(), signature);
       const { user, tokens } = loginResponse;
-      setIsAdmin(user.role === IRole.ADMIN);
+      setRole(user.role);
       TokenService.setLocalAccessToken(tokens.accessToken);
       TokenService.setLocalRefreshToken(tokens.refreshToken);
       setPublicProfile(user.publicProfile);
@@ -176,6 +187,49 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     });
   };
 
+  const initializeProfile = async (newProfile: IInitializeUserArgs) => {
+    if (!signer) return;
+    if (!orbisConnected) {
+      await connect(signer);
+      return;
+    }
+    if (!orbisConnected || !publicProfile) return;
+    const data: IOrbisProfile = {
+      address: newProfile.address,
+      ens: newProfile.ens || "",
+      username: newProfile.username,
+      description: newProfile.description,
+      pfp: newProfile.pfp || "",
+      cover: newProfile.cover || "",
+      services: [],
+      metoken: {
+        address: newProfile.metoken?.address || "",
+        name: newProfile.metoken?.name || "",
+        symbol: newProfile.metoken?.symbol || "",
+      },
+    };
+    await updateOrbisPorifle(data);
+    await initializeProfileApi(newProfile);
+    setOrbisProfile(data);
+    setPublicProfile({
+      ...publicProfile,
+      id: publicProfile.id || "",
+      userId: publicProfile.userId || "",
+      address: newProfile.address,
+      ens: newProfile.ens || "",
+      username: newProfile.username,
+      description: newProfile.description,
+      pfp: newProfile.pfp || "",
+      cover: newProfile.cover || "",
+      services: [],
+      metoken: {
+        address: newProfile.metoken.address,
+        name: newProfile.metoken.name,
+        symbol: newProfile.metoken.symbol,
+      },
+    });
+  };
+
   const updateSettings = async (payload: IUpdateSettingsArgs) => {
     try {
       const updatedSettings = await updateSettingsApi(payload);
@@ -193,7 +247,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       setLoading(true);
       try {
         const user = await getProfile();
-        setIsAdmin(user.role === IRole.ADMIN);
+        setRole(user.role);
         setPublicProfile(user.publicProfile);
         const { hasMigrated: _hasMigrated } = user.attributes;
         const data = await getOrbisData(address);
@@ -211,6 +265,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         setLoading(false);
       }
     })();
+    // eslint-disable-next-line
   }, [walletConencted, address]);
 
   return (
@@ -219,11 +274,12 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         connectWallet,
         disconnectWallet,
         updateProfile,
+        initializeProfile,
         orbisProfile,
         updateSettings,
         publicProfile,
         isConnected,
-        isAdmin,
+        role,
         loading,
         hasMigrated,
         followers,
