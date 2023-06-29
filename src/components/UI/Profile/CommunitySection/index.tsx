@@ -1,5 +1,5 @@
 import { FC, useEffect, useMemo, useState } from "react";
-import { Box, CircularProgress, useMediaQuery } from "@mui/material";
+import { Box, CircularProgress, Divider, useMediaQuery } from "@mui/material";
 import { useInView } from "react-intersection-observer";
 import Table from "components/Table";
 import theme from "styles/theme/theme";
@@ -91,6 +91,7 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
       <Styled.CommunityHeadingWrapper>
         <Styled.CommunityHeading variant="ui_text3">Community</Styled.CommunityHeading>
       </Styled.CommunityHeadingWrapper>
+      <Divider style={{ marginBlock: "52px 40px" }} />
       <ShouldRender condition={sm}>
         <Styled.TableOptionsSection>
           <Styled.TableOptions>

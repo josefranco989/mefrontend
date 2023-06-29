@@ -1,6 +1,6 @@
 import { Dispatch, FC, SetStateAction, useState } from "react";
 import { TIMEFRAMES } from "../CommunitySection/data";
-import LineChartComponent from "./PriceDiscoveryChart";
+// import LineChartComponent from "./PriceDiscoveryChart";
 import { ILineChartData } from "./types";
 import { transformPriceDiscoverData } from "./utils";
 import theme from "styles/theme/theme";
@@ -9,6 +9,10 @@ import * as Styled from "./styles";
 import dynamic from "next/dynamic";
 
 const StepLineChart = dynamic(() => import("./TvlChart/index"), {
+  ssr: false,
+});
+
+const LineChartComponent = dynamic(() => import("./PriceDiscoveryChart/index"), {
   ssr: false,
 });
 
@@ -73,7 +77,7 @@ export const ChartComponent: FC<ChartSectionProps> = ({
         <StepLineChart
           firstLoadData={data.candles}
           metoken={metoken}
-          height={250}
+          height={300}
           xKey="date"
           yKey="tvl"
           setTimeframe={setTimeframe}
@@ -99,7 +103,7 @@ export const ChartComponent: FC<ChartSectionProps> = ({
         <LineChartComponent
           data={chartData}
           currentValues={currentValues}
-          height={250}
+          height={300}
           loading={fetchingTokenHistory}
           setTimeframe={setTimeframe}
           timeframe={timeframe}
