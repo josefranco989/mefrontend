@@ -195,12 +195,18 @@ const ServicesComponent = ({
                     </div>
                   </Styled.ServicePriceColumn>
                   <Styled.ServiceButtonColumn>
-                    <Button
-                      style={{ borderRadius: "100px" }}
-                      onClick={() => handleOpenNewXmtpMessage()}
-                    >
-                      Select
-                    </Button>
+                    {isConnected ? (
+                      <Button
+                        style={{ borderRadius: "100px" }}
+                        onClick={() => handleOpenNewXmtpMessage()}
+                      >
+                        Select
+                      </Button>
+                    ) : (
+                      <Button style={{ borderRadius: "100px" }} disabled>
+                        Select
+                      </Button>
+                    )}
                   </Styled.ServiceButtonColumn>
                 </Styled.EachServiceContainer>
 
@@ -226,12 +232,18 @@ const ServicesComponent = ({
                     </div>
                   </Styled.ServicePriceColumn>
                   <Styled.ServiceButtonColumn>
-                    <Button
-                      style={{ borderRadius: "100px" }}
-                      onClick={() => setFundsModalStatus("Open")}
-                    >
-                      Select
-                    </Button>
+                    {isConnected ? (
+                      <Button
+                        style={{ borderRadius: "100px" }}
+                        onClick={() => setFundsModalStatus("Open")}
+                      >
+                        Select
+                      </Button>
+                    ) : (
+                      <Button style={{ borderRadius: "100px" }} disabled>
+                        Select
+                      </Button>
+                    )}
                   </Styled.ServiceButtonColumn>
                 </Styled.EachServiceContainer>
               </>
@@ -240,38 +252,41 @@ const ServicesComponent = ({
         )}
         {selectedService === 1 && (
           <>
-            {renderServices &&
-              metoken &&
-              orbisProfile?.services?.map((service, index) => {
-                return (
-                  <ServiceRow
-                    key={index}
-                    service={service}
-                    ownProfile={ownProfile}
-                    profile={orbisProfile}
-                    metoken={metoken}
-                    balances={balances}
-                  />
-                );
-              })}
-            {!renderServices && isOwner ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <Styled.ServiceDescription>
-                  You have not added any services yet
-                </Styled.ServiceDescription>
-                <div>
-                  <Button variant="secondary" size="small" rounded onClick={onAddUtility}>
-                    Add utility
-                  </Button>
+            <Styled.ServicesUtilitiesWrapper>
+              {renderServices &&
+                metoken &&
+                orbisProfile?.services?.map((service, index) => {
+                  return (
+                    <ServiceRow
+                      key={index}
+                      service={service}
+                      ownProfile={ownProfile}
+                      profile={orbisProfile}
+                      metoken={metoken}
+                      balances={balances}
+                    />
+                  );
+                })}
+              {!renderServices && isOwner && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <Styled.ServiceDescription>
+                    You have not added any services yet
+                  </Styled.ServiceDescription>
+                  <div>
+                    <Button variant="secondary" size="small" rounded onClick={onAddUtility}>
+                      Add utility
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <ServiceDescription>
-                  {orbisProfile?.username} has not added any utilities yet
-                </ServiceDescription>
-              </div>
-            )}
+              )}
+              {!renderServices && !isOwner && (
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <ServiceDescription>
+                    {orbisProfile?.username} has not added any utilities yet
+                  </ServiceDescription>
+                </div>
+              )}
+            </Styled.ServicesUtilitiesWrapper>
           </>
         )}
       </ServicesWrapper>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { BigNumber, utils } from "ethers";
-import { Box, IconButton, Tooltip, Typography, useMediaQuery } from "@mui/material";
+import { IconButton, Tooltip, Typography, useMediaQuery } from "@mui/material";
 import { CloseOutlined, InfoOutlined } from "@mui/icons-material";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
 import { useDebounce } from "hooks/useDebounce";
@@ -144,8 +144,27 @@ export function SendFundsModal({
         width: sm ? "512px" : "100vw",
       }}
     >
-      <Styled.Header>
-        <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+      <Styled.HeaderSection>
+        <Styled.HeaderInfo>
+          <Styled.InfoHeading>
+            {`Send ${tokenSymbol} to ${ownerName || getShortenedAddress(ownerAddress || "")}`}
+          </Styled.InfoHeading>
+          <div>
+            <Typography
+              variant="p_sm"
+              color={theme.palette.glass400}
+              style={{ marginInline: "auto" }}
+            >
+              {`Do you need to pay 
+            ${ownerName || getShortenedAddress(ownerAddress || "")} 
+            for some goods or services?`}
+              <br />
+              {`Pay them in their meToken!`}
+            </Typography>
+          </div>
+        </Styled.HeaderInfo>
+
+        {/* <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
           <Typography
             variant="ui_text5"
             color={theme.palette.glass900}
@@ -158,16 +177,16 @@ export function SendFundsModal({
             color={theme.palette.glass400}
             style={{ marginInline: "auto" }}
           >
-            {`Do you need to pay ${
-              ownerName || getShortenedAddress(ownerAddress || "")
-            } for some goods or services? Pay
-            them in their meToken!`}
+            {`Do you need to pay ${ownerName || getShortenedAddress(ownerAddress || "")
+              } for some goods or services?`}
+            <br />
+            {`Pay them in their meToken!`}
           </Typography>
-        </Box>
+        </Box> */}
         <IconButton onClick={onClose}>
           <CloseOutlined />
         </IconButton>
-      </Styled.Header>
+      </Styled.HeaderSection>
       <Styled.Body>
         <Styled.Divider style={{ marginBottom: "24px" }} />
         {success ? (
