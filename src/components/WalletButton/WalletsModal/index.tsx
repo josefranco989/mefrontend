@@ -10,6 +10,8 @@ interface WalletsModalProps {
   onClose: () => void;
 }
 
+const chainId = Number(process.env.NEXT_PUBLIC_CHAIN_ID) || 5;
+
 export const WalletsModal: FC<WalletsModalProps> = ({ open, onClose: handleClose }) => {
   const [triedConnectorId, setTriedConnectorId] = useState("");
 
@@ -22,7 +24,7 @@ export const WalletsModal: FC<WalletsModalProps> = ({ open, onClose: handleClose
         handleClose();
       }
       setTriedConnectorId(connector.id);
-      await connectWallet(connector, 5);
+      await connectWallet(connector, chainId);
       handleClose();
     } catch (error: any) {
       console.log(error.message);

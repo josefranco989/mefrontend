@@ -25,25 +25,26 @@ export interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
 }
 
-const environment = process.env.NEXT_PUBLIC_ENV || "dev";
+const isDev = process.env.ENV === "dev";
 
-const { provider } = configureChains(
-  [environment === "dev" ? goerli : mainnet],
-  [infuraProvider({ apiKey: "97968db1255146b1abfad5caed5224fc" || "" })],
-);
+const chainss = [isDev ? goerli : mainnet];
+
+const { provider } = configureChains(chainss, [
+  infuraProvider({ apiKey: "97968db1255146b1abfad5caed5224fc" || "" }),
+]);
 
 const client = createClient({
   autoConnect: true,
   connectors: [
     new WalletConnectConnector({
-      chains: [environment === "dev" ? goerli : mainnet],
+      chains: chainss,
       options: {
         projectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_ID || "",
         showQrModal: true,
       },
     }),
     new MetaMaskConnector({
-      chains: [environment === "dev" ? goerli : mainnet],
+      chains: chainss,
       options: {
         UNSTABLE_shimOnConnectSelectAccount: true,
       },

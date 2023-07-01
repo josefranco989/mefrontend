@@ -8,8 +8,8 @@ import { parseIpfsImage } from "utilities/helpers/web3";
 import { useAuth } from "contexts/Auth";
 import makeBlockie from "ethereum-blockies-base64";
 import { ADDRESS_ZERO } from "web3/constants";
-import * as Styled from "./styled";
 import theme from "styles/theme/theme";
+import * as Styled from "./styled";
 
 const chainId = Number(process.env.NEXT_PUBLIC_CHAIN_ID) || 5;
 

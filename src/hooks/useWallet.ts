@@ -10,6 +10,8 @@ import {
   useSignTypedData,
 } from "wagmi";
 
+const chainId = Number(process.env.NEXT_PUBLIC_CHAIN_ID) || 5;
+
 export const useWallet = () => {
   const { connect, connectors, error, isLoading: connecting, connectAsync } = useConnect();
   const { disconnect, disconnectAsync } = useDisconnect();
@@ -22,9 +24,9 @@ export const useWallet = () => {
   const { data: ensAvatar } = useEnsAvatar({ address });
   const { data: ensName } = useEnsName({
     address,
-    chainId: 5,
+    chainId: chainId,
   });
-  const { data: signer } = useSigner({ chainId: 5 });
+  const { data: signer } = useSigner({ chainId: chainId });
   const {
     signMessage,
     data: signature,
@@ -35,7 +37,7 @@ export const useWallet = () => {
   const { signTypedDataAsync } = useSignTypedData();
 
   const provider = useProvider({
-    chainId: 5,
+    chainId: chainId,
   });
 
   return {

@@ -104,6 +104,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         // logout();
         // return EMPTY_LOGIN_RESPONSE;
       }
+      // Make sure backend sends correct chain id
       const typedData = await getTypedData(address);
       const signature = await signTypedDataAsync(typedData);
       const loginResponse = await login(address.toLowerCase(), signature);
