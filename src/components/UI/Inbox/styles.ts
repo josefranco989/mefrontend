@@ -3,7 +3,7 @@ import { Breakpoints } from "styles/theme/breakpoints";
 
 export const XmtpInboxContainer = styled("div")(({}) => ({
   width: "100%",
-  height: "calc(100vh - 160px)",
+  height: "calc(100vh - 220px)",
   display: "grid",
   alignItems: "start",
   gridTemplateColumns: "1fr",
@@ -17,7 +17,7 @@ export const XmtpInboxContainer = styled("div")(({}) => ({
 export const ConversationListSection = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
-  height: "calc(100vh - 80px - 80px)",
+  height: "calc(100vh - 220px)",
   width: "100vw",
   padding: "10px",
   [`@media(min-width: calc(${Breakpoints.sm}px))`]: {
@@ -77,7 +77,7 @@ export const TextButton = styled("button", {
 
 export const ChatSectionOuter = styled("div")(({}) => ({
   width: "100%",
-  height: "calc(100vh - 80px - 80px)",
+  height: "calc(100vh - 220px)",
   paddingBottom: "20px",
 }));
 

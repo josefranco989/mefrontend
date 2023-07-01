@@ -468,23 +468,23 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
             </Typography>
           </Styled.Stat>
 
-          <ShouldRender condition={!isOwner}>
-            <Styled.Stat>
-              <Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass400}>
-                  Your {metoken.symbol} spend value
-                </Typography>
-                <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                  <IconButton sx={{ p: "0", ml: "6px" }}>
-                    <InfoOutlined fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              </Styled.StatLeft>
-              <Typography variant="ui_sm" color={theme.palette.glass900}>
-                ${spendableHoldings}
+          <Styled.Stat>
+            <Styled.StatLeft>
+              <Typography variant="ui_sm" color={theme.palette.glass400}>
+                Your {metoken.symbol} claim value
               </Typography>
-            </Styled.Stat>
+              <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                <IconButton sx={{ p: "0", ml: "6px" }}>
+                  <InfoOutlined fontSize="small" />
+                </IconButton>
+              </Tooltip>
+            </Styled.StatLeft>
+            <Typography variant="ui_sm" color={theme.palette.glass900}>
+              ${spendableHoldings}
+            </Typography>
+          </Styled.Stat>
 
+          <ShouldRender condition={!isOwner}>
             <Styled.Stat>
               <Styled.StatLeft>
                 <Typography variant="ui_sm" color={theme.palette.glass400}>
