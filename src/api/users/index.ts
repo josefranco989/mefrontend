@@ -3,7 +3,7 @@ import { IListUser, IUser } from "utilities/types/auth";
 import { IPFSFile } from "utilities/types/web3";
 import { IInitializeUserArgs, ISettings, IUpdateSettingsArgs, IUpdateUserArgs } from "./types";
 import { IOrbisProfile } from "utilities/types";
-import axios from "axios";
+// import axios from "axios";
 
 export const fetchUsers = async (first: number, skip: number) => {
   const response = await axiosClient.get<IListUser[]>(`/user/list?first=${first}&skip=${skip}`);
@@ -12,10 +12,10 @@ export const fetchUsers = async (first: number, skip: number) => {
 
 export const getUsers = async (users: string[]) => {
   const usersString = users.join(",");
-  // const response = await axiosClient.get(`users/?users=${usersString}`);
-  const response = await axios.get(
-    `https://metokens-v2-server-dev.herokuapp.com/users/?users=${usersString}`,
-  );
+  const response = await axiosClient.get(`users/?users=${usersString}`);
+  // const response = await axios.get(
+  //   `https://metokens-v2-server-dev.herokuapp.com/users/?users=${usersString}`,
+  // );
   return response.data;
 };
 
