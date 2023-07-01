@@ -11,9 +11,11 @@ import { INavItem } from "utilities/types";
 import * as Styled from "./styles";
 
 const MenuItems = ({ showBanner }: { showBanner: boolean }) => {
-  const { orbisProfile, isConnected } = useAuth();
-  const metoken = orbisProfile?.metoken;
-  const address = orbisProfile?.address;
+  const { orbisProfile, isConnected, publicProfile } = useAuth();
+
+  // Fetch from publicProfile for users who have not migrated
+  const metoken = orbisProfile?.metoken || publicProfile?.metoken;
+  const address = orbisProfile?.address || publicProfile?.address;
 
   const router = useRouter();
 

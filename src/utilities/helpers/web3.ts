@@ -3,6 +3,7 @@ import { IPFS_GATEWAY } from "utilities/constants/web3";
 import { RPC_URLS } from "web3/constants";
 
 const DIAMOND_CONTRACT = process.env.NEXT_PUBLIC_DIAMOND_CONTRACT;
+const chainId = Number(process.env.NEXT_PUBLIC_CHAIN_ID) || 5;
 
 export const parseIpfsImage = (src: string): string => {
   if (!src) return "";
@@ -19,7 +20,7 @@ export const calculateMeTokensMinted = async (
   amountDeposited: BigNumber,
 ): Promise<BigNumber> => {
   if (!meTokenAddress || !DIAMOND_CONTRACT) return BigNumber.from("0");
-  const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
+  const provider = new providers.JsonRpcProvider(RPC_URLS[chainId]);
   const abi = new utils.Interface([
     "function calculateMeTokensMinted(address, uint256) external view returns (uint256)",
     "function getOwnerMeToken(address) external view returns(address)",
@@ -36,7 +37,7 @@ export const calculateAssetsReturned = async (
 ): Promise<BigNumber> => {
   if (!(DIAMOND_CONTRACT && meTokenAddress && senderAddress)) return BigNumber.from("0");
   if (!meTokenAddress || !DIAMOND_CONTRACT) return BigNumber.from("0");
-  const provider = new providers.JsonRpcProvider(RPC_URLS[5]);
+  const provider = new providers.JsonRpcProvider(RPC_URLS[chainId]);
   const abi = new utils.Interface([
     "function calculateAssetsReturned(address, uint256, address) external view returns (uint256)",
     "function getOwnerMeToken(address) external view returns(address)",
