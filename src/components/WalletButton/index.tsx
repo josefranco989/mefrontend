@@ -11,6 +11,8 @@ import { ADDRESS_ZERO } from "web3/constants";
 import * as Styled from "./styled";
 import theme from "styles/theme/theme";
 
+const chainId = Number(process.env.NEXT_PUBLIC_CHAIN_ID) || 5;
+
 export function WalletConnectButton({ text, style }: { text?: string; style?: any }) {
   const [open, setOpen] = useState(false);
   const [buttonText, setButtonText] = useState("Connecting...");
@@ -65,7 +67,7 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
         handleClose();
       }
       setTriedConnectorId(connector.id);
-      await connectWallet(connector, 5);
+      await connectWallet(connector, chainId);
       handleClose();
     } catch (error: any) {
       console.log(error.message);
