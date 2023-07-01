@@ -6,7 +6,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { CacheProvider, EmotionCache } from "@emotion/react";
 import theme from "../styles/theme/theme";
 import createEmotionCache from "../utils/createEmotionCache";
-import { WagmiConfig, configureChains, createClient, goerli } from "wagmi";
+import { WagmiConfig, configureChains, createClient, goerli, mainnet } from "wagmi";
 import { MetaMaskConnector } from "wagmi/connectors/metaMask";
 import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
 import { infuraProvider } from "wagmi/providers/infura";
@@ -25,8 +25,10 @@ export interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
 }
 
+const environment = process.env.NEXT_PUBLIC_ENV || "dev";
+
 const { provider } = configureChains(
-  [goerli],
+  [environment === "dev" ? goerli : mainnet],
   [infuraProvider({ apiKey: "97968db1255146b1abfad5caed5224fc" || "" })],
 );
 
@@ -34,14 +36,14 @@ const client = createClient({
   autoConnect: true,
   connectors: [
     new WalletConnectConnector({
-      chains: [goerli],
+      chains: [environment === "dev" ? goerli : mainnet],
       options: {
         projectId: process.env.NEXT_PUBLIC_WALLET_CONNECT_ID || "",
         showQrModal: true,
       },
     }),
     new MetaMaskConnector({
-      chains: [goerli],
+      chains: [environment === "dev" ? goerli : mainnet],
       options: {
         UNSTABLE_shimOnConnectSelectAccount: true,
       },
