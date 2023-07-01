@@ -35,6 +35,10 @@ export const fetchDiscoverMeTokens = async ({
       return _profs;
     }, Promise.resolve([]));
 
+    console.log({ listUsers });
+    console.log({ subgraphTokens });
+    console.log({ orbisProfiles });
+
     const emptyFormattedTokens: Array<MeTokenCardNew> = [];
 
     const formattedTokens = listUsers.reduce((result, listUser, index) => {
