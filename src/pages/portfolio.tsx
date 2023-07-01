@@ -40,7 +40,7 @@ const Portfolio = () => {
             <Table columns={PORTFOLIO_COLUMNS} rows={[]} />
             <PortfolioSkeleton />
           </Section>
-        ) : holdings.length ? (
+        ) : holdings?.length ? (
           <Section>
             <HoldingsHeading>{"Your holdings"}</HoldingsHeading>
             <Table columns={PORTFOLIO_COLUMNS} rows={holdings} />

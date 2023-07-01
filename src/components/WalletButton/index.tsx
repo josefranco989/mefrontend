@@ -24,13 +24,10 @@ export function WalletConnectButton({ text, style }: { text?: string; style?: an
   const handleClose = () => setOpen(false);
 
   const { address, connectors, ensName } = useWallet();
-  const {
-    connectWallet,
-    orbisProfile: profile,
-    loading,
-    disconnectWallet,
-    isConnected,
-  } = useAuth();
+  const { connectWallet, orbisProfile, publicProfile, loading, disconnectWallet, isConnected } =
+    useAuth();
+
+  const profile = orbisProfile || publicProfile;
 
   useEffect(() => {
     if (loading) {
