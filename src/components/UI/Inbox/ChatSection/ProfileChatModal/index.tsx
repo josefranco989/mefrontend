@@ -17,6 +17,7 @@ import MessageList from "../MessageList";
 import { Composer } from "../Composer";
 import * as Styled from "./styles";
 import { ChatSkeleton } from "../ChatSkeleton";
+import theme from "styles/theme/theme";
 
 interface IProfileChatModal {
   onClose: () => void;
@@ -156,44 +157,43 @@ export const ProfileChatModal = ({
         width: "100%",
       }}
     >
-      <Styled.Content>
-        <Styled.HeaderSection>
-          <Typography variant="ui_text3">Send Message</Typography>
-          <IconButton
-            onClick={onClose}
-            style={{ display: "block", marginLeft: "auto", userSelect: "none" }}
-          >
-            <CloseOutlined />
-          </IconButton>
-        </Styled.HeaderSection>
-        <Styled.MessagesSection style={{ height: "486px", width: "100%" }}>
-          {zeroMessages ? (
-            <ZeroMessagesInfo />
-          ) : isLoading ? (
-            <ChatSkeleton onlyMessages={true} />
-          ) : (
-            <MessageList messages={messages} messagesEndRef={messagesEndRef} />
-          )}
-          {invalidUser && <ErrorBanner />}
-          {peerHasToken && !hasEnoughBalance && (
-            <InEligiblibityBanner
-              peerTokenSymbol={peerMetoken?.symbol || ""}
-              peerGateToken={peerGateToken}
-              peerName={peerProfile.username || ""}
-              peerThreshold={tokenThreshold}
-            />
-          )}
-        </Styled.MessagesSection>
-        <Styled.ComposerSection>
-          <Composer
-            peerHasToken={peerHasToken}
-            hasEnoughBalance={hasEnoughBalance && !invalidUser}
-            messageText={messageText}
-            setMessageText={setMessageText}
-            handleSendMessage={handleSendMessage}
+      {/* <Styled.Content> */}
+      <Styled.HeaderSection>
+        <Styled.HeaderInfo>
+          <Styled.InfoHeading>Send Message</Styled.InfoHeading>
+        </Styled.HeaderInfo>
+        <IconButton onClick={onClose} style={{ color: theme.palette.glass900 }}>
+          <CloseOutlined />
+        </IconButton>
+      </Styled.HeaderSection>
+      <Styled.MessagesSection style={{ height: "486px", width: "100%" }}>
+        {zeroMessages ? (
+          <ZeroMessagesInfo />
+        ) : isLoading ? (
+          <ChatSkeleton onlyMessages={true} />
+        ) : (
+          <MessageList messages={messages} messagesEndRef={messagesEndRef} />
+        )}
+        {invalidUser && <ErrorBanner />}
+        {peerHasToken && !hasEnoughBalance && (
+          <InEligiblibityBanner
+            peerTokenSymbol={peerMetoken?.symbol || ""}
+            peerGateToken={peerGateToken}
+            peerName={peerProfile.username || ""}
+            peerThreshold={tokenThreshold}
           />
-        </Styled.ComposerSection>
-      </Styled.Content>
+        )}
+      </Styled.MessagesSection>
+      <Styled.ComposerSection>
+        <Composer
+          peerHasToken={peerHasToken}
+          hasEnoughBalance={hasEnoughBalance && !invalidUser}
+          messageText={messageText}
+          setMessageText={setMessageText}
+          handleSendMessage={handleSendMessage}
+        />
+      </Styled.ComposerSection>
+      {/* </Styled.Content> */}
     </Modal>
   );
 };

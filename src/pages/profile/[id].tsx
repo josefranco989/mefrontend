@@ -76,13 +76,14 @@ const Profile = (props: ProfileProps) => {
               <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
             </ProfilePageTokenSwapContainer>
           )}
-          <Divider style={{ marginBlock: "52px 40px" }} />
+          <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
           <ServicesComponent
             profileAddress={id}
             metoken={meToken}
             orbisProfile={profile}
             balances={balances}
           />
+          <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
           <ChartComponent
             data={data}
             metoken={meToken}
@@ -92,12 +93,8 @@ const Profile = (props: ProfileProps) => {
             setTimeframe={setTimeframe}
             timeframe={timeframe}
           />
-          <Divider style={{ marginBlock: "52px 40px" }} />
-          <div
-            style={{
-              width: "90%",
-            }}
-          >
+          <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
+          <div>
             <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
           </div>
         </ProfilePageContainerLeft>

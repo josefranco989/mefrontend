@@ -154,7 +154,9 @@ export default function AreaChartComponent({
                     {formatNumber(dataType.value)}
                   </>
                 </Styled.Value>
-                <Styled.Change>+{formatNumber(dataType.change)}%</Styled.Change>
+                <Styled.Change>
+                  <>+{formatNumber(dataType.change)}%</>
+                </Styled.Change>
               </Styled.DataValueSection>
               <Styled.DataLabel>
                 {dataType.legendColor && (
@@ -204,7 +206,7 @@ export default function AreaChartComponent({
         {isDataEmpty && !loading && (
           <Styled.ChartOverlay>
             <Styled.OverlayContent>
-              <Styled.Title>Not enought data</Styled.Title>
+              <Styled.Title>Not enough data</Styled.Title>
               <Styled.Description>There is no data to display on this chart</Styled.Description>
             </Styled.OverlayContent>
           </Styled.ChartOverlay>
@@ -214,7 +216,8 @@ export default function AreaChartComponent({
             <LineChart
               data={data}
               height={height}
-              margin={{ left: 8 }}
+              margin={{ left: 8, bottom: 10 }}
+              // style={{marginBottom: '10px'}}
               style={{ opacity: loading ? 0.4 : 1 }}
               width={width}
             >
@@ -222,6 +225,12 @@ export default function AreaChartComponent({
               <Line type="basis" dataKey={yKey1} dot={false} stroke={theme.palette.green400} />
               <Line type="basis" dataKey={yKey2} dot={false} stroke={theme.palette.electric400} />
               <Line type="basis" dataKey={yKey3} dot={false} stroke={theme.palette.red400} />
+              <ReferenceLine
+                x={Number(currentValues.supply.toFixed(2))}
+                type="basis"
+                stroke="black"
+                label={<CustomReferenceLabel />}
+              />
               <Tooltip content={<CustomTooltip />} />
               <XAxis
                 dataKey={xKey}
@@ -233,6 +242,11 @@ export default function AreaChartComponent({
                 }}
                 tickFormatter={val => formatSupplyTick(val)}
                 tickLine={false}
+                // label={{
+                //   value: 'Supply',
+                //   position: 'bottom',
+                //   offset: 0
+                // }}
               />
               <YAxis
                 dataKey={yKey2}
@@ -244,11 +258,6 @@ export default function AreaChartComponent({
                 tickFormatter={val => `$${formatNumber(val)}`}
                 tickLine={false}
                 width={yAxisMargin}
-              />
-              <ReferenceLine
-                x={Number(currentValues.supply.toFixed(2))}
-                stroke="green"
-                label={<CustomReferenceLabel />}
               />
             </LineChart>
           )}
