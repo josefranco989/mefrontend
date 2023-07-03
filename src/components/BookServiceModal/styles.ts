@@ -1,10 +1,11 @@
 import { Typography, TypographyProps, styled } from "@mui/material";
 
 export const HeaderSection = styled("div")(() => ({
-  padding: "24px",
+  width: "100%",
+  // height: "56px",
   display: "flex",
-  alignItems: "flex-start",
-  gap: "20px",
+  justifyContent: "space-between",
+  padding: "16px 38px 16px 24px",
 }));
 
 export const HeaderInfo = styled("div")(() => ({

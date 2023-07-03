@@ -4,7 +4,6 @@ import ProfileAvatar from "./Avatar";
 import { Typography, TypographyProps, useMediaQuery } from "@mui/material";
 import ProfileBio from "./ProfileBio";
 import { breakpoints } from "styles/theme";
-import ProfileActions from "./ProfileActions";
 import { formatCurrency, getShortenedAddress, parseIpfsImage } from "utilities/helpers";
 import { PROFILE_BANNERS } from "utilities/constants/banners";
 import { ADDRESS_ZERO } from "web3/constants";
@@ -245,7 +244,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
           <>
             {sm && (
               <ProfileActionsAndSocialsContainer>
-                <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
+                {/* <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} /> */}
                 <ProfileSocialDetails
                   ensName={ensName}
                   id={id}
@@ -262,7 +261,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
                   // socialLinks={socialLinks}
                 />
                 <ProfileBio bio={profile?.description} />
-                <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} />
+                {/* <ProfileActions setFundsModalStatus={setFundsModalStatus} profile={profile} /> */}
               </ProfileActionsAndSocialsContainer>
             )}
           </>

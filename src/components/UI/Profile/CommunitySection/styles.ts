@@ -1,7 +1,12 @@
 import { Typography, styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 
-export const CommunityWrapper = styled("div")(() => ({}));
+export const CommunityWrapper = styled("div")(() => ({
+  [`@media(min-width: ${breakpoints.sm}px)`]: {
+    marginLeft: "32px",
+    paddingInline: "0px",
+  },
+}));
 
 export const CommunityHeadingWrapper = styled("div")(() => ({
   marginBottom: "32px",
@@ -13,8 +18,8 @@ export const CommunityHeading = styled(Typography)(({ theme }) => ({
   textAlign: "center",
 }));
 
-export const TableOptionsSection = styled("div")(({ theme }) => ({
-  borderTop: `1px solid ${theme.palette.glass300}`,
+export const TableOptionsSection = styled("div")(() => ({
+  // borderTop: `1px solid ${theme.palette.glass300}`,
   padding: "24px 0",
   alignItems: "center",
   display: "flex",

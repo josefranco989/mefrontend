@@ -4,8 +4,7 @@ import { Breakpoints } from "styles/theme/breakpoints";
 export const SearchContainer = styled("div")(({}) => ({
   marginRight: "auto",
   position: "relative",
-  width: "100%",
-
+  width: "50%",
   [`@media(min-width: ${Breakpoints.sm}px)`]: {
     paddingLeft: "142px",
     width: "50%",

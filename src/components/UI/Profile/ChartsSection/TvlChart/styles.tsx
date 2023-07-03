@@ -6,6 +6,7 @@ export const TopSection = styled("div")(({}) => ({
   display: "flex",
   justifyContent: "space-between",
   marginBottom: "33px",
+  minHeight: "3.5em",
 }));
 
 export const DataTypes = styled("div")(({}) => ({
