@@ -7,7 +7,7 @@ import { useWallet } from "hooks/useWallet";
 import { useRouter } from "next/router";
 import * as Styled from "./styles";
 import { IUseBalances } from "hooks/contracts/useBalances";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import theme from "styles/theme/theme";
 import Image from "next/image";
 import { SendFundsModal } from "components/SendFundsModal";
@@ -18,6 +18,7 @@ import { getTransactionUrl } from "web3/helpers";
 import { completeTransaction, createSpendTransaction } from "api/transactions";
 import { ProfileChatModal } from "components/UI/Inbox/ChatSection/ProfileChatModal";
 import { useAuth } from "contexts/Auth";
+import { formatCurrency } from "utilities/helpers";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -40,7 +41,6 @@ const ServicesComponent = ({
   const router = useRouter();
 
   // Send meTokens
-  const [balance, setBalance] = useState("0");
   const [payment, setPayment] = useState("");
   const [paymentDescription, setPaymentDescription] = useState("");
   const [paymentTx, setPaymentTx] = useState("");
@@ -51,8 +51,6 @@ const ServicesComponent = ({
   const ownerAddress = orbisProfile?.address;
   const [openXmtpNewMessage, setOpenXmtpNewMessage] = useState(false);
   const [openWalletsModal, setOpenWalletsModal] = useState(false);
-
-  const [selectedService, setSelectedService] = useState(0);
 
   const { transfer } = useMetokenContract(metoken?.address || ADDRESS_ZERO, signer as Signer);
 
@@ -136,21 +134,33 @@ const ServicesComponent = ({
     router.push("/settings?tab=services");
   };
 
+  const formattedTargetTokenBalance = useMemo(() => {
+    if (metoken?.symbol) {
+      return formatCurrency(balances.meTokenBalance.toString(), metoken.symbol);
+    } else {
+      return "0";
+    }
+  }, []);
+
   const isOwner = metoken?.ownerAddress?.toLowerCase() === address?.toLowerCase();
+
+  const [selectedService, setSelectedService] = useState(isOwner ? 1 : 0);
 
   return (
     <>
       <ServicesWrapper>
         <>
           <Styled.ServicesSelectInterface>
-            <Styled.ServicesSelectPill
-              style={{
-                background: selectedService === 0 ? theme.palette.glass100 : theme.palette.glass0,
-              }}
-              onClick={() => setSelectedService(0)}
-            >
-              {"Utilities"}
-            </Styled.ServicesSelectPill>
+            {!isOwner && (
+              <Styled.ServicesSelectPill
+                style={{
+                  background: selectedService === 0 ? theme.palette.glass100 : theme.palette.glass0,
+                }}
+                onClick={() => setSelectedService(0)}
+              >
+                {"Utilities"}
+              </Styled.ServicesSelectPill>
+            )}
             <Styled.ServicesSelectPill
               onClick={() => setSelectedService(1)}
               style={{
@@ -294,7 +304,7 @@ const ServicesComponent = ({
       {metoken && (
         <SendFundsModal
           amount={payment}
-          balance={balance}
+          balance={formattedTargetTokenBalance}
           balanceLocked={metoken.balanceLocked}
           description={paymentDescription}
           hubId={metoken.hubId}

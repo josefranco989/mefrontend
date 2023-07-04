@@ -16,8 +16,10 @@ export const useRegistryContract = () => {
   });
 
   const getOwnerMeToken = async (owner: string): Promise<string> => {
-    if (!contract) return ADDRESS_ZERO;
+    // if (!contract) return ADDRESS_ZERO;
     try {
+      // FIXME: Check
+      if (!contract || !signer) return ADDRESS_ZERO;
       const ownersMeToken = await contract.getOwnerMeToken(owner);
       return ownersMeToken;
     } catch (error) {

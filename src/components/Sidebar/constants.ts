@@ -3,7 +3,10 @@ import * as Locations from "utilities/constants/locations";
 
 export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
   return [
-    { name: "Discover", location: Locations.DiscoverLocation },
+    {
+      name: "Discover",
+      location: Locations.DiscoverLocation,
+    },
     {
       name: "My meToken",
       location: Locations.ProfileLocation(address || ""),
@@ -13,7 +16,6 @@ export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
     {
       name: "Create",
       location: Locations.CreateTokenLocation,
-      withAuth: false,
       withMeToken: false,
     },
     {
