@@ -14,6 +14,9 @@ import { breakpoints } from "styles/theme";
 import Button from "components/Button";
 import TokenInput from "components/Input/TokenInput";
 import { ICreateTokenData } from "../../types";
+import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import { formatCurrency, formatNumber, parseCurrencyAsBigNumber } from "utilities/helpers";
+import { ADDRESS_ZERO } from "web3/constants";
 
 interface SupplyStepInput {
   createTokenData: ICreateTokenData;
@@ -25,6 +28,8 @@ interface SupplyStepInput {
   handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => void;
   setStep: Dispatch<SetStateAction<number>>;
 }
+
+const zeroTvlAddress = process.env.NEXT_PUBLIC_ZERO_TVL_TOKEN || ADDRESS_ZERO;
 
 const SupplyStep = ({
   createTokenData,
@@ -39,6 +44,10 @@ const SupplyStep = ({
   const [isInvesting, setIsInvesting] = useState(false);
   const { depositAmount, tokenSymbol } = createTokenData;
 
+  const { calculateMeTokensMinted } = useFoundryContract();
+
+  const [toBeMinted, setToBeMinted] = useState("0");
+
   const handleCheckInvesting = () => {
     if (isInvesting) {
       setIsInvesting(false);
@@ -48,8 +57,26 @@ const SupplyStep = ({
     }
   };
 
-  const onMax = () => {
+  const onMax = async () => {
     handleSetTokenData("depositAmount", balance.toString());
+    const res = await calculateMeTokensMinted(
+      zeroTvlAddress,
+      parseCurrencyAsBigNumber(balance, "TEST"),
+    );
+    const formattedCurrency = formatCurrency(res.toString(), "TEST");
+    setToBeMinted(formattedCurrency !== "0.0" ? formatNumber(formattedCurrency, 4) : "0");
+  };
+
+  const handleAmountChange = async (
+    e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
+  ) => {
+    handleInputChange(e);
+    const res = await calculateMeTokensMinted(
+      zeroTvlAddress,
+      parseCurrencyAsBigNumber(e.target.value, "TEST"),
+    );
+    const formattedCurrency = formatCurrency(res.toString(), "TEST");
+    setToBeMinted(formattedCurrency !== "0.0" ? formatNumber(formattedCurrency, 4) : "0");
   };
 
   return (
@@ -95,7 +122,8 @@ const SupplyStep = ({
                 address={""}
                 name={"depositAmount"}
                 balance={balance}
-                onChange={handleInputChange}
+                // onChange={handleInputChange}
+                onChange={handleAmountChange}
                 onMax={onMax}
                 isCollateral={true}
                 symbol={"DAI"}
@@ -113,7 +141,7 @@ const SupplyStep = ({
                 symbol={tokenSymbol}
                 tokenImage={""}
                 style={{ borderRadius: "0px 0px 12px 12px" }}
-                value={"0"}
+                value={toBeMinted}
                 disabled={false}
               />
             </TokenSwapContainer>

@@ -275,7 +275,14 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
   };
 
   const handleOnMax = () => {
-    handleSourceInput(utils.formatEther(isSourceDai ? daiBalance : meTokenBalance));
+    if (isSourceDai) {
+      const maxValue = formatNumber(utils.formatEther(daiBalance), 4);
+      handleSourceInput(maxValue);
+    } else {
+      const maxValue = formatNumber(utils.formatEther(meTokenBalance), 4);
+      handleSourceInput(maxValue);
+    }
+    // handleSourceInput(utils.formatEther(isSourceDai ? daiBalance : meTokenBalance));
   };
 
   const insufficientBalance = useMemo(() => {

@@ -113,8 +113,6 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
         if (!migrationStatus) {
           const status = await setUserAttribute<boolean>("hasMigrated", true);
           setMigrationStatus(status);
-        } else {
-          // await updateUserProfileInDb(newProfile);
         }
         setIsUpdating(false);
         return true;

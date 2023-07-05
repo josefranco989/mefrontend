@@ -25,7 +25,7 @@ export interface MyAppProps extends AppProps {
   emotionCache?: EmotionCache;
 }
 
-const isDev = process.env.ENV === "dev";
+const isDev = process.env.NEXT_PUBLIC_ENV === "dev";
 
 const chainss = [isDev ? goerli : mainnet];
 
