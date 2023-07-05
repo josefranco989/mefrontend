@@ -11,37 +11,28 @@ import { INavItem } from "utilities/types";
 import * as Styled from "./styles";
 import { useWallet } from "hooks/useWallet";
 
-const MenuItems = ({ showBanner, userMeToken }: { showBanner: boolean; userMeToken: boolean }) => {
-  const { orbisProfile, isConnected, publicProfile } = useAuth();
+const MenuItems = ({ showBanner }: { showBanner: boolean }) => {
+  const { orbisProfile, isConnected, publicProfile, userMeToken } = useAuth();
   const { address } = useWallet();
 
   // Fetch from publicProfile for users who have not migrated
   const metoken = orbisProfile?.metoken || publicProfile?.metoken;
-  // const address = orbisProfile?.address || publicProfile?.address;
 
   const router = useRouter();
 
   const navItems = useMemo(() => {
-    console.log(userMeToken);
-
     const filterNavItems = (item: INavItem) => {
-      if (item.withAuth && !isConnected) {
-        console.log("case 1", item);
+      if (item.withAuth === true && !isConnected) {
         return false;
       } else if (item.withMeToken === true && userMeToken) {
-        console.log("case 2", item);
         return true;
       } else if (item.withMeToken === false && !userMeToken) {
-        console.log("case 3", item);
         return true;
       } else if (item.withMeToken === false && userMeToken) {
-        console.log("case 2!", item);
         return false;
       } else if (item.withMeToken === true && !userMeToken) {
-        console.log("case 3!", item);
         return false;
       } else {
-        console.log("case 4", item);
         return true;
       }
     };

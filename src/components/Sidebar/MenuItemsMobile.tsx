@@ -9,20 +9,31 @@ import { useAuth } from "contexts/Auth";
 import theme from "styles/theme/theme";
 import { INavItem } from "utilities/types";
 import * as Styled from "./styles";
+import { useWallet } from "hooks/useWallet";
 
 const MenuItemsMobile = ({ showBanner }: { showBanner: boolean }) => {
-  const { orbisProfile, isConnected } = useAuth();
+  const { orbisProfile, isConnected, userMeToken } = useAuth();
+  const { address } = useWallet();
+
   const metoken = orbisProfile?.metoken;
-  const address = orbisProfile?.address;
 
   const router = useRouter();
 
   const navItems = useMemo(() => {
     const filterNavItems = (item: INavItem) => {
-      if (item.withAuth && !isConnected) return false;
-      else if (item.withMeToken === true && metoken === undefined) return false;
-      else if (item.withMeToken === false && metoken) return false;
-      else return true;
+      if (item.withAuth === true && !isConnected) {
+        return false;
+      } else if (item.withMeToken === true && userMeToken) {
+        return true;
+      } else if (item.withMeToken === false && !userMeToken) {
+        return true;
+      } else if (item.withMeToken === false && userMeToken) {
+        return false;
+      } else if (item.withMeToken === true && !userMeToken) {
+        return false;
+      } else {
+        return true;
+      }
     };
 
     const newNavItems = NAV_ITEMS(address).filter(item => filterNavItems(item));

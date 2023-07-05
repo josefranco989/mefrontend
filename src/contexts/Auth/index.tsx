@@ -15,6 +15,7 @@ import { useWallet } from "hooks/useWallet";
 import { clearLocalStorage, getOrbisData } from "utilities/helpers";
 import { IOrbisProfile, IPublicProfile, IRole } from "utilities/types";
 import { Connector } from "wagmi";
+import { getOwnersMetoken } from "graphql/getMetoken";
 
 interface IAuthContext {
   // eslint-disable-next-line
@@ -36,6 +37,7 @@ interface IAuthContext {
   followings: IOrbisFollowing[] | undefined;
   unreadMessages: number | undefined;
   settings: ISettings | undefined;
+  userMeToken: IUserMeToken | null;
 }
 
 export const AuthContext = createContext<IAuthContext>({
@@ -60,10 +62,17 @@ export const AuthContext = createContext<IAuthContext>({
   followings: undefined,
   unreadMessages: undefined,
   settings: undefined,
+  userMeToken: null,
 });
 
 interface AuthProviderProps {
   children: ReactNode;
+}
+
+interface IUserMeToken {
+  id: string;
+  name: string | undefined;
+  symbol: string | undefined;
 }
 
 export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
@@ -86,6 +95,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [hasMigrated, setHasMigrated] = useState(false);
   const [loading, setLoading] = useState(false);
   const [role, setRole] = useState<IRole>(IRole.GUEST);
+  // Logged User meToken:
+  const [userMeToken, setUserMeToken] = useState<IUserMeToken | null>(null);
   // FIXME: Experimental
   const [unreadMessages, setUnreadMessages] = useState(0);
   const { connectXmtp, initXmtp, conversations } = useXmtp();
@@ -121,7 +132,16 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       });
       const data = await getOrbisData(address);
       const { hasMigrated: _hasMigrated } = user.attributes;
-      // FIXME: Experiment
+
+      const _userMeToken = await getOwnersMetoken(+chainId, address);
+      if (_userMeToken) {
+        setUserMeToken({
+          id: _userMeToken.id,
+          name: _userMeToken.name,
+          symbol: _userMeToken.symbol,
+        });
+      }
+
       if (signer) {
         connectXmtp(signer);
         await initXmtp(signer);
@@ -149,6 +169,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     setOrbisProfile(undefined);
     setFollowers([]);
     setFollowings([]);
+    setUserMeToken(null);
     setIsConnected(false);
     await disconnectAsync();
   };
@@ -287,6 +308,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         followings,
         unreadMessages,
         settings,
+        userMeToken,
       }}
     >
       {children}
