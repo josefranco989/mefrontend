@@ -72,7 +72,7 @@ const PictureInput = ({ id, label, name, src, setSrc, type }: PictureInputProps)
               <Spinner color="#4486E9" height={25} margin={0} width={25} />
             </ShouldRender>
             <ShouldRender condition={!loading}>
-              {src !== "" && <Avatar alt="Avatar" src={src} />}
+              {src !== "" && <Avatar alt="Avatar" src={parseIpfsImage(src)} />}
               <Upload alt="Upload" src={uploadImagePath} className="upload" />
             </ShouldRender>
           </AvatarContainer>
@@ -86,7 +86,7 @@ const PictureInput = ({ id, label, name, src, setSrc, type }: PictureInputProps)
               <Spinner color="#4486E9" height={30} margin={0} width={30} />
             </ShouldRender>
             <ShouldRender condition={!loading}>
-              {src !== "" && <Banner alt="Banner" src={src} />}
+              {src !== "" && <Banner alt="Banner" src={parseIpfsImage(src)} />}
               <Upload alt="Upload" src={uploadImagePath} className="upload" />
             </ShouldRender>
           </BannerContainer>
