@@ -26,6 +26,7 @@ interface ProfileHeaderProps {
   profile?: IOrbisProfile | null;
   token: IMetokenDetails | null;
   id: string;
+  // socialLinks: Record<'github' | 'twitter', string | null>;
 }
 
 const ProfileBanner = styled("div")(({ theme }) => ({
@@ -248,6 +249,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
                 <ProfileSocialDetails
                   ensName={ensName}
                   id={id}
+                  metoken={token}
                   // socialLinks={socialLinks}
                 />
               </ProfileActionsAndSocialsContainer>
@@ -258,6 +260,7 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
                 <ProfileSocialDetails
                   ensName={ensName}
                   id={id}
+                  metoken={token}
                   // socialLinks={socialLinks}
                 />
                 <ProfileBio bio={profile?.description} />
