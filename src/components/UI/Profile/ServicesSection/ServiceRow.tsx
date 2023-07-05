@@ -18,6 +18,8 @@ import * as Styled from "./styles";
 import { BookServiceModal } from "components/BookServiceModal";
 import { Signer } from "ethers";
 import { IUseBalances } from "hooks/contracts/useBalances";
+import Image from "next/image";
+import { useAuth } from "contexts/Auth";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -42,6 +44,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
 }) => {
   const { name, description, cost, token } = service;
   const router = useRouter();
+  const { isConnected } = useAuth();
   const { signer, address } = useWallet();
   const { sendMessage } = useConversation(getChecksumAddress(profile.address || ""));
   const [collateralAmount, setCollateralAmount] = useState("");
@@ -141,44 +144,57 @@ export const ServiceRow: FC<ServiceRowProps> = ({
   }, [open]);
 
   return (
-    <Styled.ServiceRow>
-      <Styled.ServiceInfo>
-        <Styled.RowLeft>
-          <Styled.LeftName>
-            <img alt="service" src={cube.src} />
-            {name}
-          </Styled.LeftName>
-          <Styled.LeftRemaining>{description}</Styled.LeftRemaining>
-        </Styled.RowLeft>
-        <Styled.RowRight>
-          <Styled.RightCost>
-            {token === "DAI" ? (
-              <>
-                <Styled.CostMetoken>${cost.toFixed(2)} USD</Styled.CostMetoken>
-                <Styled.CostUsd>
-                  {Number(collateralAmount).toFixed(2)} ${token}
-                </Styled.CostUsd>
-              </>
-            ) : (
-              <>
-                <Styled.CostMetoken>
-                  {cost.toFixed(2)} ${token}
-                </Styled.CostMetoken>
-                <Styled.CostUsd>${Number(collateralAmount).toFixed(2)} USD</Styled.CostUsd>
-              </>
-            )}
-          </Styled.RightCost>
-          {ownProfile ? (
-            <Button rounded onClick={onEdit}>
-              Edit
-            </Button>
+    <>
+      <Styled.EachServiceContainer>
+        <Styled.ServiceIconColumn>
+          <Image alt="Send Message" src={cube.src} width={16} height={16} />
+        </Styled.ServiceIconColumn>
+        <Styled.ServiceNameColumn>
+          <div>
+            <Styled.ServiceTitle>{name}</Styled.ServiceTitle>
+            <Styled.ServiceSubTitle>{description}</Styled.ServiceSubTitle>
+          </div>
+        </Styled.ServiceNameColumn>
+        <Styled.ServicePriceColumn>
+          {token === "DAI" ? (
+            <div>
+              <Styled.ServiceTitle>
+                {Number(collateralAmount).toFixed(2)} ${token}
+              </Styled.ServiceTitle>
+              <Styled.ServiceSubTitle>${cost.toFixed(2)} USD</Styled.ServiceSubTitle>
+            </div>
           ) : (
-            <Button rounded onClick={() => setOpen(true)}>
+            <div>
+              <Styled.ServiceTitle>
+                {cost.toFixed(2)} ${token}
+              </Styled.ServiceTitle>
+              <Styled.ServiceSubTitle>
+                ${Number(collateralAmount).toFixed(2)} USD
+              </Styled.ServiceSubTitle>
+            </div>
+          )}
+        </Styled.ServicePriceColumn>
+        {isConnected ? (
+          <Styled.ServiceButtonColumn>
+            {ownProfile ? (
+              <Button rounded onClick={onEdit}>
+                Edit
+              </Button>
+            ) : (
+              <Button rounded onClick={() => setOpen(true)}>
+                Book
+              </Button>
+            )}
+          </Styled.ServiceButtonColumn>
+        ) : (
+          <Styled.ServiceButtonColumn>
+            <Button rounded disabled>
               Book
             </Button>
-          )}
-        </Styled.RowRight>
-      </Styled.ServiceInfo>
+          </Styled.ServiceButtonColumn>
+        )}
+      </Styled.EachServiceContainer>
+
       <BookServiceModal
         open={open}
         onBookService={onBookService}
@@ -190,6 +206,6 @@ export const ServiceRow: FC<ServiceRowProps> = ({
         txUrl={txUrl}
         balances={balances}
       />
-    </Styled.ServiceRow>
+    </>
   );
 };

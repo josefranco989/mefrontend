@@ -275,7 +275,14 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
   };
 
   const handleOnMax = () => {
-    handleSourceInput(utils.formatEther(isSourceDai ? daiBalance : meTokenBalance));
+    if (isSourceDai) {
+      const maxValue = formatNumber(utils.formatEther(daiBalance), 4);
+      handleSourceInput(maxValue);
+    } else {
+      const maxValue = formatNumber(utils.formatEther(meTokenBalance), 4);
+      handleSourceInput(maxValue);
+    }
+    // handleSourceInput(utils.formatEther(isSourceDai ? daiBalance : meTokenBalance));
   };
 
   const insufficientBalance = useMemo(() => {
@@ -380,63 +387,6 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
           />
         )}
 
-        {/* <ShouldRender condition={formattedSourceTokenBalance !== "0"}>
-          <Styled.Stats>
-            <ShouldRender condition={isOwner}>
-              <Styled.Stat>
-                <Styled.StatLeft>
-                  <Typography variant="ui_sm" color={theme.palette.glass600}>
-                    Your {metoken.symbol} claim value
-                  </Typography>
-                  <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                    <IconButton sx={{ p: "0", ml: "6px" }}>
-                      <InfoOutlined fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                </Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass900}>
-                  ${spendableHoldings}
-                </Typography>
-              </Styled.Stat>
-            </ShouldRender>
-
-            <ShouldRender condition={!isOwner}>
-              <Styled.Stat>
-                <Styled.StatLeft>
-                  <Typography variant="ui_sm" color={theme.palette.glass600}>
-                    Your {metoken.symbol} spend value
-                  </Typography>
-                  <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                    <IconButton sx={{ p: "0", ml: "6px" }}>
-                      <InfoOutlined fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                </Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass900}>
-                  ${spendableHoldings}
-                </Typography>
-              </Styled.Stat>
-              <Styled.Stat>
-                <Styled.StatLeft>
-                  <Typography variant="ui_sm" color={theme.palette.glass600}>
-                    Your {metoken.symbol} sell value
-                  </Typography>
-                  <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                    <IconButton sx={{ p: "0", ml: "6px" }}>
-                      <InfoOutlined fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                </Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass900}>
-                  ${sellableHoldings}
-                </Typography>
-              </Styled.Stat>
-            </ShouldRender>
-
-          </Styled.Stats>
-
-        </ShouldRender> */}
-
         <ShouldRender condition={!metoken}>
           <Typography variant="ui_sm" color={theme.palette.glass900}>
             This user has not created a metoken yet
@@ -459,7 +409,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
               </Typography>
               <Tooltip title="Your balance of this token in your wallet">
                 <IconButton sx={{ p: "0", ml: "6px" }}>
-                  <InfoOutlined fontSize="small" />
+                  <InfoOutlined style={{ fontSize: ".7em" }} />
                 </IconButton>
               </Tooltip>
             </Styled.StatLeft>
@@ -475,11 +425,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
               </Typography>
               <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
                 <IconButton sx={{ p: "0", ml: "6px" }}>
-                  <InfoOutlined fontSize="small" />
+                  <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
                 </IconButton>
               </Tooltip>
             </Styled.StatLeft>
-            <Typography variant="ui_sm" color={theme.palette.glass900}>
+            <Typography variant="ui_sm" color={theme.palette.glass400}>
               ${spendableHoldings}
             </Typography>
           </Styled.Stat>
@@ -492,11 +442,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
                 </Typography>
                 <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
                   <IconButton sx={{ p: "0", ml: "6px" }}>
-                    <InfoOutlined fontSize="small" />
+                    <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
                   </IconButton>
                 </Tooltip>
               </Styled.StatLeft>
-              <Typography variant="ui_sm" color={theme.palette.glass900}>
+              <Typography variant="ui_sm" color={theme.palette.glass400}>
                 ${sellableHoldings}
               </Typography>
             </Styled.Stat>

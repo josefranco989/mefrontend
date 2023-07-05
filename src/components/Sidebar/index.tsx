@@ -8,6 +8,9 @@ import MenuItemsMobile from "./MenuItemsMobile";
 import { WalletConnectButton } from "components/WalletButton";
 import Banner from "components/Banner";
 import { useReadSessionStorage } from "hooks/useSessionStorage";
+import { useRegistryContract } from "hooks/contracts/useRegistryContract";
+import { useWallet } from "hooks/useWallet";
+import { ADDRESS_ZERO } from "web3/constants";
 
 const drawerWidth = 240;
 
@@ -23,6 +26,10 @@ export default function Sidebar(props: Props) {
   const { window } = props;
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
+  const { address } = useWallet();
+
+  const [userMeToken, setUserMeToken] = React.useState(false);
+
   // useEffect hook will render on client side
   // Needed to use sessionStorage
   React.useEffect(() => {
@@ -31,7 +38,22 @@ export default function Sidebar(props: Props) {
     } else {
       setShowBanner(true);
     }
-  }, []);
+    userHasMeToken();
+  }, [address]);
+
+  const { getOwnerMeToken } = useRegistryContract();
+
+  const userHasMeToken = async () => {
+    if (address) {
+      const res = await getOwnerMeToken(address);
+      console.log("res... ", res);
+      if (res !== ADDRESS_ZERO) {
+        console.log(process.env.NEXT_PUBLIC_DIAMOND_CONTRACT);
+        console.log(address, res);
+        setUserMeToken(true);
+      }
+    }
+  };
 
   const [showBanner, setShowBanner] = React.useState(
     useReadSessionStorage("showBanner") == "false" ? false : true,
@@ -106,7 +128,7 @@ export default function Sidebar(props: Props) {
             }}
             open
           >
-            <MenuItems showBanner={showBanner} />
+            <MenuItems showBanner={showBanner} userMeToken={userMeToken} />
           </Drawer>
         </Box>
       </Box>

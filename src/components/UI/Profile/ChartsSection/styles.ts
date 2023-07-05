@@ -4,6 +4,7 @@ import { breakpoints } from "styles/theme";
 export const ChartSection = styled("div")(() => ({
   paddingInline: "16px",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
+    marginLeft: "32px",
     paddingInline: "0px",
   },
 }));

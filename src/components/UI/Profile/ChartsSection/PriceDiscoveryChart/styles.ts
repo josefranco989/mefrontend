@@ -2,7 +2,7 @@ import { Typography, TypographyProps, styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 
 export const Change = styled(Typography)<TypographyProps>(({ theme }) => ({
-  ...theme.typography.ui_sm,
+  ...theme.typography.ui_text5,
   color: theme.palette.green400,
 }));
 
@@ -21,7 +21,8 @@ export const DataTypes = styled("div")(() => ({
   display: "flex",
   flexWrap: "wrap",
   justifyContent: "center",
-  gap: "33px",
+  // gap: "33px",
+  gap: "20%",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
     justifyContent: "space-between",
     flexWrap: "nowrap",
@@ -30,7 +31,7 @@ export const DataTypes = styled("div")(() => ({
 
 export const DataType = styled("div")(() => ({
   width: "calc(50% - 50px)",
-  marginBottom: "20px",
+  // marginBottom: "20px",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
     width: "calc(25% - 50px)",
   },
@@ -39,6 +40,8 @@ export const DataType = styled("div")(() => ({
 export const DataLabel = styled(Typography)<TypographyProps>(({ theme }) => ({
   ...theme.typography.ui_xs,
   alignItems: "center",
+  width: "100%",
+  minWidth: "9em",
   color: theme.palette.glass600,
   display: "flex",
   gap: "5px",
@@ -50,8 +53,8 @@ export const LegendColor = styled("div")(() => ({
   height: "8px",
   width: "8px",
   borderRadius: "50%",
-  position: "absolute",
-  left: "-12px",
+  position: "relative",
+  // left: "-12px",
 }));
 
 export const DataValueSection = styled("div")(() => ({
@@ -129,6 +132,7 @@ export const TopSection = styled("div")(() => ({
   display: "flex",
   justifyContent: "space-between",
   marginBottom: "33px",
+  minHeight: "3.5em",
 }));
 
 export const Value = styled(Typography)<TypographyProps>(({ theme }) => ({

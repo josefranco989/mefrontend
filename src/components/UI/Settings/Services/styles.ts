@@ -69,12 +69,12 @@ export const RowLeft = styled("div")(({}) => ({
   marginRight: "12px",
 }));
 
-export const LeftName = styled("p")(({ theme }) => ({
+export const LeftName = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass900,
 }));
 
-export const LeftRemaining = styled("p")(({ theme }) => ({
+export const LeftRemaining = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass400,
 }));
@@ -96,12 +96,12 @@ export const RightCost = styled("div")(({}) => ({
   gap: "8px",
 }));
 
-export const CostMetoken = styled("p")(({ theme }) => ({
+export const CostMetoken = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass900,
 }));
 
-export const CostUsd = styled("p")(({ theme }) => ({
+export const CostUsd = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass400,
 }));
@@ -109,7 +109,7 @@ export const CostUsd = styled("p")(({ theme }) => ({
 export const RightMore = styled("button")(({ theme }) => ({
   background: "none",
   padding: "0",
-  margin: "0",
+  // margin: "1em 0 0 0",
   border: "none",
   cursor: "pointer",
   ...theme.typography.ui_xs,
@@ -129,6 +129,7 @@ export const RowDetails = styled("div")(({}) => ({
   display: "flex",
   flexDirection: "column",
   width: "100%",
+  marginTop: "1em",
   gap: "30px",
 }));
 

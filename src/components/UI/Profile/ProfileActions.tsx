@@ -2,8 +2,6 @@ import React, { Dispatch, FC, SetStateAction, useEffect, useMemo, useState } fro
 import { IconButton, Tooltip, styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { RiUserFollowLine, RiUserUnfollowLine } from "react-icons/ri";
-import { RxEnvelopeClosed } from "react-icons/rx";
-import { FiDollarSign } from "react-icons/fi";
 import { useMediaQuery } from "@mui/material";
 import theme from "styles/theme/theme";
 import { IOrbisProfile } from "utilities/types";
@@ -42,13 +40,13 @@ interface PrfileActions {
   setFundsModalStatus: Dispatch<SetStateAction<string>>;
 }
 
-const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => {
+const ProfileActions: FC<PrfileActions> = ({ profile }) => {
   const { address: ownerAddress } = profile;
   const [migraed, setMigrated] = useState(false);
   const [openWalletsModal, setOpenWalletsModal] = useState(false);
   const { onFollow, onUnfollow, followings, connect } = useOrbisContext();
   const { signer } = useWallet();
-  const { hasMigrated, loading, orbisProfile, isConnected } = useAuth();
+  const { hasMigrated, loading, orbisProfile } = useAuth();
 
   const { address: currentUserAddress } = useWallet();
 
@@ -65,11 +63,6 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
   }, []);
 
   const sm = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
-
-  const handleOpenNewXmtpMessage = () => {
-    if (isConnected) setOpenXmtpNewMessage(true);
-    else setOpenWalletsModal(true);
-  };
 
   const handleUnFollow = async () => {
     const did = await getOrbisDidByAddress(ownerAddress);
@@ -142,24 +135,25 @@ const ProfileActions: FC<PrfileActions> = ({ profile, setFundsModalStatus }) => 
                 {sm && <div>Follow</div>}
               </MeTokenActionButton>
             ))}
-          <MeTokenActionButton>
+          {/* <MeTokenActionButton>
             <Tooltip title="Send">
               <IconButton onClick={() => setFundsModalStatus("Open")}>
                 <FiDollarSign fontSize={"medium"} color={theme.palette.glass900} />
               </IconButton>
             </Tooltip>
             {sm && <div>Send</div>}
-          </MeTokenActionButton>
-          <MeTokenActionButton>
+          </MeTokenActionButton> */}
+          {/* <MeTokenActionButton>
             <Tooltip title="Message">
               <IconButton onClick={() => handleOpenNewXmtpMessage()}>
                 <RxEnvelopeClosed fontSize={"medium"} color={theme.palette.glass900} />
               </IconButton>
             </Tooltip>
             {sm && <div>Message</div>}
-          </MeTokenActionButton>
+          </MeTokenActionButton> */}
         </>
       </ShouldRender>
+
       {openXmtpNewMessage && profile && (
         <ProfileChatModal
           open={openXmtpNewMessage}
