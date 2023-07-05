@@ -14,6 +14,7 @@ import ServicesSettings from "components/UI/Settings/ServicesSettings";
 import { withAuth } from "hoc";
 import { AppsSettings } from "components/UI/Settings/Apps";
 import { NotificationsSettings } from "components/UI/Settings/Notifications";
+import { MigrateToOrbis } from "components/UI/Settings/MigratoOrbis";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -39,7 +40,10 @@ const Settings = () => {
   if (!hasMigrated && !loading) {
     return (
       <MainLayout>
-        <Content>Has not migrated</Content>
+        <Content>
+          <Heading>Settings</Heading>
+          <MigrateToOrbis />
+        </Content>
       </MainLayout>
     );
   }
