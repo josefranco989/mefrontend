@@ -15,6 +15,7 @@ import { withAuth } from "hoc";
 import { AppsSettings } from "components/UI/Settings/Apps";
 import { NotificationsSettings } from "components/UI/Settings/Notifications";
 import { MigrateToOrbis } from "components/UI/Settings/MigratoOrbis";
+import { useOrbisContext } from "contexts/Orbis";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -24,7 +25,8 @@ const stepTabMap = new Map<string, number>([
 ]);
 
 const Settings = () => {
-  const { hasMigrated, loading } = useAuth();
+  const { loading } = useAuth();
+  const { migrationStatus } = useOrbisContext();
   // const { search } = useLocation();
   const searchParams = useSearchParams();
   const landingTab = searchParams.get("tab");
@@ -37,7 +39,7 @@ const Settings = () => {
 
   const [step, setStep] = useState<number>(getTabStep);
 
-  if (!hasMigrated && !loading) {
+  if (!migrationStatus && !loading) {
     return (
       <MainLayout>
         <Content>
