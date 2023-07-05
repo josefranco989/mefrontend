@@ -15,7 +15,7 @@ const MenuItems = ({ showBanner }: { showBanner: boolean }) => {
   const { orbisProfile, isConnected, publicProfile, userMeToken } = useAuth();
   const { address } = useWallet();
 
-  // Fetch from publicProfile for users who have not migrated
+  // Fetch from publicProfile for users who have not migrated..
   const metoken = orbisProfile?.metoken || publicProfile?.metoken;
 
   const router = useRouter();
