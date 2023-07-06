@@ -17,6 +17,8 @@ import { IOrbisProfile, IPublicProfile, IRole } from "utilities/types";
 import { Connector } from "wagmi";
 import { getOwnersMetoken } from "graphql/getMetoken";
 
+const currentChainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
+
 interface IAuthContext {
   // eslint-disable-next-line
   connectWallet: (connector: Connector, chainId: number) => Promise<void>;
@@ -273,6 +275,16 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         setPublicProfile(user.publicProfile);
         const { hasMigrated: _hasMigrated } = user.attributes;
         const data = await getOrbisData(address);
+
+        const _userMeToken = await getOwnersMetoken(+currentChainId, address);
+        if (_userMeToken) {
+          setUserMeToken({
+            id: _userMeToken.id,
+            name: _userMeToken.name,
+            symbol: _userMeToken.symbol,
+          });
+        }
+
         if (data && _hasMigrated) {
           const { profile: _profile, followings: _followings, followers: _followers } = data;
           setOrbisProfile(_profile);
