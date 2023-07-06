@@ -15,6 +15,7 @@ import { FormattedHoldingState, MeToken2 } from "web3/types";
 import { useRouter } from "next/router";
 import { IOrbisProfile } from "utilities/types";
 import { IMetokenDetails } from "utilities/types/metoken";
+import { getPublicProfile } from "api/users";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -45,6 +46,8 @@ export const useHoldingState = (
         metoken.address.toLowerCase(),
         weekStart,
       );
+
+      console.log("L0 holding...: ", holding);
 
       if (!(token && holding)) return;
       const formattedState = await createFormattedHoldingState(holding, token, weekStart, router);
@@ -242,7 +245,12 @@ const parseUserInfo = async (holders: any, holdings: any) => {
   await Promise.all(
     holderAddresses.concat(holdingOwnerAddresses).map(async address => {
       const profile = await getOrbisProfileByAddress(address);
-      if (profile) profiles[address] = profile;
+      if (profile) {
+        profiles[address] = profile;
+      } else {
+        const publicProfile = await getPublicProfile(address);
+        profiles[address] = publicProfile;
+      }
     }),
   );
   return profiles;
