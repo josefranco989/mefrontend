@@ -22,7 +22,7 @@ export default function MetokenInteractionModal({
       style={{ borderRadius: "20px", maxWidth: "432px", width: "90%" }}
     >
       <Styled.ModalContainer>
-        <Spinner />
+        <Spinner color="#4486E9" height={30} margin={0} width={30} />
         <Styled.CreatingText>{text}</Styled.CreatingText>
         {txUrl ? (
           <Styled.Caption>

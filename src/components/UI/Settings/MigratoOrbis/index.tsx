@@ -14,14 +14,14 @@ const chainId = process.env.CHAIN_ID || "5";
 export const MigrateToOrbis: FC = () => {
   const { address, signer } = useWallet();
   const { connect, updateOrbisPorifle, loading } = useOrbisContext();
-  const { publicProfile } = useAuth();
+  const { publicProfile, setProfileState, loading: authLoading } = useAuth();
 
   const initilizeOrbisProfile = async () => {
     if (!address || !signer) return;
     try {
       await connect(signer);
       const _metoken = await getOwnersMetoken(Number(chainId), address);
-      const updateStatus = await updateOrbisPorifle({
+      const _userProfile = {
         address: address as string,
         username: publicProfile?.username || "",
         description: publicProfile?.description || "",
@@ -34,15 +34,20 @@ export const MigrateToOrbis: FC = () => {
           symbol: _metoken?.symbol || "",
         },
         services: publicProfile?.services || [],
-      });
-      if (updateStatus) toast.info("Successfully initialized Orbis proifle!");
-      else toast.error("Could not initialize Orbis proifle!");
+      };
+      const updateStatus = await updateOrbisPorifle(_userProfile);
+      if (updateStatus) {
+        setProfileState(_userProfile);
+        toast.info("Successfully initialized Orbis proifle!");
+      } else toast.error("Could not initialize Orbis proifle!");
     } catch (error) {
       // eslint-disable-next-line
       console.log(error);
       toast.error("Something went wrong while initializing Orbis profile.");
     }
   };
+
+  const isLoading = loading || authLoading;
 
   return (
     <Styled.MigrationBoxContainer>
@@ -64,11 +69,13 @@ export const MigrateToOrbis: FC = () => {
       </div>
       <div>
         <Button style={{ borderRadius: "40px" }} onClick={initilizeOrbisProfile}>
-          {loading ? (
-            "Loading..."
+          {isLoading ? (
+            <>
+              Loading... <ArrowRightOutlined sx={{ m: 0, p: 0 }} />
+            </>
           ) : (
             <>
-              Update <ArrowRightOutlined />
+              Update <ArrowRightOutlined sx={{ m: 0, p: 0 }} />
             </>
           )}
         </Button>

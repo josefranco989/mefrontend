@@ -26,6 +26,8 @@ interface IAuthContext {
   // eslint-disable-next-line
   updateProfile: (newProfile: Partial<IOrbisProfile>) => Promise<void>;
   // eslint-disable-next-line
+  setProfileState: (newProfile: IOrbisProfile) => void;
+  // eslint-disable-next-line
   initializeProfile: (newProfile: IInitializeUserArgs) => Promise<void>;
   // eslint-disable-next-line
   updateSettings: (payload: IUpdateSettingsArgs) => Promise<boolean>;
@@ -48,6 +50,8 @@ export const AuthContext = createContext<IAuthContext>({
   disconnectWallet: async () => {},
   // eslint-disable-next-line
   updateProfile: async (newProfile: Partial<IOrbisProfile>) => {},
+  // eslint-disable-next-line
+  setProfileState: (newProfile: IOrbisProfile) => {},
   // eslint-disable-next-line
   initializeProfile: async (newProfile: IInitializeUserArgs) => {},
   // eslint-disable-next-line
@@ -177,6 +181,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   };
 
   const updateProfile = async (newProfile: Partial<IOrbisProfile>) => {
+    console.log({ signer, orbisConnected });
     if (!signer) return;
     if (!orbisConnected) {
       await connect(signer);
@@ -209,6 +214,22 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       ens: data.ens || "",
       metoken: publicProfile?.metoken,
     });
+  };
+
+  // ? Only needed until all users have migrated to Orbis
+  const setProfileState = (newProfile: IOrbisProfile) => {
+    const data: IOrbisProfile = {
+      ...newProfile,
+      address: newProfile.address || orbisProfile?.address || "",
+      ens: newProfile.ens || orbisProfile?.ens || "",
+      username: newProfile.username || orbisProfile?.username || "",
+      description: newProfile.description || orbisProfile?.description || "",
+      pfp: newProfile.pfp || orbisProfile?.pfp || "",
+      cover: newProfile.cover || orbisProfile?.cover || "",
+      services: newProfile.services || orbisProfile?.services || [],
+    };
+    setOrbisProfile(data);
+    setHasMigrated(true);
   };
 
   const initializeProfile = async (newProfile: IInitializeUserArgs) => {
@@ -309,6 +330,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         disconnectWallet,
         updateProfile,
         initializeProfile,
+        setProfileState,
         orbisProfile,
         updateSettings,
         publicProfile,
