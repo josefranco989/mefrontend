@@ -14,9 +14,7 @@ import { breakpoints } from "styles/theme";
 import Button from "components/Button";
 import TokenInput from "components/Input/TokenInput";
 import { ICreateTokenData } from "../../types";
-import { useFoundryContract } from "hooks/contracts/useFoundryContract";
-import { formatCurrency, formatNumber, parseCurrencyAsBigNumber } from "utilities/helpers";
-import { ADDRESS_ZERO } from "web3/constants";
+import { formatNumber } from "utilities/helpers";
 
 interface SupplyStepInput {
   createTokenData: ICreateTokenData;
@@ -28,8 +26,6 @@ interface SupplyStepInput {
   handleInputChange: (e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => void;
   setStep: Dispatch<SetStateAction<number>>;
 }
-
-const zeroTvlAddress = process.env.NEXT_PUBLIC_ZERO_TVL_TOKEN || ADDRESS_ZERO;
 
 const SupplyStep = ({
   createTokenData,
@@ -44,8 +40,6 @@ const SupplyStep = ({
   const [isInvesting, setIsInvesting] = useState(false);
   const { depositAmount, tokenSymbol } = createTokenData;
 
-  const { calculateMeTokensMinted } = useFoundryContract();
-
   const [toBeMinted, setToBeMinted] = useState("0");
 
   const handleCheckInvesting = () => {
@@ -59,24 +53,16 @@ const SupplyStep = ({
 
   const onMax = async () => {
     handleSetTokenData("depositAmount", balance.toString());
-    const res = await calculateMeTokensMinted(
-      zeroTvlAddress,
-      parseCurrencyAsBigNumber(balance, "TEST"),
-    );
-    const formattedCurrency = formatCurrency(res.toString(), "TEST");
-    setToBeMinted(formattedCurrency !== "0.0" ? formatNumber(formattedCurrency, 4) : "0");
+    const formattedCurrency = Math.sqrt(Number(balance) * 2);
+    setToBeMinted(formattedCurrency !== 0 ? formatNumber(formattedCurrency, 4) : "0");
   };
 
   const handleAmountChange = async (
     e: React.ChangeEvent<HTMLTextAreaElement | HTMLInputElement>,
   ) => {
     handleInputChange(e);
-    const res = await calculateMeTokensMinted(
-      zeroTvlAddress,
-      parseCurrencyAsBigNumber(e.target.value, "TEST"),
-    );
-    const formattedCurrency = formatCurrency(res.toString(), "TEST");
-    setToBeMinted(formattedCurrency !== "0.0" ? formatNumber(formattedCurrency, 4) : "0");
+    const formattedCurrency = Math.sqrt(Number(e.target.value) * 2);
+    setToBeMinted(formattedCurrency !== 0 ? formatNumber(formattedCurrency, 4) : "0");
   };
 
   return (
