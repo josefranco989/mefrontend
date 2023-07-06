@@ -404,7 +404,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         <Styled.TokenSwapContainer>
           <Styled.Stat>
             <Styled.StatLeft>
-              <Typography variant="ui_sm" color={theme.palette.glass600}>
+              <Typography
+                variant="ui_sm"
+                color={theme.palette.glass600}
+                style={{ lineHeight: "25px" }}
+              >
                 {"Wallet balance"}
               </Typography>
               <Tooltip title="Your balance of this token in your wallet">
@@ -420,7 +424,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
 
           <Styled.Stat>
             <Styled.StatLeft>
-              <Typography variant="ui_sm" color={theme.palette.glass400}>
+              <Typography
+                variant="ui_sm"
+                color={theme.palette.glass400}
+                style={{ lineHeight: "25px" }}
+              >
                 Your {metoken.symbol} claim value
               </Typography>
               <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
@@ -437,7 +445,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
           <ShouldRender condition={!isOwner}>
             <Styled.Stat>
               <Styled.StatLeft>
-                <Typography variant="ui_sm" color={theme.palette.glass400}>
+                <Typography
+                  variant="ui_sm"
+                  color={theme.palette.glass400}
+                  style={{ lineHeight: "25px" }}
+                >
                   Your {metoken.symbol} sell value
                 </Typography>
                 <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">

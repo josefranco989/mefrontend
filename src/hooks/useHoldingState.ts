@@ -47,8 +47,6 @@ export const useHoldingState = (
         weekStart,
       );
 
-      console.log("L0 holding...: ", holding);
-
       if (!(token && holding)) return;
       const formattedState = await createFormattedHoldingState(holding, token, weekStart, router);
       setHoldingState(formattedState);
