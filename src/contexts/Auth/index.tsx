@@ -181,7 +181,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   };
 
   const updateProfile = async (newProfile: Partial<IOrbisProfile>) => {
-    console.log({ signer, orbisConnected });
     if (!signer) return;
     if (!orbisConnected) {
       await connect(signer);
