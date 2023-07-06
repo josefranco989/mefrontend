@@ -75,6 +75,7 @@ export const useMetokenContract = (metokenAddress: string, signer: Signer) => {
       const balance = await contract.balanceOf(address as `0x${string}`);
       return balance;
     } catch (error) {
+      console.log(error);
       return BigNumber.from("0");
     }
   };

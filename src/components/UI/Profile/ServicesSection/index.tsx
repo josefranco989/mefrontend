@@ -5,9 +5,8 @@ import Button from "components/Button";
 import { ServiceRow } from "./ServiceRow";
 import { useWallet } from "hooks/useWallet";
 import { useRouter } from "next/router";
-import * as Styled from "./styles";
 import { IUseBalances } from "hooks/contracts/useBalances";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import theme from "styles/theme/theme";
 import Image from "next/image";
 import { SendFundsModal } from "components/SendFundsModal";
@@ -19,6 +18,7 @@ import { completeTransaction, createSpendTransaction } from "api/transactions";
 import { ProfileChatModal } from "components/UI/Inbox/ChatSection/ProfileChatModal";
 import { useAuth } from "contexts/Auth";
 import { formatCurrency } from "utilities/helpers";
+import * as Styled from "./styles";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -94,14 +94,6 @@ const ServicesComponent = ({
         }
       }
 
-      // if (!connected) {
-      //   toast.error("Private memo could not be sent");
-      // } else if (Object.entries(errors).length === 0) {
-      //   await sendMessage(paymentDescription);
-      // } else {
-      //   toast.error(errors.invalidRecipient);
-      // }
-
       if (status === 1) {
         // await updateMeTokenState();
         setPaymentTx("");
@@ -134,13 +126,9 @@ const ServicesComponent = ({
     router.push("/settings?tab=services");
   };
 
-  const formattedTargetTokenBalance = useMemo(() => {
-    if (metoken?.symbol) {
-      return formatCurrency(balances.meTokenBalance.toString(), metoken.symbol);
-    } else {
-      return "0";
-    }
-  }, []);
+  const formattedTargetTokenBalance = metoken?.symbol
+    ? formatCurrency(balances.meTokenBalance.toString(), metoken.symbol)
+    : "0";
 
   const isOwner = metoken?.ownerAddress?.toLowerCase() === address?.toLowerCase();
 

@@ -105,8 +105,8 @@ const Profile = (props: ProfileProps) => {
           <ChartComponent
             data={data}
             metoken={meToken}
-            tvl={data.latestState?.tvl?.change}
-            tokenPrice={data.latestState?.currentRate?.change}
+            tvl={tvl}
+            tokenPrice={tokenPrice}
             fetchingTokenHistory={false}
             setTimeframe={setTimeframe}
             timeframe={timeframe}
