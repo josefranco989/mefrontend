@@ -14,8 +14,8 @@ const DiscoverCardDescriptionTextContainer = styled(Typography)<TypographyProps>
   marginTop: "24px",
   maxWidth: "316px",
   display: "-webkit-box",
-  "-webkit-line-clamp": 3,
-  "-webkit-box-orient": "vertical",
+  WebkitLineClamp: 3,
+  WebkitBoxOrient: "vertical",
   overflow: "hidden",
 }));
 
