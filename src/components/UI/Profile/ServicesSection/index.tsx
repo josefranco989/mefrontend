@@ -40,6 +40,8 @@ const ServicesComponent = ({
   const { isConnected } = useAuth();
   const router = useRouter();
 
+  console.log({ metoken, balances });
+
   // Send meTokens
   const [payment, setPayment] = useState("");
   const [paymentDescription, setPaymentDescription] = useState("");
