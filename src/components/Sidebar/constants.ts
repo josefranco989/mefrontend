@@ -9,7 +9,7 @@ export const NAV_ITEMS = (address?: string | null): Array<INavItem> => {
     },
     {
       name: "My meToken",
-      location: Locations.ProfileLocation(address || ""),
+      location: Locations.ProfileLocation(address?.toLowerCase() || ""),
       withAuth: true,
       withMeToken: true,
     },

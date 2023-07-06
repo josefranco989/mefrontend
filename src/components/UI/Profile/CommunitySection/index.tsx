@@ -33,11 +33,13 @@ export const CommunitySection: FC<CommunitySectionProps> = ({
     skipTransactions,
     metoken,
   );
+
   const { holdingState, fetching: fetchingHoldingState } = useHoldingState(
     0,
     ownerAddress,
     metoken,
   );
+
   const { ref, inView } = useInView();
 
   // Set all values to original state

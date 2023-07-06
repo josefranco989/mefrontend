@@ -8,6 +8,7 @@ import type { TokenTransaction } from "web3/types";
 import { useRouter } from "next/router";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { IOrbisProfile } from "utilities/types";
+import { getPublicProfile } from "api/users";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID;
 
@@ -117,7 +118,9 @@ export const usePaginatedTransactions = (
         skip,
         metoken.address,
       );
+
       const profiles = await parseUserInfo(transactions);
+
       const formattedTransactions = transactions.map(tx => {
         const account = tx.type === "token_bought" ? tx.to || "" : tx.from || "";
         return {
@@ -167,11 +170,18 @@ const parseUserInfo = async (transactions: TokenTransaction[]) => {
   const userAddresses: string[] = transactions.map(tx =>
     tx.type === "token_bought" ? tx.to || "" : tx.from || "",
   );
-  const profiles: { [key: string]: IOrbisProfile } = {};
+
+  const profiles: { [key: string]: IOrbisProfile | any } = {};
+
   await Promise.all(
     userAddresses.map(async address => {
       const profile = await getOrbisProfileByAddress(address);
-      if (profile) profiles[address] = profile;
+      if (profile) {
+        profiles[address] = profile;
+      } else {
+        const publicProfile = await getPublicProfile(address);
+        profiles[address] = publicProfile;
+      }
     }),
   );
   return profiles;
