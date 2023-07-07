@@ -81,9 +81,9 @@ export const LeftRemaining = styled("div")(({ theme }) => ({
 
 export const RowRight = styled("div")(({}) => ({
   display: "flex",
-  gap: "52px",
+  gap: "42px",
   justifyContent: "space-between",
-
+  minWidth: "190px",
   [`@media(max-width: ${Breakpoints.sm}px)`]: {
     width: "100%",
   },

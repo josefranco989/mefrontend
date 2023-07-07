@@ -22,8 +22,8 @@ import { useAuth } from "contexts/Auth";
 import Button from "components/Button";
 import { WalletConnectButton } from "components/WalletButton";
 import { ShouldRender } from "components/ShoulRender";
-import { IconButton, Tooltip, Typography } from "@mui/material";
-import { ArrowForward, InfoOutlined } from "@mui/icons-material";
+import { IconButton, Typography } from "@mui/material";
+import { ArrowForward } from "@mui/icons-material";
 import SwapVertOutlinedIcon from "@mui/icons-material/SwapVertOutlined";
 import daiLog from "@public/images/logos/dai.png";
 import theme from "styles/theme/theme";
@@ -40,6 +40,10 @@ const CHAIN_ID = process.env.CHAIN_ID || 5;
 
 // Dinamic Components (with no SSR)
 const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
+  ssr: false,
+});
+
+const BalanceBox = dynamic(() => import("./BalanceBox"), {
   ssr: false,
 });
 
@@ -61,14 +65,17 @@ const liquidTokens: ISwappingToken[] = [
 ];
 
 export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
-  const [sourceInput, setSourceInput] = useState("0");
-  const [targetInput, setTargetInput] = useState("0");
+  const [sourceInput, setSourceInput] = useState("");
+  const [targetInput, setTargetInput] = useState("");
   const [spendableHoldings, setSpendingHoldings] = useState("0");
   const [sellableHoldings, setSellableHoldings] = useState("0");
   const [modalMessage, setModalMessage] = useState("");
   const [swapped, setSwapped] = useState(false);
   const [transactionUrl, setTransactionUrl] = useState("");
   const [hasApprovedDai, setHasApprovedDai] = useState(false);
+
+  const [newMeTokenBalance, setNewMeTokenBalance] = useState<any>();
+
   const { daiBalance, meTokenBalance, updateBalances } = balances;
 
   const { isConnected } = useAuth();
@@ -107,6 +114,11 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
       ]);
       const hasApproved = daiAllowance !== "0";
       setHasApprovedDai(hasApproved);
+
+      setNewMeTokenBalance(meTokenBalance);
+
+      // console.log("NEW BALANCE: ", meTokenBalance)
+
       const sellableHoldingsUSD = await calculateAssetsReturned(
         metoken.address,
         metokenBalance,
@@ -117,6 +129,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         metokenBalance,
         metoken.ownerAddress,
       );
+      console.log(sellableHoldings);
+      console.log(spendableHoldings);
       setSellableHoldings(
         formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
       );
@@ -132,7 +146,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
       setSourceToken(liquidTokens[0]);
     })();
     // eslint-disable-next-line
-  }, [provider, address, isConnected, VAULT_CONTRACT]);
+  }, [metoken, provider, address, isConnected, VAULT_CONTRACT, pathname]);
 
   const handleBuy = async () => {
     if (!(address && provider)) return;
@@ -400,71 +414,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         />
       </Styled.TokenSwapContainer>
 
-      {isConnected && (
-        <Styled.TokenSwapContainer>
-          <Styled.Stat>
-            <Styled.StatLeft>
-              <Typography
-                variant="ui_sm"
-                color={theme.palette.glass600}
-                style={{ lineHeight: "25px" }}
-              >
-                {"Wallet balance"}
-              </Typography>
-              <Tooltip title="Your balance of this token in your wallet">
-                <IconButton sx={{ p: "0", ml: "6px" }}>
-                  <InfoOutlined style={{ fontSize: ".7em" }} />
-                </IconButton>
-              </Tooltip>
-            </Styled.StatLeft>
-            <Typography variant="ui_sm" color={theme.palette.glass900}>
-              {formatNumber(formattedTargetTokenBalance)}&nbsp;{metoken.symbol}
-            </Typography>
-          </Styled.Stat>
-
-          <Styled.Stat>
-            <Styled.StatLeft>
-              <Typography
-                variant="ui_sm"
-                color={theme.palette.glass400}
-                style={{ lineHeight: "25px" }}
-              >
-                Your {metoken.symbol} claim value
-              </Typography>
-              <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                <IconButton sx={{ p: "0", ml: "6px" }}>
-                  <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
-                </IconButton>
-              </Tooltip>
-            </Styled.StatLeft>
-            <Typography variant="ui_sm" color={theme.palette.glass400}>
-              ${spendableHoldings}
-            </Typography>
-          </Styled.Stat>
-
-          <ShouldRender condition={!isOwner}>
-            <Styled.Stat>
-              <Styled.StatLeft>
-                <Typography
-                  variant="ui_sm"
-                  color={theme.palette.glass400}
-                  style={{ lineHeight: "25px" }}
-                >
-                  Your {metoken.symbol} sell value
-                </Typography>
-                <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
-                  <IconButton sx={{ p: "0", ml: "6px" }}>
-                    <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
-                  </IconButton>
-                </Tooltip>
-              </Styled.StatLeft>
-              <Typography variant="ui_sm" color={theme.palette.glass400}>
-                ${sellableHoldings}
-              </Typography>
-            </Styled.Stat>
-          </ShouldRender>
-        </Styled.TokenSwapContainer>
-      )}
+      {isConnected && <BalanceBox metoken={metoken} isOwner={isOwner} />}
     </>
   );
 };

@@ -6,16 +6,16 @@ export const Change = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.green400,
 }));
 
-export const ChartOverlay = styled("div")(() => ({
-  position: "absolute",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  marginBottom: "32px",
-  marginLeft: "32px",
-  zIndex: 100,
-  inset: 0,
-}));
+// export const ChartOverlay = styled("div")(() => ({
+//   position: "absolute",
+//   display: "flex",
+//   justifyContent: "center",
+//   alignItems: "center",
+//   marginBottom: "32px",
+//   marginLeft: "32px",
+//   zIndex: 100,
+//   inset: 0,
+// }));
 
 export const DataTypes = styled("div")(() => ({
   display: "flex",
@@ -62,18 +62,18 @@ export const DataValueSection = styled("div")(() => ({
   gap: "8px",
 }));
 
-export const OverlayContent = styled(Typography)<TypographyProps>(({ theme }) => ({
-  ...theme.typography.ui_text5,
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  gridGap: "8px",
-  "& > img": {
-    height: "45px",
-    width: "45px",
-  },
-}));
+// export const OverlayContent = styled(Typography)<TypographyProps>(({ theme }) => ({
+//   ...theme.typography.ui_text5,
+//   display: "flex",
+//   flexDirection: "column",
+//   justifyContent: "center",
+//   alignItems: "center",
+//   gridGap: "8px",
+//   "& > img": {
+//     height: "45px",
+//     width: "45px",
+//   },
+// }));
 
 export const Timeframes = styled("div")(() => ({
   display: "flex",
@@ -153,3 +153,35 @@ export const Description = styled(Typography)<TypographyProps>(({ theme }) => ({
 //     cursor: 'pointer',
 //   },
 // }));
+
+export const ChartOverlay = styled("div")(({}) => ({
+  position: "absolute",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 100,
+  inset: 0,
+  backdropFilter: "blur(1px)",
+  width: "100%",
+}));
+
+export const OverlayContent = styled("div")(({ theme }) => ({
+  ...theme.typography.ui_text5,
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  gridGap: "8px",
+  "& > img": {
+    height: "45px",
+    width: "45px",
+  },
+}));
+
+export const OverlayTitle = styled("div")(({ theme }) => ({
+  ...theme.typography.p_text5,
+}));
+
+export const OverlayDescription = styled("div")(({ theme }) => ({
+  ...theme.typography.p_sm,
+}));
