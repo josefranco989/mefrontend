@@ -70,16 +70,28 @@ export const ResultLeft = styled("div")(({}) => ({
 export const TvlContainer = styled("div")(({}) => ({
   display: "flex",
   gap: "4px",
+  alignItems: "center",
 }));
 
-export const SearchKey = styled(Typography)<TypographyProps>(({ theme }) => ({
+export const SearchKey = styled("div")(({ theme }) => ({
+  ...theme.typography.ui_text5,
   color: theme.palette.glass900,
 }));
 
-export const StatusText = styled(Typography)<TypographyProps>(({ theme }) => ({
+// export const SearchKey = styled(Typography)<TypographyProps>(({ theme }) => ({
+//   color: theme.palette.glass900,
+// }));
+
+export const StatusText = styled("div")(({ theme }) => ({
+  ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   padding: "16px 24px",
 }));
+
+// export const StatusText = styled(Typography)<TypographyProps>(({ theme }) => ({
+//   color: theme.palette.glass400,
+//   padding: "16px 24px",
+// }));
 
 export const Symbol = styled(Typography)<TypographyProps>(({ theme }) => ({
   color: theme.palette.glass600,

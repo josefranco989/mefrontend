@@ -57,10 +57,12 @@ export default function SearchBox() {
                     width={40}
                     image={parseIpfsImage(user.image)}
                   />
-                  <Styled.SearchKey variant="ui_text5">
-                    {user.username || formatAddress(user.address, "")}
-                  </Styled.SearchKey>
-                  <Styled.Symbol variant="ui_sm">${user.symbol}</Styled.Symbol>
+                  <div>
+                    <Styled.SearchKey>
+                      {user.username || formatAddress(user.address, "")}
+                    </Styled.SearchKey>
+                    <Styled.Symbol>${user.symbol}</Styled.Symbol>
+                  </div>
                 </Styled.ResultLeft>
                 <Styled.TvlContainer>
                   <Styled.Tvl variant="ui_text5">${formatNumber(user.tvl)}</Styled.Tvl>
