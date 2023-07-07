@@ -84,7 +84,7 @@ const ProfileSettings = () => {
           label="Username"
           placeholder="Vitalik Butin"
           onChange={setProfileInputs}
-          name={"bio"}
+          name={"username"}
           value={profileInput.username}
         />
         <CustomInput
