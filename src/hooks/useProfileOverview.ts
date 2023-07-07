@@ -1,4 +1,4 @@
-import { getUsers } from "api/users";
+import { getMigrationStatus, getPublicProfile } from "api/users";
 import { useWallet } from "./useWallet";
 import { utils } from "ethers";
 import { getProfileOverview } from "graphql/getProfileOverview";
@@ -6,13 +6,14 @@ import follow from "images/follow.svg";
 import { ProfileLocation } from "Locations";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { formatNumber } from "utilities/helpers";
+import { formatNumber, getOrbisProfileByAddress, parseIpfsImage } from "utilities/helpers";
 import { calculatePercentageChange } from "utilities/helpers";
 import { ADDRESS_ZERO } from "web3/constants";
-import { calculateBurnedReturnByOwner } from "web3/metoken";
 import { useAuth } from "contexts/Auth";
+import { useFoundryContract } from "./contracts/useFoundryContract";
 
 const DIAMOND_CONTRACT = process.env.NEXT_PUBLIC_DIAMOND_CONTRACT;
+const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || "5";
 
 export const useProfileOverview = (
   refresh = 0,
@@ -23,13 +24,12 @@ export const useProfileOverview = (
   // TODO: Add type
   profileData: any;
 } => {
-  const { orbisProfile } = useAuth();
+  const { userMeToken } = useAuth();
 
   // const { metoken: token } = useGlobalState();
 
-  const token = orbisProfile?.metoken;
+  const token = userMeToken;
 
-  const chainId = process.env.NEXT_PUBLIC_CHAIN_ID || 5;
   const { provider } = useWallet();
   // const history = useHistory();
   const history = useRouter();
@@ -41,6 +41,8 @@ export const useProfileOverview = (
     holdings: null,
   });
 
+  const { calculateAssetsReturned } = useFoundryContract();
+
   const fetchData = useCallback(async () => {
     if (!chainId || !DIAMOND_CONTRACT || !provider) return;
     try {
@@ -48,7 +50,7 @@ export const useProfileOverview = (
       const profile = await getProfileOverview(
         +chainId,
         user.toLowerCase(),
-        token?.address || ADDRESS_ZERO,
+        token?.id || ADDRESS_ZERO,
         1,
       );
 
@@ -58,26 +60,21 @@ export const useProfileOverview = (
         const metoken = parseMetokenData(profile.user?.metoken, profile.before);
         const owners = await parseTokenOwners(profile.user?.holdings);
         // TODO: Add type
-
         let holdings = profile.user?.holdings
           ? await Promise.all(
               // TODO: Add type
               profile.user?.holdings?.map(async (holding: any) => {
                 const sellable = utils.formatEther(
-                  await calculateBurnedReturnByOwner(
-                    provider,
+                  await calculateAssetsReturned(
                     holding.token.id,
                     utils.parseEther(holding.state.amount),
-                    DIAMOND_CONTRACT,
                     profile.user?.id || ADDRESS_ZERO,
                   ),
                 );
                 const spendable = utils.formatEther(
-                  await calculateBurnedReturnByOwner(
-                    provider,
+                  await calculateAssetsReturned(
                     holding.token.id,
                     utils.parseEther(holding.state.amount),
-                    DIAMOND_CONTRACT,
                     holding.token.owner.id || ADDRESS_ZERO,
                   ),
                 );
@@ -86,6 +83,9 @@ export const useProfileOverview = (
                 //   profile.currencyPriceCandles,
                 //   true,
                 // );
+                const ownerProfile = owners.find(
+                  item => item.address.toLowerCase() === holding.token.owner.id.toLowerCase(),
+                );
                 return {
                   // TODO: Add follow function here
                   actions: [{ image: follow, onChange: () => null }],
@@ -99,9 +99,9 @@ export const useProfileOverview = (
                   spendable,
                   user: {
                     address: holding.token.owner.id,
-                    image: owners[holding.token.owner.id]?.image || "",
+                    image: parseIpfsImage(ownerProfile?.pfp || ""),
                     onChange: () => history.push(ProfileLocation(holding.token.owner.id)),
-                    text: owners[holding.token.owner.id]?.name || holding.token.owner.id,
+                    text: ownerProfile?.username || holding.token.owner.id,
                   },
                 };
               }),
@@ -180,7 +180,12 @@ const parseMetokenData = (metoken: any, beforeStates: any) => {
 const parseTokenOwners = async (holdings: any) => {
   // TODO: Add type
   const ownerAddresses = holdings.map((holding: any) => holding.token.owner.id);
-  const res = await getUsers(ownerAddresses);
-  // const data = await res.json();
-  return res.users;
+  const profiles = await Promise.all(
+    ownerAddresses.map(async (item: string) => {
+      const hasMigrated = await getMigrationStatus(item);
+      if (hasMigrated) return await getOrbisProfileByAddress(item);
+      return await getPublicProfile(item);
+    }),
+  );
+  return profiles;
 };
