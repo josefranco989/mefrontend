@@ -194,8 +194,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       username: newProfile.username || orbisProfile?.username || "",
       description: newProfile.description || orbisProfile?.description || "",
       pfp: newProfile.pfp || orbisProfile?.pfp || "",
-      github: newProfile.github || orbisProfile?.github || "",
-      twitter: newProfile.twitter || orbisProfile?.twitter || "",
+      github: newProfile.github !== undefined ? newProfile.github : orbisProfile?.github || "",
+      twitter: newProfile.twitter !== undefined ? newProfile.twitter : orbisProfile?.twitter || "",
       cover: newProfile.cover || orbisProfile?.cover || "",
       services: newProfile.services || orbisProfile?.services || [],
     };
@@ -210,7 +210,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       cover: data.cover,
       github: data.github,
       twitter: data.twitter,
-
       services: data.services || [],
       ens: data.ens,
       metoken: publicProfile?.metoken,
