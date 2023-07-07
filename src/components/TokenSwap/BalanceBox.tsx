@@ -7,6 +7,7 @@ import { calculateAssetsReturned, formatCurrency, formatNumber } from "utilities
 import { getBalance } from "web3/balance";
 import { useWallet } from "hooks/useWallet";
 import { BigNumber } from "ethers";
+import { useBalances } from "hooks/contracts/useBalances";
 
 const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
   const { provider, address } = useWallet();
@@ -14,6 +15,8 @@ const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
   const [balance, setBalance] = useState("0.0");
   const [spendableHoldings, setSpendingHoldings] = useState("0");
   const [sellableHoldings, setSellableHoldings] = useState("0");
+
+  const { daiBalance, meTokenBalance } = useBalances(metoken.address);
 
   useEffect(() => {
     const fetchBalance = async () => {
@@ -47,7 +50,7 @@ const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
       }
     };
     fetchBalance();
-  }, [metoken]);
+  }, [metoken, daiBalance, meTokenBalance]);
   return (
     <>
       <Styled.TokenSwapContainer>

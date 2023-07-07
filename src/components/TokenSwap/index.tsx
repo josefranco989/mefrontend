@@ -168,6 +168,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         toast.error("Mint transaction failed");
         return;
       }
+      const receipt = await tx.wait(2);
+      await updateBalances();
       setTransactionUrl(getTransactionUrl(Number(CHAIN_ID), tx.hash));
       const dbPendingTx = await createBuyTransaction({
         to: metoken.ownerAddress,
@@ -175,12 +177,12 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         hash: tx.hash,
       });
       if (!dbPendingTx) console.log("Failed to create db record for transaction");
-      const receipt = await tx.wait(2);
+      // const receipt = await tx.wait(2);
       if (receipt && dbPendingTx) {
         const dbCompleteTx = await completeTransaction({ hash: dbPendingTx.hash });
         if (!dbCompleteTx) console.log("Failed to update pending transaction in db");
       }
-      await updateBalances();
+      // await updateBalances();
       toast.success(`Minted ${sourceInput} ${metoken.symbol}`);
       setSourceInput("0");
     } catch (error) {
@@ -204,6 +206,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         return;
       }
       setTransactionUrl(getTransactionUrl(Number(CHAIN_ID), tx.hash));
+
       const dbPendingTx = await createSellTransaction({
         to: metoken.ownerAddress,
         from: address,
