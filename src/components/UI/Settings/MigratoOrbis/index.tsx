@@ -28,6 +28,8 @@ export const MigrateToOrbis: FC = () => {
         pfp: publicProfile?.pfp || "",
         cover: publicProfile?.cover || "",
         ens: publicProfile?.ens || "",
+        github: publicProfile?.github || "",
+        twitter: publicProfile?.twitter || "",
         metoken: publicProfile?.metoken || {
           address: _metoken?.id || "",
           name: _metoken?.name || "",

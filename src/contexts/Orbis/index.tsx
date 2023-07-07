@@ -128,7 +128,7 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       }
     },
     // eslint-disable-next-line
-    [migrationStatus],
+    [migrationStatus, isConnected],
   );
 
   // Gets did of the user being followed

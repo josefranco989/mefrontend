@@ -7,6 +7,7 @@ import { useProfileOverview } from "hooks/useProfileOverview";
 import { useWallet } from "hooks/useWallet";
 import { ADDRESS_ZERO } from "web3/constants";
 import { PortfolioSkeleton } from "components/UI/Portfolio/PortfolioSkeleton";
+import { withAuth } from "hoc";
 
 const Portfolio = () => {
   const { address } = useWallet();
@@ -39,4 +40,4 @@ const Portfolio = () => {
   );
 };
 
-export default Portfolio;
+export default withAuth(Portfolio);

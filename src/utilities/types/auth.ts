@@ -18,6 +18,8 @@ export interface IPublicProfile {
   username: string;
   description: string;
   pfp: string;
+  github: string;
+  twitter: string;
   cover: string;
   services: IService[];
   metoken: IMetokenConfig;
