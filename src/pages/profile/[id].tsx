@@ -91,7 +91,11 @@ const Profile = (props: ProfileProps) => {
           />
           {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
+              <TokenSwap
+                metoken={{ ...meToken, image: profile?.pfp }}
+                balances={balances}
+                profile={profile}
+              />
             </ProfilePageTokenSwapContainer>
           )}
           <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
@@ -119,7 +123,11 @@ const Profile = (props: ProfileProps) => {
         <ProfilePageContainerRight>
           {sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap metoken={{ ...meToken, image: profile?.pfp }} balances={balances} />
+              <TokenSwap
+                metoken={{ ...meToken, image: profile?.pfp }}
+                balances={balances}
+                profile={profile}
+              />
             </ProfilePageTokenSwapContainer>
           )}
         </ProfilePageContainerRight>

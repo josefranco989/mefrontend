@@ -33,6 +33,7 @@ import { getTransactionUrl } from "web3/helpers";
 import * as Styled from "./styles";
 import makeBlockie from "ethereum-blockies-base64";
 import { IUseBalances } from "hooks/contracts/useBalances";
+import { IOrbisProfile } from "utilities/types";
 
 const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO;
 const VAULT_CONTRACT = process.env.NEXT_PUBLIC_VAULT_CONTRACT || ADDRESS_ZERO;
@@ -50,6 +51,7 @@ const BalanceBox = dynamic(() => import("./BalanceBox"), {
 interface TokenSwapProps {
   metoken: IMetokenDetails;
   balances: IUseBalances;
+  profile: IOrbisProfile | null;
 }
 
 interface ISwappingToken extends Omit<IMetokenConfig, "name"> {
@@ -64,7 +66,7 @@ const liquidTokens: ISwappingToken[] = [
   },
 ];
 
-export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
+export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) => {
   const [sourceInput, setSourceInput] = useState("");
   const [targetInput, setTargetInput] = useState("");
   const [spendableHoldings, setSpendingHoldings] = useState("0");
@@ -417,7 +419,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances }) => {
         />
       </Styled.TokenSwapContainer>
 
-      {isConnected && <BalanceBox metoken={metoken} isOwner={isOwner} />}
+      {isConnected && <BalanceBox metoken={metoken} isOwner={isOwner} profile={profile} />}
     </>
   );
 };

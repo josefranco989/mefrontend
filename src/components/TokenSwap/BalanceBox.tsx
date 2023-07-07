@@ -8,8 +8,17 @@ import { getBalance } from "web3/balance";
 import { useWallet } from "hooks/useWallet";
 import { BigNumber } from "ethers";
 import { useBalances } from "hooks/contracts/useBalances";
+import { IOrbisProfile } from "utilities/types";
 
-const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
+const BalanceBox = ({
+  metoken,
+  isOwner,
+  profile,
+}: {
+  metoken: any;
+  isOwner: any;
+  profile: IOrbisProfile | null;
+}) => {
   const { provider, address } = useWallet();
   const [isLoading, setIsLoading] = useState(false);
   const [balance, setBalance] = useState("0.0");
@@ -19,6 +28,7 @@ const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
   const { daiBalance, meTokenBalance } = useBalances(metoken.address);
 
   useEffect(() => {
+    console.log(metoken, profile);
     const fetchBalance = async () => {
       if (address) {
         setIsLoading(true);
@@ -92,7 +102,14 @@ const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
                 >
                   Your {metoken.symbol} spend value
                 </Typography>
-                <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                <Tooltip
+                  title={
+                    <>
+                      The amount of DAI that {profile?.username} will receive if you send them all
+                      the {metoken.symbol} in your wallet
+                    </>
+                  }
+                >
                   <IconButton sx={{ p: "0", ml: "6px" }}>
                     <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
                   </IconButton>
@@ -116,7 +133,17 @@ const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
                 >
                   Your {metoken.symbol} sell value
                 </Typography>
-                <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                <Tooltip
+                  title={
+                    <>
+                      The amount of DAI that you will receive if you sell all the {metoken.symbol}{" "}
+                      in your wallet. <br />
+                      <br /> * Note: you will receive 20% less DAI by selling all the{" "}
+                      {metoken.symbol} in your wallet than if you choose to spend it with{" "}
+                      {profile?.username}.
+                    </>
+                  }
+                >
                   <IconButton sx={{ p: "0", ml: "6px" }}>
                     <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
                   </IconButton>
@@ -144,7 +171,14 @@ const BalanceBox = ({ metoken, isOwner }: { metoken: any; isOwner: any }) => {
                 >
                   Your {metoken.symbol} claim value
                 </Typography>
-                <Tooltip title="The value that an amount of meTokens can be redeemed for by its issuer">
+                <Tooltip
+                  title={
+                    <>
+                      The amount of DAI you can redeem in exchange for the {metoken.symbol} in your
+                      wallet
+                    </>
+                  }
+                >
                   <IconButton sx={{ p: "0", ml: "6px" }}>
                     <InfoOutlined style={{ fontSize: ".7em", color: theme.palette.glass400 }} />
                   </IconButton>
