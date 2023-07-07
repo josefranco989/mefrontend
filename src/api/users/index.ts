@@ -10,15 +10,6 @@ export const fetchUsers = async (first: number, skip: number) => {
   return response.data;
 };
 
-export const getUsers = async (users: string[]) => {
-  const usersString = users.join(",");
-  const response = await axiosClient.get(`users/?users=${usersString}`);
-  // const response = await axios.get(
-  //   `https://metokens-v2-server-dev.herokuapp.com/users/?users=${usersString}`,
-  // );
-  return response.data;
-};
-
 export const uploadImage = async (files: FileList | File[]) => {
   const filesArr: (string | Blob)[] = Array.from(files);
   const formData = new FormData();
