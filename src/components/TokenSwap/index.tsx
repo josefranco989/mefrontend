@@ -131,14 +131,14 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
         metokenBalance,
         metoken.ownerAddress,
       );
-      console.log(sellableHoldings);
-      console.log(spendableHoldings);
+
       setSellableHoldings(
         formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
       );
       setSpendingHoldings(
         formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
       );
+
       const swappingToken: ISwappingToken = {
         address: metoken.address,
         image: metoken.image || "",

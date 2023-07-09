@@ -28,7 +28,6 @@ const BalanceBox = ({
   const { daiBalance, meTokenBalance } = useBalances(metoken.address);
 
   useEffect(() => {
-    console.log(metoken, profile);
     const fetchBalance = async () => {
       if (address) {
         setIsLoading(true);
