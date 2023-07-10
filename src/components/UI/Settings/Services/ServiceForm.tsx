@@ -118,7 +118,8 @@ export const ServiceForm: FC<IServiceFormProps> = ({
           symbol={metoken?.symbol}
           label="Minimum amount"
           onChange={setServiceInputs}
-          value={serviceInput.cost}
+          value={serviceInput.cost === 0 ? "" : serviceInput.cost}
+          placeholder="0.0"
           name={"cost"}
           rightComponent={() => (
             <JsxDropdown options={options} selected={tokenOption} setSelected={setTokenOption} />
@@ -132,10 +133,11 @@ export const ServiceForm: FC<IServiceFormProps> = ({
           label="Minimum amount"
           onChange={setServiceInputs}
           name={"cost"}
+          value={serviceInput.cost === 0 ? "" : serviceInput.cost}
+          placeholder="0.0"
           rightComponent={() => (
             <JsxDropdown options={options} selected={tokenOption} setSelected={setTokenOption} />
           )}
-          value={serviceInput.cost}
           type="number"
         />
       )}

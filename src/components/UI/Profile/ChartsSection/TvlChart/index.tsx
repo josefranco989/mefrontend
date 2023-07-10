@@ -10,9 +10,13 @@ import { useMediaQuery, Tooltip as MuiTooltip, IconButton } from "@mui/material"
 import { breakpoints } from "styles/theme";
 import {
   Change,
+  ChartOverlay,
   DataLabel,
   DataTypes,
   DataValueSection,
+  OverlayContent,
+  OverlayDescription,
+  OverlayTitle,
   TimeFrames,
   TopSection,
   Value,
@@ -57,6 +61,9 @@ const StepLineChart = ({
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
   const [data, setData] = useState<any>(firstLoadData);
+  const [loading, setLoading] = useState(false);
+
+  const isDataEmpty = !data;
 
   const yAxisMargin = useMemo(() => {
     const ctx = document.createElement("canvas").getContext("2d");
@@ -72,6 +79,7 @@ const StepLineChart = ({
   }, [data, yKey]);
 
   const handleChangeTimeframe = async (frame: string) => {
+    setLoading(true);
     setTimeframe(frame);
     const { data } = await fetchTokenHistory({
       refresh: 0,
@@ -80,6 +88,7 @@ const StepLineChart = ({
       metoken,
     });
     setData(data?.candles);
+    setLoading(false);
   };
 
   const CustomTooltip = (props: {
@@ -150,8 +159,27 @@ const StepLineChart = ({
         style={{
           height: `${height}px`,
           width: width ? `${width}px` : "100%",
+          position: "relative",
         }}
       >
+        {loading && (
+          <ChartOverlay>
+            <OverlayContent>
+              <img alt="Logo" src={"/images/logos/me.svg"} />
+              <div>Loading...</div>
+            </OverlayContent>
+          </ChartOverlay>
+        )}
+
+        {isDataEmpty && !loading && (
+          <ChartOverlay>
+            <OverlayContent>
+              <OverlayTitle>Not enough data</OverlayTitle>
+              <OverlayDescription>There is no data to display on this chart</OverlayDescription>
+            </OverlayContent>
+          </ChartOverlay>
+        )}
+
         <AutoSizer>
           {({ width }) => (
             <LineChart
