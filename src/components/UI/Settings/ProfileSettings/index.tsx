@@ -37,6 +37,18 @@ const ProfileSettings = () => {
     setProfileInput({ ...profileInput, [name]: value });
   };
 
+  const cleanGithubInput = (input: string) => {
+    if (input.includes("github.com/")) return input.split("github.com/")[1];
+    if (input.startsWith("@")) return input.substring(1);
+    return input;
+  };
+
+  const cleanTwitterInput = (input: string) => {
+    if (input.includes("twitter.com/")) return input.split("twitter.com/")[1];
+    if (input.startsWith("@")) return input.substring(1);
+    return input;
+  };
+
   const handleUpdateProfile = async () => {
     try {
       setUpdating(true);
@@ -45,8 +57,8 @@ const ProfileSettings = () => {
         pfp: avatar,
         cover: cover,
         username: profileInput.username,
-        github: profileInput.github,
-        twitter: profileInput.twitter,
+        github: cleanGithubInput(profileInput.github),
+        twitter: cleanTwitterInput(profileInput.twitter),
         description: profileInput.bio,
       });
       toast.success("Profile updated successfully.");
