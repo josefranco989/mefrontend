@@ -1,3 +1,4 @@
+import { Typography, TypographyProps } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { breakpoints } from "styles/theme";
 
@@ -67,13 +68,17 @@ export const ProfileItems = styled("div")(({}) => ({
 }));
 
 export const SocialContainer = styled("a")(({ theme }) => ({
-  ...theme.typography.ui_sm,
-  alignItems: "center",
-  color: theme.palette.glass900,
   display: "flex",
+  alignItems: "center",
+  ...theme.typography.ui_sm,
   gap: "8px",
 }));
 
 export const SocialIcon = styled("img")(({}) => ({
   cursor: "pointer",
+}));
+
+export const SocialText = styled(Typography)<TypographyProps>(({ theme }) => ({
+  ...theme.typography.ui_sm,
+  color: theme.palette.glass900,
 }));

@@ -11,6 +11,8 @@ export interface IInitializeUserArgs {
     symbol: string;
   };
   ens?: string;
+  github?: string;
+  twitter?: string;
   pfp?: string;
   cover?: string;
 }
@@ -22,6 +24,8 @@ export interface IUpdateUserArgs {
   services?: IService[];
   pfp?: string;
   cover?: string;
+  github?: string;
+  twitter?: string;
   description?: string;
   role?: Role;
 }

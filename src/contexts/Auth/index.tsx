@@ -194,6 +194,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       username: newProfile.username || orbisProfile?.username || "",
       description: newProfile.description || orbisProfile?.description || "",
       pfp: newProfile.pfp || orbisProfile?.pfp || "",
+      github: newProfile.github !== undefined ? newProfile.github : orbisProfile?.github || "",
+      twitter: newProfile.twitter !== undefined ? newProfile.twitter : orbisProfile?.twitter || "",
       cover: newProfile.cover || orbisProfile?.cover || "",
       services: newProfile.services || orbisProfile?.services || [],
     };
@@ -202,15 +204,14 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     setOrbisProfile(data);
     setPublicProfile({
       ...publicProfile,
-      id: publicProfile.id || "",
-      userId: publicProfile.userId || "",
-      address: publicProfile.address || "",
-      username: data.username || "",
-      description: data.description || "",
-      pfp: data.pfp || "",
-      cover: data.cover || "",
+      username: data.username,
+      description: data.description,
+      pfp: data.pfp,
+      cover: data.cover,
+      github: data.github,
+      twitter: data.twitter,
       services: data.services || [],
-      ens: data.ens || "",
+      ens: data.ens,
       metoken: publicProfile?.metoken,
     });
   };
@@ -244,6 +245,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
       username: newProfile.username,
       description: newProfile.description,
       pfp: newProfile.pfp || "",
+      github: newProfile.github || "",
+      twitter: newProfile.twitter || "",
       cover: newProfile.cover || "",
       services: [],
       metoken: {
@@ -257,19 +260,18 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     setOrbisProfile(data);
     setPublicProfile({
       ...publicProfile,
-      id: publicProfile.id || "",
-      userId: publicProfile.userId || "",
-      address: newProfile.address,
-      ens: newProfile.ens || "",
-      username: newProfile.username,
-      description: newProfile.description,
-      pfp: newProfile.pfp || "",
-      cover: newProfile.cover || "",
+      ens: data.ens,
+      username: data.username,
+      description: data.description,
+      pfp: data.pfp,
+      cover: data.cover,
+      github: data.github,
+      twitter: data.twitter,
       services: [],
       metoken: {
-        address: newProfile.metoken.address,
-        name: newProfile.metoken.name,
-        symbol: newProfile.metoken.symbol,
+        address: data.metoken.address,
+        name: data.metoken.name,
+        symbol: data.metoken.symbol,
       },
     });
   };

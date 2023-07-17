@@ -3,7 +3,6 @@ import { Button } from "components/Button";
 import { useAuth } from "contexts/Auth";
 import { useWallet } from "hooks/useWallet";
 import { formatCurrency, parseCurrencyAsBigNumber } from "utilities/helpers";
-import { ADDRESS_ZERO } from "web3/constants";
 import { IServiceRowProps } from "./types";
 import caret from "@public/images/icons/caret.svg";
 import * as Styled from "./styles";
@@ -25,7 +24,8 @@ export const ServiceRow: FC<IServiceRowProps> = ({
   const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
 
   useEffect(() => {
-    if (!metoken || !provider) return;
+    // console.log("EACH SERVICE: ", service)
+    if (!metoken || !provider || !address) return;
     (async () => {
       const res =
         token === "DAI"
@@ -33,7 +33,7 @@ export const ServiceRow: FC<IServiceRowProps> = ({
           : await calculateAssetsReturned(
               metoken.address,
               parseCurrencyAsBigNumber(cost, metoken.symbol),
-              address || ADDRESS_ZERO,
+              address,
             );
       const formattedCurrency = formatCurrency(res.toString(), token);
       setCollateralAmount(formattedCurrency);
@@ -51,15 +51,15 @@ export const ServiceRow: FC<IServiceRowProps> = ({
         <Styled.RowRight>
           {token === "DAI" ? (
             <Styled.RightCost>
-              <Styled.CostMetoken>${cost.toFixed(2)} USD</Styled.CostMetoken>
-              <Styled.CostUsd>
-                {Number(collateralAmount).toFixed(2)} ${token}
-              </Styled.CostUsd>
+              <Styled.CostMetoken>
+                {Number(collateralAmount).toFixed(2)} {metoken?.symbol}
+              </Styled.CostMetoken>
+              <Styled.CostUsd>${cost.toFixed(2)} USD</Styled.CostUsd>
             </Styled.RightCost>
           ) : (
             <Styled.RightCost>
               <Styled.CostMetoken>
-                {cost.toFixed(2)} ${token}
+                {cost.toFixed(2)} {token}
               </Styled.CostMetoken>
               <Styled.CostUsd>${Number(collateralAmount).toFixed(2)} USD</Styled.CostUsd>
             </Styled.RightCost>

@@ -250,6 +250,8 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
                   ensName={ensName}
                   id={id}
                   metoken={token}
+                  github={profile.github || ""}
+                  twitter={profile.twitter || ""}
                   // socialLinks={socialLinks}
                 />
               </ProfileActionsAndSocialsContainer>
@@ -261,6 +263,8 @@ const ProfileContainer = ({ profile, token, id }: ProfileHeaderProps) => {
                   ensName={ensName}
                   id={id}
                   metoken={token}
+                  github={profile.github || ""}
+                  twitter={profile.twitter || ""}
                   // socialLinks={socialLinks}
                 />
                 <ProfileBio bio={profile?.description} />

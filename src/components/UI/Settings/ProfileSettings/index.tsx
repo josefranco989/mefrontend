@@ -1,3 +1,4 @@
+import { ChangeEvent, useState } from "react";
 import { useMediaQuery } from "@mui/material";
 import {
   ProfileWrapper,
@@ -12,7 +13,6 @@ import PictureInput from "components/Input/PictureInput";
 import CustomInput from "components/Input/CustomInput";
 import Button from "components/Button";
 import { useAuth } from "contexts/Auth";
-import { ChangeEvent, useMemo, useState } from "react";
 import { IProfileInput } from "./types";
 import { toast } from "react-toastify";
 
@@ -24,8 +24,8 @@ const ProfileSettings = () => {
   const [profileInput, setProfileInput] = useState<IProfileInput>({
     username: orbisProfile?.username || "",
     bio: orbisProfile?.description || "",
-    github: "",
-    twitter: "",
+    github: orbisProfile?.github || "",
+    twitter: orbisProfile?.twitter || "",
   });
   const [avatar, setAvatar] = useState(orbisProfile?.pfp || "");
   const [cover, setCover] = useState(orbisProfile?.cover || "");
@@ -38,10 +38,6 @@ const ProfileSettings = () => {
   };
 
   const handleUpdateProfile = async () => {
-    if (!hasChanged) {
-      toast.info("Profile updated successfully.");
-      return;
-    }
     try {
       setUpdating(true);
       await updateProfile({
@@ -49,6 +45,8 @@ const ProfileSettings = () => {
         pfp: avatar,
         cover: cover,
         username: profileInput.username,
+        github: profileInput.github,
+        twitter: profileInput.twitter,
         description: profileInput.bio,
       });
       toast.success("Profile updated successfully.");
@@ -60,15 +58,6 @@ const ProfileSettings = () => {
       setUpdating(false);
     }
   };
-
-  const hasChanged = useMemo(
-    () =>
-      profileInput.username !== (orbisProfile?.username || "") ||
-      profileInput.bio !== (orbisProfile?.description || "") ||
-      avatar !== (orbisProfile?.pfp || "") ||
-      cover !== (orbisProfile?.cover || ""),
-    [orbisProfile, profileInput.username, profileInput.bio, avatar, cover],
-  );
 
   return (
     <ProfileWrapper>
@@ -84,7 +73,7 @@ const ProfileSettings = () => {
           label="Username"
           placeholder="Vitalik Butin"
           onChange={setProfileInputs}
-          name={"bio"}
+          name={"username"}
           value={profileInput.username}
         />
         <CustomInput

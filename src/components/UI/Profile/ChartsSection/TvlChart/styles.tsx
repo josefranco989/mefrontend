@@ -50,3 +50,35 @@ export const TimeFrames = styled("div")(({}) => ({
     margin: "0px",
   },
 }));
+
+export const ChartOverlay = styled("div")(({}) => ({
+  position: "absolute",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  zIndex: 100,
+  inset: 0,
+  backdropFilter: "blur(1px)",
+  width: "100%",
+}));
+
+export const OverlayContent = styled("div")(({ theme }) => ({
+  ...theme.typography.ui_text5,
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  gridGap: "8px",
+  "& > img": {
+    height: "45px",
+    width: "45px",
+  },
+}));
+
+export const OverlayTitle = styled("div")(({ theme }) => ({
+  ...theme.typography.p_text5,
+}));
+
+export const OverlayDescription = styled("div")(({ theme }) => ({
+  ...theme.typography.p_sm,
+}));

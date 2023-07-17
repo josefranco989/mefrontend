@@ -10,19 +10,10 @@ export const fetchUsers = async (first: number, skip: number) => {
   return response.data;
 };
 
-export const getUsers = async (users: string[]) => {
-  const usersString = users.join(",");
-  const response = await axiosClient.get(`users/?users=${usersString}`);
-  // const response = await axios.get(
-  //   `https://metokens-v2-server-dev.herokuapp.com/users/?users=${usersString}`,
-  // );
-  return response.data;
-};
-
 export const uploadImage = async (files: FileList | File[]) => {
-  const filesArr: (string | Blob)[] = Array.from(files);
+  const filesArr: Blob[] = Array.from(files);
   const formData = new FormData();
-  filesArr.forEach((file: string | Blob, i) => {
+  filesArr.forEach((file: Blob, i) => {
     formData.append("file", file, files[i].name);
   });
   const response = await axiosClient.post<IPFSFile>("/user/upload", formData);
@@ -91,11 +82,6 @@ export const updateProfile = async (updateProfileArgs: IUpdateUserArgs) => {
 
 export const updateSettings = async (updateSettingsArgs: IUpdateSettingsArgs) => {
   const response = await axiosClient.patch<ISettings>("/user/settings", updateSettingsArgs);
-  return response.data;
-};
-
-export const updateProfilePublic = async (updateProfileArgs: IUpdateUserArgs) => {
-  const response = await axiosClient.patch<IUser>("/user/profile-public", updateProfileArgs);
   return response.data;
 };
 
