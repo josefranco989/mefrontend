@@ -171,10 +171,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
     // Burn metokens
     try {
       setModalMessage("Burning meTokens");
-      const tx = await burn(metoken.address, address, sourceInput);
-      console.log("================= LOGS =================");
-      console.log({ tx });
-      console.log("================= LOGS =================");
+      const tx = await burn(metoken.address, sourceInput, address);
       if (!tx) {
         toast.error("Burn transaction failed");
         return;
