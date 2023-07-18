@@ -93,6 +93,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
   const { pathname } = useRouter();
 
   useEffect(() => {
+    console.log("============ LOGS =============");
+    console.log("I RAN 1");
     setSourceToken(liquidTokens[0]);
     setTargetToken({
       address: metoken.address,
@@ -105,6 +107,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
     if (!provider || !address) return;
     if (!isConnected) return;
     (async () => {
+      console.log("============ LOGS =============");
+      console.log("I RAN 2");
       const daiAllowance = await daiContract.allowance(address, VAULT_CONTRACT);
       const hasApproved = daiAllowance !== "0";
       setHasApprovedDai(hasApproved);
@@ -155,6 +159,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
       }
       // await updateBalances();
       toast.success(`Minted ${sourceInput} ${metoken.symbol}`);
+      setModalMessage("");
       setSourceInput("0");
     } catch (error) {
       // eslint-disable-next-line no-console
@@ -191,6 +196,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
       }
       await updateBalances();
       toast.success(`Burned ${sourceInput} ${metoken.symbol}`);
+      setModalMessage("");
       setSourceInput("0");
     } catch (error) {
       // eslint-disable-next-line no-console
