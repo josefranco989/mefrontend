@@ -87,6 +87,9 @@ const createCandles = (states: any, currencyPrices: any): any => {
       date: new Date(currencyPrices[currencyPtr].to * 1000),
       sellRate: states[statePtr].last.sellRate * currencyPrices[currencyPtr].close,
       tvl: states[statePtr].last.tvl * currencyPrices[currencyPtr].close,
+      spendRate: states[statePtr].last.spendRate * currencyPrices[currencyPtr].close,
+      balancePooled: states[statePtr].last.balancePooled * currencyPrices[currencyPtr].close,
+      balanceLocked: states[statePtr].last.balanceLocked * currencyPrices[currencyPtr].close,
     });
     currencyPtr--;
   }
@@ -100,8 +103,11 @@ const formatLatestState = (latestState: any, earliestState: any) => {
     earliestState?.currentRate,
   );
   const sellRateChange = calculatePercentageChange(latestState.sellRate, earliestState?.sellRate);
+  const spendRateChange = calculatePercentageChange(
+    latestState.spendRate,
+    earliestState?.spendRate,
+  );
   const tvlChange = calculatePercentageChange(latestState.tvl, earliestState?.tvl);
-
   const supplyChange = calculatePercentageChange(latestState.supply, earliestState?.supply);
   const balancePooledChange = calculatePercentageChange(
     latestState.balancePooled,
@@ -135,6 +141,10 @@ const formatLatestState = (latestState: any, earliestState: any) => {
     balancePooled: {
       change: balancePooledChange,
       current: latestState.balancePooled,
+    },
+    spendRate: {
+      change: spendRateChange,
+      current: latestState.spendRate,
     },
   };
 };

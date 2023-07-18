@@ -39,6 +39,7 @@ const hourlyTokenHistory = gql`
         supply
         balanceLocked
         balancePooled
+        spendRate
       }
       after: hourlyStates(
         first: $limit
@@ -82,6 +83,7 @@ const dailyTokenHistory = gql`
         supply
         balanceLocked
         balancePooled
+        spendRate
       }
       after: dailyStates(
         first: $limit

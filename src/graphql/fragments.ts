@@ -75,18 +75,26 @@ export const DailyTokenHistoryDetails = gql`
     start
     end
     first {
-      currentRate
       id
+      currentRate
       sellRate
-      totalHolders
       tvl
+      supply
+      balanceLocked
+      balancePooled
+      spendRate
+      totalHolders
     }
     last {
-      currentRate
       id
+      currentRate
       sellRate
-      totalHolders
       tvl
+      supply
+      balanceLocked
+      balancePooled
+      spendRate
+      totalHolders
     }
   }
 `;
@@ -97,11 +105,15 @@ export const HourlyTokenHistoryDetails = gql`
     start
     end
     last {
-      currentRate
       id
+      currentRate
       sellRate
-      totalHolders
       tvl
+      supply
+      balanceLocked
+      balancePooled
+      spendRate
+      totalHolders
     }
   }
 `;
