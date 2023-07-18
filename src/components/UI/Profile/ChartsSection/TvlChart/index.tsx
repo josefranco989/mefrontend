@@ -22,7 +22,6 @@ import {
   Value,
 } from "./styles";
 import { InfoOutlined } from "@mui/icons-material";
-import { fetchTokenHistory } from "hooks/useTokenHistory";
 
 type DataType = {
   change: number;
@@ -33,22 +32,21 @@ type DataType = {
 
 type StepLineChartProps = {
   // TODO: Add type for data
-  firstLoadData: any[] | undefined;
+  data: any[];
   dataTypes: DataType[];
   height?: number;
-  metoken?: any;
   setTimeframe: React.Dispatch<SetStateAction<string>>;
   timeframe: string;
   timeframes: string[];
   width?: number;
   xKey: string;
   yKey: string;
+  // eslint-disable-next-line
+  onTimeframeChange: (frame: string) => Promise<void>;
 };
 
 const StepLineChart = ({
-  // data,
-  firstLoadData,
-  metoken,
+  data,
   height,
   width,
   xKey,
@@ -57,10 +55,10 @@ const StepLineChart = ({
   timeframes,
   timeframe,
   setTimeframe,
+  onTimeframeChange,
 }: StepLineChartProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
 
-  const [data, setData] = useState<any>(firstLoadData);
   const [loading, setLoading] = useState(false);
 
   const isDataEmpty = !data;
@@ -80,14 +78,7 @@ const StepLineChart = ({
 
   const handleChangeTimeframe = async (frame: string) => {
     setLoading(true);
-    setTimeframe(frame);
-    const { data } = await fetchTokenHistory({
-      refresh: 0,
-      limit: 1000,
-      timeframe: frame,
-      metoken,
-    });
-    setData(data?.candles);
+    await onTimeframeChange(frame);
     setLoading(false);
   };
 
