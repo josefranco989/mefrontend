@@ -92,33 +92,33 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
 
   const { pathname } = useRouter();
 
-  useEffect(() => {
-    console.log("============ LOGS =============");
-    console.log("I RAN 1");
-    setSourceToken(liquidTokens[0]);
-    setTargetToken({
-      address: metoken.address,
-      image: metoken.image || "",
-      symbol: metoken.symbol,
-    });
-  }, [pathname, metoken]);
+  // useEffect(() => {
+  //   console.log("============ LOGS =============");
+  //   console.log("I RAN 1");
+  //   setSourceToken(liquidTokens[0]);
+  //   setTargetToken({
+  //     address: metoken.address,
+  //     image: metoken.image || "",
+  //     symbol: metoken.symbol,
+  //   });
+  // }, [pathname, metoken]);
 
   useEffect(() => {
     if (!provider || !address) return;
     if (!isConnected) return;
     (async () => {
-      console.log("============ LOGS =============");
-      console.log("I RAN 2");
+      // console.log("============ LOGS =============");
+      // console.log("I RAN 2");
       const daiAllowance = await daiContract.allowance(address, VAULT_CONTRACT);
       const hasApproved = daiAllowance !== "0";
       setHasApprovedDai(hasApproved);
-      const swappingToken: ISwappingToken = {
-        address: metoken.address,
-        image: metoken.image || "",
-        symbol: metoken.symbol,
-      };
-      setTargetToken(swappingToken);
-      setSourceToken(liquidTokens[0]);
+      // const swappingToken: ISwappingToken = {
+      //   address: metoken.address,
+      //   image: metoken.image || "",
+      //   symbol: metoken.symbol,
+      // };
+      // setTargetToken(swappingToken);
+      // setSourceToken(liquidTokens[0]);
     })();
     // eslint-disable-next-line
   }, [metoken, provider, address, isConnected, VAULT_CONTRACT, pathname]);
