@@ -82,10 +82,19 @@ export const useFoundryContract = () => {
     amountToBurn: string,
     recipient: string,
   ): Promise<ContractTransaction | undefined> => {
+    console.log("================= LOGS =================");
+    console.log({ contract });
+    console.log("================= LOGS =================");
     if (!contract) return undefined;
     try {
       const parsedAmount = utils.parseUnits(amountToBurn.toString(), 18);
+      console.log("================= LOGS =================");
+      console.log({ parsedAmount });
+      console.log("================= LOGS =================");
       const tx = await contract.burn(meTokenAddress, parsedAmount, recipient);
+      console.log("================= LOGS =================");
+      console.log({ tx });
+      console.log("================= LOGS =================");
       return tx;
     } catch (error) {
       console.log(error);
