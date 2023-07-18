@@ -72,6 +72,12 @@ export const SocialContainer = styled("a")(({ theme }) => ({
   alignItems: "center",
   ...theme.typography.ui_sm,
   gap: "8px",
+  textDecoration: "none",
+
+  "&:hover": {
+    textDecoration: "underline",
+    textDecorationColor: "#000",
+  },
 }));
 
 export const SocialIcon = styled("img")(({}) => ({
