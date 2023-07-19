@@ -24,9 +24,15 @@ export const Value = styled("div")(({ theme }) => ({
   color: theme.palette.glass900,
 }));
 
-export const Change = styled("div")(({ theme }) => ({
+interface ChangeProps {
+  isPositive: boolean;
+}
+
+export const Change = styled("div", {
+  shouldForwardProp: prop => prop !== "isPositive",
+})<ChangeProps>(({ theme, isPositive }) => ({
   ...theme.typography.ui_text5,
-  color: theme.palette.green400,
+  color: isPositive ? theme.palette.green400 : theme.palette.red400,
 }));
 
 export const DataLabel = styled("div")(({ theme }) => ({

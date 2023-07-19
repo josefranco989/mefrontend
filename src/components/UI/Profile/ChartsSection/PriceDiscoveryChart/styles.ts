@@ -1,27 +1,21 @@
 import { Typography, TypographyProps, styled } from "@mui/material";
 import { breakpoints } from "styles/theme";
 
-export const Change = styled(Typography)<TypographyProps>(({ theme }) => ({
-  ...theme.typography.ui_text5,
-  color: theme.palette.green400,
-}));
+interface ChangeProps {
+  isPositive: boolean;
+}
 
-// export const ChartOverlay = styled("div")(() => ({
-//   position: "absolute",
-//   display: "flex",
-//   justifyContent: "center",
-//   alignItems: "center",
-//   marginBottom: "32px",
-//   marginLeft: "32px",
-//   zIndex: 100,
-//   inset: 0,
-// }));
+export const Change = styled("div", {
+  shouldForwardProp: prop => prop !== "isPositive",
+})<ChangeProps>(({ theme, isPositive }) => ({
+  ...theme.typography.ui_text5,
+  color: isPositive ? theme.palette.green400 : theme.palette.red400,
+}));
 
 export const DataTypes = styled("div")(() => ({
   display: "flex",
   flexWrap: "wrap",
   justifyContent: "center",
-  // gap: "33px",
   gap: "20%",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
     justifyContent: "space-between",
@@ -31,7 +25,6 @@ export const DataTypes = styled("div")(() => ({
 
 export const DataType = styled("div")(() => ({
   width: "calc(50% - 50px)",
-  // marginBottom: "20px",
   [`@media(min-width: ${breakpoints.sm}px)`]: {
     width: "calc(25% - 50px)",
   },
@@ -54,26 +47,12 @@ export const LegendColor = styled("div")(() => ({
   width: "8px",
   borderRadius: "50%",
   position: "relative",
-  // left: "-12px",
 }));
 
 export const DataValueSection = styled("div")(() => ({
   display: "flex",
   gap: "8px",
 }));
-
-// export const OverlayContent = styled(Typography)<TypographyProps>(({ theme }) => ({
-//   ...theme.typography.ui_text5,
-//   display: "flex",
-//   flexDirection: "column",
-//   justifyContent: "center",
-//   alignItems: "center",
-//   gridGap: "8px",
-//   "& > img": {
-//     height: "45px",
-//     width: "45px",
-//   },
-// }));
 
 export const Timeframes = styled("div")(() => ({
   display: "flex",
@@ -147,12 +126,6 @@ export const Title = styled(Typography)<TypographyProps>(({ theme }) => ({
 export const Description = styled(Typography)<TypographyProps>(({ theme }) => ({
   ...theme.typography.p_sm,
 }));
-
-// export const useAreaChartStyles = createUseStyles((theme: MeTokensTheme) => ({
-//   info: {
-//     cursor: 'pointer',
-//   },
-// }));
 
 export const ChartOverlay = styled("div")(({}) => ({
   position: "absolute",

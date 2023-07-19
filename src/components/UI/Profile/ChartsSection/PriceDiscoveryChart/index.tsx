@@ -154,9 +154,13 @@ export default function AreaChartComponent({
                     {formatNumber(dataType.value)}
                   </>
                 </Styled.Value>
-                <Styled.Change>
-                  <>+{formatNumber(dataType.change)}%</>
-                </Styled.Change>
+                {dataType.change > 0 ? (
+                  <Styled.Change isPositive={true}>+{formatNumber(dataType.change)}%</Styled.Change>
+                ) : (
+                  <Styled.Change isPositive={false}>
+                    -{formatNumber(dataType.change)}%
+                  </Styled.Change>
+                )}
               </Styled.DataValueSection>
               <Styled.DataLabel>
                 {dataType.legendColor && (

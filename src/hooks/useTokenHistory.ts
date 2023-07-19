@@ -86,6 +86,7 @@ const createCandles = (states: any, currencyPrices: any): any => {
       currentRate: states[statePtr].last.currentRate * currencyPrices[currencyPtr].close,
       date: new Date(currencyPrices[currencyPtr].to * 1000),
       sellRate: states[statePtr].last.sellRate * currencyPrices[currencyPtr].close,
+      supply: states[statePtr].last.supply * currencyPrices[currencyPtr].close,
       tvl: states[statePtr].last.tvl * currencyPrices[currencyPtr].close,
       spendRate: states[statePtr].last.spendRate * currencyPrices[currencyPtr].close,
       balancePooled: states[statePtr].last.balancePooled * currencyPrices[currencyPtr].close,
