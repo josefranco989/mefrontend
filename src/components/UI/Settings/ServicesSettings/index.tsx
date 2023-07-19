@@ -36,17 +36,18 @@ const ServicesSettings = () => {
 
   const options: Array<IJsxDropdownOption> = [
     {
-      value: "DAI",
-      displayText: `DAI`,
-      logo: dai.src,
-      isIpfsLogo: false,
-    },
-    {
       value: metoken?.symbol || "",
       displayText: metoken?.symbol || "",
       logo: orbisProfile?.pfp || "",
       isIpfsLogo: true,
     },
+    {
+      value: "DAI",
+      displayText: `DAI`,
+      logo: dai.src,
+      isIpfsLogo: false,
+    },
+
   ];
   const [tokenOption, setTokenOption] = useState<IJsxDropdownOption>(options[0]);
   const [addingService, setAddingService] = useState(false);

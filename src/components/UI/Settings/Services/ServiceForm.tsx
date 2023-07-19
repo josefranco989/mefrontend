@@ -33,6 +33,9 @@ export const ServiceForm: FC<IServiceFormProps> = ({
   const [collateralAmount, setCollateralAmount] = useState("");
   const [openForm, setOpenForm] = useState<boolean>(!hasServices || !!serviceToUpdate);
 
+  const [isExpensiveThanSupply, setIsExpensiveThanSupply] = useState(false);
+
+  const [optionalText, setOptionalText] = useState<string>("")
   const updateMode = !!serviceToUpdate;
 
   useEffect(() => {
@@ -57,19 +60,21 @@ export const ServiceForm: FC<IServiceFormProps> = ({
       (async () => {
         const res = isDaiSelected
           ? await calculateMeTokensMinted(
-              metoken.address,
-              parseCurrencyAsBigNumber(serviceInput.cost, "DAI"),
-            )
+            metoken.address,
+            parseCurrencyAsBigNumber(serviceInput.cost, "DAI"),
+          )
           : await calculateAssetsReturned(
-              metoken.address,
-              parseCurrencyAsBigNumber(serviceInput.cost, metoken.symbol),
-              address || ADDRESS_ZERO,
-            );
+            metoken.address,
+            parseCurrencyAsBigNumber(serviceInput.cost, metoken.symbol),
+            ADDRESS_ZERO,
+          );
         const formattedCurrency = formatCurrency(
           res.toString(),
           isDaiSelected ? "DAI" : metoken.symbol,
         );
+        handleCalculateReturnValue(formattedCurrency)
         setCollateralAmount(formattedCurrency);
+        console.log(formattedCurrency)
       })();
     } catch (error) {
       console.log(error);
@@ -77,9 +82,27 @@ export const ServiceForm: FC<IServiceFormProps> = ({
     // eslint-disable-next-line
   }, [metoken, provider, address, serviceInput.cost, tokenOption.value]);
 
-  const optionalText = `Approx ${formatNumber(collateralAmount)} ${
-    tokenOption.value === "DAI" ? metoken?.symbol : "DAI"
-  }`;
+  // const optionalText = `
+  // Approx ${formatNumber(collateralAmount)} ${tokenOption.value === "DAI" ? metoken?.symbol : "DAI"}
+  // `;
+
+  const handleCalculateReturnValue = (formattedCurrency: any) => {
+    const isDaiSelected = tokenOption.value === "DAI";
+
+    if (isDaiSelected) {
+      setIsExpensiveThanSupply(false);
+      setOptionalText(`Approx ${formatNumber(formattedCurrency)} ${metoken?.symbol}`)
+    } else if (!isDaiSelected && +formattedCurrency != 0) {
+      setIsExpensiveThanSupply(false);
+      setOptionalText(`Approx ${formatNumber(formattedCurrency)} DAI`)
+    } else if (!isDaiSelected && +formattedCurrency == 0 && +serviceInput.cost == 0 ) {
+      setIsExpensiveThanSupply(false);
+      setOptionalText(`${formatNumber(formattedCurrency)} DAI`)
+    } else {
+      setIsExpensiveThanSupply(true);
+      setOptionalText(`∞ DAI`)
+    }
+  }
 
   if (!openForm) {
     return (
@@ -116,7 +139,7 @@ export const ServiceForm: FC<IServiceFormProps> = ({
         <CustomInput
           optionalText={optionalText}
           symbol={metoken?.symbol}
-          label="Minimum amount"
+          label="Cost"
           onChange={setServiceInputs}
           value={serviceInput.cost === 0 ? "" : serviceInput.cost}
           placeholder="0.0"
@@ -130,7 +153,7 @@ export const ServiceForm: FC<IServiceFormProps> = ({
         <CustomInput
           optionalText={optionalText}
           symbol="DAI"
-          label="Minimum amount"
+          label="Cost"
           onChange={setServiceInputs}
           name={"cost"}
           value={serviceInput.cost === 0 ? "" : serviceInput.cost}
@@ -139,6 +162,8 @@ export const ServiceForm: FC<IServiceFormProps> = ({
             <JsxDropdown options={options} selected={tokenOption} setSelected={setTokenOption} />
           )}
           type="number"
+          warning={isExpensiveThanSupply ? "warning" : ""}
+          subText={isExpensiveThanSupply ? `Warning: Service cost is higher than $${metoken?.symbol} supply. Cannot estimate DAI amount.` : ""}
         />
       )}
       <Styled.Separator></Styled.Separator>
