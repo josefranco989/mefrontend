@@ -114,7 +114,11 @@ const StepLineChart = ({
             <div key={`${dataType.value}-${i}`}>
               <DataValueSection>
                 <Value>${formatNumber(dataType.value)}</Value>
-                <Change>+{formatNumber(dataType.change)}%</Change>
+                {dataType.change > 0 ? (
+                  <Change isPositive={true}>+{formatNumber(dataType.change)}%</Change>
+                ) : (
+                  <Change isPositive={false}>-{formatNumber(dataType.change)}%</Change>
+                )}
               </DataValueSection>
               <DataLabel>
                 <div>{dataType.label}</div>
