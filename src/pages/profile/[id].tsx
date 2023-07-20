@@ -27,6 +27,7 @@ import { ChartComponent } from "components/UI/Profile/ChartsSection";
 import { useBalances } from "hooks/contracts/useBalances";
 import { ADDRESS_ZERO } from "web3/constants";
 import { getResolvedAddress } from "web3/helpers";
+import { HeadMeta } from "components/HeadMetaData";
 
 const chainId = process.env.NEXT_PUBLIC_CHAIN_ID?.toString() ?? 5;
 
@@ -68,6 +69,7 @@ const Profile = (props: ProfileProps) => {
 
   return (
     <MainLayout>
+      <HeadMeta />
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
           <ProfileContainer token={meToken} profile={profile} id={id} />

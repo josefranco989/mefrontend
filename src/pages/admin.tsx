@@ -1,4 +1,5 @@
 import { Typography, styled } from "@mui/material";
+import { HeadMeta } from "components/HeadMetaData";
 import MainLayout from "components/Layouts/MainLayout";
 import { AdminComponent } from "components/UI/AdminPortal/Admin";
 import { PriorityUsersComponent } from "components/UI/AdminPortal/PriorityUsers";
@@ -24,6 +25,7 @@ export const Container = styled("div")(() => ({
 const Admin = () => {
   return (
     <MainLayout>
+      <HeadMeta />
       <AdminContainer>
         <Typography variant="p_text2">Admin Panel</Typography>
         <Container>
