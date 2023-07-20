@@ -44,7 +44,7 @@ export const HeadMeta: FC<HeadMetaProps> = props => {
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content="meTokens" />
       <meta name="twitter:description" content="Discover your true value" />
-      <meta name="twitter:image" content="https://www.metokens.com/metokens-logo.png" />
+      <meta name="twitter:image" content="https://www.metokens.com/metokens_logo.png" />
       {/* END TWITTER */}
     </Head>
   );

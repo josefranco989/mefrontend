@@ -23,6 +23,7 @@ import { CARD_PROFILE_IMAGE_STYLES } from "components/UI/Discover/CardLayout/dat
 import dynamic from "next/dynamic";
 import { fetchDiscoverMeTokens } from "hooks/useDiscoverMetokens";
 import { MeTokenCardNew } from "utils/types";
+import { HeadMeta } from "components/HeadMetaData";
 
 // Dynamic Components
 const DiscoverCardBanner = dynamic(() => import("../components/UI/Discover/DiscoverCardBanner"), {
@@ -49,78 +50,77 @@ const Discover = (props: DiscoverPageProps) => {
   const { tokens } = props;
 
   return (
-    <>
-      <MainLayout>
-        <DiscoverBox>
+    <MainLayout>
+      <HeadMeta />
+      <DiscoverBox>
+        <section>
+          <header>
+            <DiscoverBoxHeader>
+              <section>
+                <Typography variant="p_text2">
+                  {"Discover tokenized builders & creators"}
+                </Typography>
+              </section>
+              <br />
+              <section>
+                <Typography variant="ui_sm" sx={{ fontSize: "1em" }}>
+                  Browse a list of builders & creators who have issued their own personal token.
+                  Personal tokens can be used to pay builders & creators for their work, or to gain
+                  special access to their inbox and calendar.
+                </Typography>
+              </section>
+            </DiscoverBoxHeader>
+          </header>
+
           <section>
-            <header>
-              <DiscoverBoxHeader>
-                <section>
-                  <Typography variant="p_text2">
-                    {"Discover tokenized builders & creators"}
-                  </Typography>
-                </section>
-                <br />
-                <section>
-                  <Typography variant="ui_sm" sx={{ fontSize: "1em" }}>
-                    Browse a list of builders & creators who have issued their own personal token.
-                    Personal tokens can be used to pay builders & creators for their work, or to
-                    gain special access to their inbox and calendar.
-                  </Typography>
-                </section>
-              </DiscoverBoxHeader>
-            </header>
+            <DiscoverCardsBox>
+              {tokens.map((token: MeTokenCardNew, index: number) => {
+                const { id, ownerAddress, ownerName, description, tags, metoken, pfp, cover } =
+                  token;
 
-            <section>
-              <DiscoverCardsBox>
-                {tokens.map((token: MeTokenCardNew, index: number) => {
-                  const { id, ownerAddress, ownerName, description, tags, metoken, pfp, cover } =
-                    token;
+                const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
 
-                  const truncatedTags = tags?.filter((_: string, index: number) => index < 3);
+                return (
+                  <article key={`${id}-${index}`}>
+                    <DiscoverCards
+                      key={`${id}-${index}`}
+                      onClick={() => Router.push(ProfileLocation(ownerAddress))}
+                    >
+                      <DiscoverCardBanner cover={cover} index={index}>
+                        <Avatar
+                          address={ownerAddress}
+                          height={78}
+                          image={pfp}
+                          style={CARD_PROFILE_IMAGE_STYLES}
+                          width={78}
+                        />
+                      </DiscoverCardBanner>
 
-                  return (
-                    <article key={`${id}-${index}`}>
-                      <DiscoverCards
-                        key={`${id}-${index}`}
-                        onClick={() => Router.push(ProfileLocation(ownerAddress))}
-                      >
-                        <DiscoverCardBanner cover={cover} index={index}>
-                          <Avatar
-                            address={ownerAddress}
-                            height={78}
-                            image={pfp}
-                            style={CARD_PROFILE_IMAGE_STYLES}
-                            width={78}
+                      <DiscoverCardContent>
+                        <DiscoverCardContentTop>
+                          <DiscoverCardContentTopLeft
+                            tokenCreator={ownerName}
+                            tokenSymbol={metoken.symbol}
                           />
-                        </DiscoverCardBanner>
+                          <DiscoverCardContentTopRight
+                            // FIXME: Must use hook
+                            tokenTVL={metoken.tvl.current}
+                          />
+                        </DiscoverCardContentTop>
 
-                        <DiscoverCardContent>
-                          <DiscoverCardContentTop>
-                            <DiscoverCardContentTopLeft
-                              tokenCreator={ownerName}
-                              tokenSymbol={metoken.symbol}
-                            />
-                            <DiscoverCardContentTopRight
-                              // FIXME: Must use hook
-                              tokenTVL={metoken.tvl.current}
-                            />
-                          </DiscoverCardContentTop>
+                        <DiscoverCardDescriptionText descriptionText={description} />
 
-                          <DiscoverCardDescriptionText descriptionText={description} />
-
-                          <DiscoverCardCategoryChip categories={truncatedTags} />
-                        </DiscoverCardContent>
-                      </DiscoverCards>
-                    </article>
-                  );
-                })}
-              </DiscoverCardsBox>
-            </section>
+                        <DiscoverCardCategoryChip categories={truncatedTags} />
+                      </DiscoverCardContent>
+                    </DiscoverCards>
+                  </article>
+                );
+              })}
+            </DiscoverCardsBox>
           </section>
-        </DiscoverBox>
-      </MainLayout>
-    </>
+        </section>
+      </DiscoverBox>
+    </MainLayout>
   );
 };
 
