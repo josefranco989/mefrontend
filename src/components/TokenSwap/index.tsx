@@ -93,6 +93,15 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
   const { pathname } = useRouter();
 
   useEffect(() => {
+    setTargetToken({
+      address: metoken.address,
+      image: metoken.image || "",
+      symbol: metoken.symbol,
+    });
+    // eslint-disable-next-line
+  }, [pathname]);
+
+  useEffect(() => {
     if (!provider || !address) return;
     if (!isConnected) return;
     (async () => {
