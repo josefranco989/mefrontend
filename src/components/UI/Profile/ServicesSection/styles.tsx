@@ -155,7 +155,7 @@ export const ServicePriceColumn = styled("div")(() => ({
   display: "flex",
   flexDirection: "row",
   width: "35%",
-  justifyContent: "end",
+  justifyContent: "flex-end",
   alignItems: "center",
 }));
 
@@ -171,6 +171,13 @@ export const ServiceButtonColumn = styled("div")(() => ({
 export const ServiceTitle = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   marginBottom: "6px",
+}));
+
+export const ServicePrice = styled("div")(({ theme }) => ({
+  ...theme.typography.ui_sm,
+  marginBottom: "6px",
+  display: "flex",
+  justifyContent: "flex-end",
 }));
 
 export const ServiceSubTitle = styled("div")(({ theme }) => ({

@@ -6,11 +6,19 @@ import { useAuth } from "contexts/Auth";
 import { XmtpSettingsProps } from "./types";
 import { useWallet } from "hooks/useWallet";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
-import { formatCurrency, formatNumber, parseCurrencyAsBigNumber } from "utilities/helpers";
+import {
+  calculateRequiredCollateral,
+  formatCurrency,
+  formatNumber,
+  parseCurrencyAsBigNumber,
+} from "utilities/helpers";
 import { IUpdateSettingsArgs } from "api/users/types";
 import CustomInput from "components/Input/CustomInput";
 import daiLogo from "images/dai-logo.svg";
 import * as Styled from "./styles";
+import { getMetoken } from "web3/metoken";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { BigNumber } from "ethers";
 
 export const XmtpSettings: FC<XmtpSettingsProps> = () => {
   const { orbisProfile, settings, updateSettings } = useAuth();
@@ -18,20 +26,37 @@ export const XmtpSettings: FC<XmtpSettingsProps> = () => {
   const [updating, setUpdating] = useState(false);
   const { address } = useWallet();
 
-  const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
+  const [priceEstimationData, setPriceEstimationData] = useState<IMetokenDetails | null>(null);
+
+  useEffect(() => {
+    initData();
+  }, [metoken, address]);
+
+  const initData = async () => {
+    if (address) {
+      try {
+        const res = await getMetoken(address);
+        setPriceEstimationData(res);
+      } catch (e) {
+        console.log(e);
+      }
+    }
+  };
+
+  const { calculateMeTokensMinted } = useFoundryContract();
 
   const options: Array<IJsxDropdownOption> = [
-    {
-      value: "DAI",
-      displayText: `DAI`,
-      logo: daiLogo.src,
-      isIpfsLogo: false,
-    },
     {
       value: metoken?.symbol || "",
       displayText: metoken?.symbol || "",
       logo: orbisProfile?.pfp || "",
       isIpfsLogo: true,
+    },
+    {
+      value: "DAI",
+      displayText: `DAI`,
+      logo: daiLogo.src,
+      isIpfsLogo: false,
     },
   ];
   const [tokenOption, setTokenOption] = useState<IJsxDropdownOption>(
@@ -60,11 +85,16 @@ export const XmtpSettings: FC<XmtpSettingsProps> = () => {
               metoken.address,
               parseCurrencyAsBigNumber(msgThreshold || 0, "DAI"),
             )
-          : await calculateAssetsReturned(
-              metoken.address,
-              parseCurrencyAsBigNumber(msgThreshold || 0, metoken.symbol),
-              address,
-            );
+          : priceEstimationData
+          ? calculateRequiredCollateral(
+              BigNumber.from(priceEstimationData?.balancePooled),
+              BigNumber.from("1"),
+              BigNumber.from(priceEstimationData?.baseY),
+              parseCurrencyAsBigNumber(msgThreshold || 0),
+              BigNumber.from(priceEstimationData?.reserveWeight),
+              BigNumber.from(priceEstimationData?.supply),
+            )
+          : BigNumber.from("0");
       const formattedCurrency = formatCurrency(
         res.toString(),
         tokenOption.value === "DAI" ? "DAI" : metoken.symbol,
@@ -72,7 +102,7 @@ export const XmtpSettings: FC<XmtpSettingsProps> = () => {
       setCollateralAmount(formattedCurrency);
     })();
     // eslint-disable-next-line
-  }, [metoken, address, msgThreshold, tokenOption.value]);
+  }, [metoken, address, msgThreshold, priceEstimationData, tokenOption.value]);
 
   const setThreshold = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { value } = e.target;

@@ -1,6 +1,6 @@
 import { IJsxDropdownOption } from "components/JsxDropdown";
 import dai from "@public/images/logos/dai.png";
-import { ChangeEvent, FC, useState } from "react";
+import { ChangeEvent, FC, useState, useEffect } from "react";
 // import { toast } from 'react-toastify';
 import { KeyValuePair } from "utils/types";
 import { generateRandomString } from "utilities/helpers";
@@ -12,6 +12,9 @@ import { useMediaQuery } from "@mui/material";
 import { breakpoints } from "styles/theme";
 import { toast } from "react-toastify";
 import * as Styled from "./styles";
+import { useWallet } from "hooks/useWallet";
+import { IMetokenDetails } from "utilities/types/metoken";
+import { getMetoken } from "web3/metoken";
 
 const EMPTY_SERVICE: IServiceInput = {
   name: "",
@@ -22,6 +25,8 @@ const EMPTY_SERVICE: IServiceInput = {
 
 export const ServicesSettings: FC = () => {
   const { orbisProfile, updateProfile } = useAuth();
+  const { address, provider } = useWallet();
+
   const metoken = orbisProfile?.metoken;
 
   const [serviceInput, setServiceInput] = useState<IServiceInput>(EMPTY_SERVICE);
@@ -34,18 +39,38 @@ export const ServicesSettings: FC = () => {
     setServiceInput({ ...serviceInput, [name]: value });
   };
 
+  const [priceEstimationData, setPriceEstimationData] = useState<IMetokenDetails | null>(null);
+  const [isFetchingData, setIsFetchingData] = useState<boolean>(true);
+
+  useEffect(() => {
+    initData();
+  }, [metoken, provider, address]);
+
+  const initData = async () => {
+    setIsFetchingData(true);
+    if (address) {
+      try {
+        const res = await getMetoken(address);
+        setPriceEstimationData(res);
+        setIsFetchingData(false);
+      } catch (e) {
+        console.log(e);
+      }
+    }
+  };
+
   const options: Array<IJsxDropdownOption> = [
-    {
-      value: "DAI",
-      displayText: `DAI`,
-      logo: dai.src,
-      isIpfsLogo: false,
-    },
     {
       value: metoken?.symbol || "",
       displayText: metoken?.symbol || "",
       logo: orbisProfile?.pfp || "",
       isIpfsLogo: true,
+    },
+    {
+      value: "DAI",
+      displayText: `DAI`,
+      logo: dai.src,
+      isIpfsLogo: false,
     },
   ];
   const [tokenOption, setTokenOption] = useState<IJsxDropdownOption>(options[0]);
@@ -178,6 +203,8 @@ export const ServicesSettings: FC = () => {
             service={service}
             handleDeleteService={handleDeleteService}
             onUpdate={onUpdate}
+            priceEstimationData={priceEstimationData}
+            isFetchingData={isFetchingData}
           />
         );
       })}
@@ -195,6 +222,7 @@ export const ServicesSettings: FC = () => {
         serviceToUpdate={serviceToUpdate}
         updatingService={updatingService}
         errors={errors}
+        priceEstimationData={priceEstimationData}
       />
     </Styled.ServicesWrapper>
   );

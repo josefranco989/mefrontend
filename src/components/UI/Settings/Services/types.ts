@@ -1,5 +1,6 @@
 import { IJsxDropdownOption } from "components/JsxDropdown";
 import { ChangeEvent, Dispatch, SetStateAction } from "react";
+import { IMetokenDetails } from "utilities/types/metoken";
 import { KeyValuePair } from "utils/types";
 
 export interface IServiceInput {
@@ -29,6 +30,7 @@ export interface IServiceFormProps {
   handleUpdateService: (id: string) => Promise<void>;
   onCancelUpdate: () => void;
   errors: KeyValuePair<string>;
+  priceEstimationData: IMetokenDetails | null;
 }
 
 export interface IServiceRowProps {
@@ -38,4 +40,6 @@ export interface IServiceRowProps {
   handleDeleteService: (id: string) => void;
   // eslint-disable-next-line
   onUpdate: (id: string) => void;
+  priceEstimationData: IMetokenDetails | null;
+  isFetchingData: boolean;
 }

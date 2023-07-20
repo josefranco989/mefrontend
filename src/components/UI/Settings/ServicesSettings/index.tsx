@@ -5,12 +5,15 @@ import { ServiceRow } from "../Services/ServiceRow";
 import { ServiceForm } from "../Services/ServiceForm";
 import { useAuth } from "contexts/Auth";
 import { IService, IServiceInput } from "./types";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useState, useEffect } from "react";
 import { KeyValuePair } from "utilities/types";
 import dai from "@public/images/logos/dai.png";
 import { IJsxDropdownOption } from "components/JsxDropdown";
 import { generateRandomString } from "utilities/helpers";
 import { toast } from "react-toastify";
+import { useWallet } from "hooks/useWallet";
+import { getMetoken } from "web3/metoken";
+import { IMetokenDetails } from "utilities/types/metoken";
 
 const EMPTY_SERVICE: IServiceInput = {
   name: "",
@@ -22,12 +25,34 @@ const EMPTY_SERVICE: IServiceInput = {
 const ServicesSettings = () => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
   const { orbisProfile, updateProfile } = useAuth();
+  const { address, provider } = useWallet();
+
   const metoken = orbisProfile?.metoken;
 
   const [serviceInput, setServiceInput] = useState<IServiceInput>(EMPTY_SERVICE);
 
   const [services, setServices] = useState<IService[]>(orbisProfile?.services || []);
   const [errors, setErrors] = useState<KeyValuePair<string>>({});
+
+  const [priceEstimationData, setPriceEstimationData] = useState<IMetokenDetails | null>(null);
+  const [isFetchingData, setIsFetchingData] = useState<boolean>(true);
+
+  useEffect(() => {
+    initData();
+  }, [metoken, provider, address]);
+
+  const initData = async () => {
+    setIsFetchingData(true);
+    if (address) {
+      try {
+        const res = await getMetoken(address);
+        setPriceEstimationData(res);
+        setIsFetchingData(false);
+      } catch (e) {
+        console.log(e);
+      }
+    }
+  };
 
   const setServiceInputs = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -36,16 +61,16 @@ const ServicesSettings = () => {
 
   const options: Array<IJsxDropdownOption> = [
     {
-      value: "DAI",
-      displayText: `DAI`,
-      logo: dai.src,
-      isIpfsLogo: false,
-    },
-    {
       value: metoken?.symbol || "",
       displayText: metoken?.symbol || "",
       logo: orbisProfile?.pfp || "",
       isIpfsLogo: true,
+    },
+    {
+      value: "DAI",
+      displayText: `DAI`,
+      logo: dai.src,
+      isIpfsLogo: false,
     },
   ];
   const [tokenOption, setTokenOption] = useState<IJsxDropdownOption>(options[0]);
@@ -174,6 +199,8 @@ const ServicesSettings = () => {
             service={service}
             handleDeleteService={handleDeleteService}
             onUpdate={onUpdate}
+            priceEstimationData={priceEstimationData}
+            isFetchingData={isFetchingData}
           />
         );
       })}
@@ -191,6 +218,7 @@ const ServicesSettings = () => {
         serviceToUpdate={serviceToUpdate}
         updatingService={updatingService}
         errors={errors}
+        priceEstimationData={priceEstimationData}
       />
     </ServicesWrapper>
   );
