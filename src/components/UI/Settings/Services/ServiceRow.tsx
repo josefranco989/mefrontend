@@ -75,7 +75,7 @@ export const ServiceRow: FC<IServiceRowProps> = ({
                     style={{ borderRadius: "5px" }}
                   />
                 ) : (
-                  <>~ ${cost.toFixed(2)} USD</>
+                  <>${cost.toFixed(2)} USD</>
                 )}
               </Styled.CostUsd>
             </Styled.RightCost>
@@ -93,7 +93,7 @@ export const ServiceRow: FC<IServiceRowProps> = ({
                     style={{ borderRadius: "5px" }}
                   />
                 ) : (
-                  <>~ ${Number(collateralAmount).toFixed(2)} USD</>
+                  <>${Number(collateralAmount).toFixed(2)} USD</>
                 )}
               </Styled.CostUsd>
             </Styled.RightCost>

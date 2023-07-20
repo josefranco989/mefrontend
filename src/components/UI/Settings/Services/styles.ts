@@ -107,7 +107,8 @@ export const CostUsd = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass400,
   display: "flex",
-  alignItems: "flex-end",
+  justifyContent: "flex-end",
+  minWidth: 100,
 }));
 
 export const RightMore = styled("button")(({ theme }) => ({

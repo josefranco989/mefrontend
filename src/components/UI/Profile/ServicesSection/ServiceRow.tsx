@@ -165,7 +165,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
           {token === "DAI" ? (
             <div>
               <Styled.ServicePrice>
-                {Number(collateralAmount).toFixed(2)} ${token}
+                {Number(collateralAmount).toFixed(2)} ${metoken.symbol}
               </Styled.ServicePrice>
               <Styled.ServiceSubTitle>${cost.toFixed(2)} USD</Styled.ServiceSubTitle>
             </div>
