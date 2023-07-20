@@ -92,6 +92,17 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
 
   const { pathname } = useRouter();
 
+  // Reset source and target tokens when user goes from one profile page to a different profile.
+  useEffect(() => {
+    setSourceToken(liquidTokens[0]);
+    setTargetToken({
+      address: metoken.address,
+      image: metoken.image || "",
+      symbol: metoken.symbol,
+    });
+    // eslint-disable-next-line
+  }, [metoken.address]);
+
   useEffect(() => {
     if (!provider || !address) return;
     if (!isConnected) return;

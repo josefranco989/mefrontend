@@ -154,7 +154,7 @@ export default function AreaChartComponent({
                     {formatNumber(dataType.value)}
                   </>
                 </Styled.Value>
-                {dataType.change > 0 ? (
+                {dataType.change >= 0 ? (
                   <Styled.Change isPositive={true}>+{formatNumber(dataType.change)}%</Styled.Change>
                 ) : (
                   <Styled.Change isPositive={false}>
