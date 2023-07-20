@@ -16,6 +16,7 @@ import { AppsSettings } from "components/UI/Settings/Apps";
 import { NotificationsSettings } from "components/UI/Settings/Notifications";
 import { MigrateToOrbis } from "components/UI/Settings/MigratoOrbis";
 import { useOrbisContext } from "contexts/Orbis";
+import { HeadMeta } from "components/HeadMetaData";
 
 const stepTabMap = new Map<string, number>([
   ["profile", 1],
@@ -42,6 +43,7 @@ const Settings = () => {
   if (!migrationStatus && !loading) {
     return (
       <MainLayout>
+        <HeadMeta />
         <Content>
           <Heading>Settings</Heading>
           <MigrateToOrbis />
@@ -52,6 +54,7 @@ const Settings = () => {
 
   return (
     <MainLayout>
+      <HeadMeta />
       <Content>
         <Heading>Settings</Heading>
         <ComponentSection>

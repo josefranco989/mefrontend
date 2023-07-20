@@ -8,6 +8,7 @@ import { useWallet } from "hooks/useWallet";
 import { ADDRESS_ZERO } from "web3/constants";
 import { PortfolioSkeleton } from "components/UI/Portfolio/PortfolioSkeleton";
 import { withAuth } from "hoc";
+import { HeadMeta } from "components/HeadMetaData";
 
 const Portfolio = () => {
   const { address } = useWallet();
@@ -17,6 +18,7 @@ const Portfolio = () => {
 
   return (
     <MainLayout>
+      <HeadMeta />
       <Content>
         <Section>
           <Heading>{"Portfolio"}</Heading>
