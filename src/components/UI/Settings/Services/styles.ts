@@ -83,7 +83,7 @@ export const RowRight = styled("div")(({}) => ({
   display: "flex",
   gap: "42px",
   justifyContent: "space-between",
-  minWidth: "190px",
+  // minWidth: "190px",
   [`@media(max-width: ${Breakpoints.sm}px)`]: {
     width: "100%",
   },
@@ -99,11 +99,15 @@ export const RightCost = styled("div")(({}) => ({
 export const CostMetoken = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass900,
+  display: "flex",
+  alignItems: "flex-end",
 }));
 
 export const CostUsd = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   color: theme.palette.glass400,
+  display: "flex",
+  alignItems: "flex-end",
 }));
 
 export const RightMore = styled("button")(({ theme }) => ({

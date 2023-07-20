@@ -59,7 +59,7 @@ const CustomInput = ({
 
   return (
     <Styled.Container style={style}>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
         {label && (
           <Styled.LabelContainer>
             <Styled.LabelInnerContainer>
@@ -67,11 +67,13 @@ const CustomInput = ({
             </Styled.LabelInnerContainer>
           </Styled.LabelContainer>
         )}
-        {hasOptionalText && !hasError && <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>}
+        {hasOptionalText && !hasError && (
+          <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>
+        )}
       </div>
       {hasError && <Styled.ErrorText>{error}</Styled.ErrorText>}
       {!textArea ? (
-        <Styled.InputWrapper style={{border: warning ? '1px solid #FFB01A' : ''}}>
+        <Styled.InputWrapper style={{ border: warning ? "1px solid #FFB01A" : "" }}>
           {prependedLabel && <Styled.PrependLabel>{prependedLabel}</Styled.PrependLabel>}
           <Styled.Input
             style={inputStyles}

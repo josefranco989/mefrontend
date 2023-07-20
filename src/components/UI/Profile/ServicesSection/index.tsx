@@ -280,7 +280,7 @@ const ServicesComponent = ({
               {!renderServices && !isOwner && (
                 <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                   <ServiceDescription>
-                    {orbisProfile?.username} has not added any utilities yet
+                    {orbisProfile?.username} has not added any services yet
                   </ServiceDescription>
                 </div>
               )}
