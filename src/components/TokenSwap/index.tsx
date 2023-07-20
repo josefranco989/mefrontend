@@ -95,6 +95,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
   console.log({ targetToken, metoken, pathname });
 
   useEffect(() => {
+    setSourceToken(liquidTokens[0]);
     setTargetToken({
       address: metoken.address,
       image: metoken.image || "",
