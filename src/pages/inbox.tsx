@@ -20,6 +20,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import * as Styled from "components/UI/Inbox/styles";
 import { NewConversationModal } from "components/UI/Inbox/NewMessageModal";
 import { withAuth } from "hoc";
+import { HeadMeta } from "components/HeadMetaData";
 
 const CHAIN_ID = process.env.NODE_PUBLIC_CHAIN_ID || "5";
 
@@ -183,6 +184,7 @@ const Inbox = () => {
   if (!connected) {
     return (
       <MainLayout>
+        <HeadMeta />
         <Styled.XmtpInboxContainer>
           <Styled.ConversationListSection>
             <Styled.ConversationTitle>
@@ -227,6 +229,7 @@ const Inbox = () => {
 
   return (
     <MainLayout>
+      <HeadMeta />
       <Styled.XmtpInboxContainer>
         <Styled.ConversationListSection>
           <Styled.ConversationTitle>{"Inbox"}</Styled.ConversationTitle>
