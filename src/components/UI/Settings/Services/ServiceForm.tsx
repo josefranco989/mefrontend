@@ -3,13 +3,18 @@ import { useWallet } from "hooks/useWallet";
 import { Button } from "components/Button";
 import CustomInput from "components/Input/CustomInput";
 import JsxDropdown from "components/JsxDropdown";
-import { formatNumber, formatCurrency, parseCurrencyAsBigNumber } from "utilities/helpers";
-import { ADDRESS_ZERO } from "web3/constants";
+import {
+  formatNumber,
+  formatCurrency,
+  parseCurrencyAsBigNumber,
+  calculateRequiredCollateral,
+} from "utilities/helpers";
 // import { calculateAssetsReturned, calculateMeTokensMinted } from "utilities/helpers";
 import { IServiceFormProps } from "./types";
 import { useAuth } from "contexts/Auth";
 import * as Styled from "./styles";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import { BigNumber } from "ethers";
 
 export const ServiceForm: FC<IServiceFormProps> = ({
   serviceInput,
@@ -25,11 +30,12 @@ export const ServiceForm: FC<IServiceFormProps> = ({
   onCancelUpdate,
   updatingService,
   errors,
+  priceEstimationData,
 }) => {
   const { orbisProfile } = useAuth();
   const metoken = orbisProfile?.metoken;
   const { address, provider } = useWallet();
-  const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
+  const { calculateMeTokensMinted } = useFoundryContract();
   const [collateralAmount, setCollateralAmount] = useState("");
   const [openForm, setOpenForm] = useState<boolean>(!hasServices || !!serviceToUpdate);
 
@@ -60,11 +66,16 @@ export const ServiceForm: FC<IServiceFormProps> = ({
               metoken.address,
               parseCurrencyAsBigNumber(serviceInput.cost, "DAI"),
             )
-          : await calculateAssetsReturned(
-              metoken.address,
-              parseCurrencyAsBigNumber(serviceInput.cost, metoken.symbol),
-              address || ADDRESS_ZERO,
-            );
+          : priceEstimationData
+          ? calculateRequiredCollateral(
+              BigNumber.from(priceEstimationData?.balancePooled),
+              BigNumber.from("1"),
+              BigNumber.from(priceEstimationData?.baseY),
+              parseCurrencyAsBigNumber(serviceInput.cost),
+              BigNumber.from(priceEstimationData?.reserveWeight),
+              BigNumber.from(priceEstimationData?.supply),
+            )
+          : BigNumber.from("0");
         const formattedCurrency = formatCurrency(
           res.toString(),
           isDaiSelected ? "DAI" : metoken.symbol,
@@ -75,11 +86,13 @@ export const ServiceForm: FC<IServiceFormProps> = ({
       console.log(error);
     }
     // eslint-disable-next-line
-  }, [metoken, provider, address, serviceInput.cost, tokenOption.value]);
+  }, [metoken, provider, address, priceEstimationData, serviceInput.cost, tokenOption.value]);
 
-  const optionalText = `Approx ${formatNumber(collateralAmount)} ${
+  const optionalText = `
+    Approx ${formatNumber(collateralAmount)} ${
     tokenOption.value === "DAI" ? metoken?.symbol : "DAI"
-  }`;
+  }
+  `;
 
   if (!openForm) {
     return (
@@ -116,7 +129,7 @@ export const ServiceForm: FC<IServiceFormProps> = ({
         <CustomInput
           optionalText={optionalText}
           symbol={metoken?.symbol}
-          label="Minimum amount"
+          label="Cost"
           onChange={setServiceInputs}
           value={serviceInput.cost === 0 ? "" : serviceInput.cost}
           placeholder="0.0"
@@ -130,7 +143,7 @@ export const ServiceForm: FC<IServiceFormProps> = ({
         <CustomInput
           optionalText={optionalText}
           symbol="DAI"
-          label="Minimum amount"
+          label="Cost"
           onChange={setServiceInputs}
           name={"cost"}
           value={serviceInput.cost === 0 ? "" : serviceInput.cost}

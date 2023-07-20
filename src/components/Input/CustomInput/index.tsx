@@ -17,6 +17,7 @@ type InputProps = {
   optional?: boolean;
   optionalText?: string;
   error?: string;
+  warning?: string;
   symbol?: string;
   rows?: number;
   onMax?: () => void;
@@ -40,6 +41,7 @@ const CustomInput = ({
   optional = false,
   optionalText = "Optional",
   error = "",
+  warning = "",
   symbol,
   onMax,
   balance,
@@ -57,17 +59,21 @@ const CustomInput = ({
 
   return (
     <Styled.Container style={style}>
-      {label && (
-        <Styled.LabelContainer>
-          <Styled.LabelInnerContainer>
-            <Styled.Label>{label}</Styled.Label>
-          </Styled.LabelInnerContainer>
-        </Styled.LabelContainer>
-      )}
-      {hasOptionalText && !hasError && <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>}
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        {label && (
+          <Styled.LabelContainer>
+            <Styled.LabelInnerContainer>
+              <Styled.Label>{label}</Styled.Label>
+            </Styled.LabelInnerContainer>
+          </Styled.LabelContainer>
+        )}
+        {hasOptionalText && !hasError && (
+          <Styled.ExtraInfoText>{optionalText}</Styled.ExtraInfoText>
+        )}
+      </div>
       {hasError && <Styled.ErrorText>{error}</Styled.ErrorText>}
       {!textArea ? (
-        <Styled.InputWrapper>
+        <Styled.InputWrapper style={{ border: warning ? "1px solid #FFB01A" : "" }}>
           {prependedLabel && <Styled.PrependLabel>{prependedLabel}</Styled.PrependLabel>}
           <Styled.Input
             style={inputStyles}

@@ -10,6 +10,7 @@ export interface ILatestState {
   currentRate: TokenState;
   tvl: TokenState;
   supply: TokenState;
+  spendRate: TokenState;
 }
 
 export interface ICandle {

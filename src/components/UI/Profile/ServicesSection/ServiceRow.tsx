@@ -4,19 +4,22 @@ import { useWallet } from "hooks/useWallet";
 import { useConversation } from "hooks/useConversations";
 import { FC, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { ADDRESS_ZERO } from "web3/constants";
 import cube from "@public/images/icons/cube.svg";
 import { completeTransaction, createSpendTransaction } from "api/transactions";
 import { useRouter } from "next/router";
 import { getTransactionUrl, getChecksumAddress } from "web3/helpers";
 import { useFoundryContract } from "hooks/contracts/useFoundryContract";
-import { formatCurrency, parseCurrencyAsBigNumber } from "utilities/helpers";
+import {
+  calculateRequiredCollateral,
+  formatCurrency,
+  parseCurrencyAsBigNumber,
+} from "utilities/helpers";
 import { useMetokenContract } from "hooks/contracts/useMetokenContract";
 import { useXmtp } from "contexts/Xmtp";
 import { IMetokenDetails } from "utilities/types/metoken";
 import * as Styled from "./styles";
 import { BookServiceModal } from "components/BookServiceModal";
-import { Signer } from "ethers";
+import { BigNumber, Signer } from "ethers";
 import { IUseBalances } from "hooks/contracts/useBalances";
 import Image from "next/image";
 import { useAuth } from "contexts/Auth";
@@ -53,7 +56,7 @@ export const ServiceRow: FC<ServiceRowProps> = ({
   const [loadingMessage, setLoadingMessage] = useState("");
   const [txUrl, setTxUrl] = useState("");
 
-  const { calculateMeTokensMinted, calculateAssetsReturned } = useFoundryContract();
+  const { calculateMeTokensMinted } = useFoundryContract();
   const { transfer } = useMetokenContract(metoken.address, signer as Signer);
 
   const onEdit = () => {
@@ -66,10 +69,13 @@ export const ServiceRow: FC<ServiceRowProps> = ({
       const res =
         token === "DAI"
           ? await calculateMeTokensMinted(metoken.address, parseCurrencyAsBigNumber(cost, "DAI"))
-          : await calculateAssetsReturned(
-              metoken.address,
-              parseCurrencyAsBigNumber(cost, metoken.symbol),
-              address || ADDRESS_ZERO,
+          : calculateRequiredCollateral(
+              BigNumber.from(metoken?.balancePooled),
+              BigNumber.from("1"),
+              BigNumber.from(metoken?.baseY),
+              parseCurrencyAsBigNumber(cost),
+              BigNumber.from(metoken?.reserveWeight),
+              BigNumber.from(metoken?.supply),
             );
       const formattedCurrency = formatCurrency(res.toString(), token);
       setCollateralAmount(formattedCurrency);
@@ -158,16 +164,16 @@ export const ServiceRow: FC<ServiceRowProps> = ({
         <Styled.ServicePriceColumn>
           {token === "DAI" ? (
             <div>
-              <Styled.ServiceTitle>
-                {Number(collateralAmount).toFixed(2)} ${token}
-              </Styled.ServiceTitle>
+              <Styled.ServicePrice>
+                {Number(collateralAmount).toFixed(2)} ${metoken.symbol}
+              </Styled.ServicePrice>
               <Styled.ServiceSubTitle>${cost.toFixed(2)} USD</Styled.ServiceSubTitle>
             </div>
           ) : (
             <div>
-              <Styled.ServiceTitle>
+              <Styled.ServicePrice>
                 {cost.toFixed(2)} ${token}
-              </Styled.ServiceTitle>
+              </Styled.ServicePrice>
               <Styled.ServiceSubTitle>
                 ${Number(collateralAmount).toFixed(2)} USD
               </Styled.ServiceSubTitle>

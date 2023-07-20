@@ -1,12 +1,12 @@
 import { Dispatch, FC, SetStateAction, useState } from "react";
 import { TIMEFRAMES } from "../CommunitySection/data";
-// import LineChartComponent from "./PriceDiscoveryChart";
 import { ILineChartData } from "./types";
 import { transformPriceDiscoverData } from "./utils";
 import theme from "styles/theme/theme";
 import { IMetokenDetails } from "utilities/types/metoken";
-import * as Styled from "./styles";
 import dynamic from "next/dynamic";
+import { fetchTokenHistory } from "hooks/useTokenHistory";
+import * as Styled from "./styles";
 
 const StepLineChart = dynamic(() => import("./TvlChart/index"), {
   ssr: false,
@@ -37,21 +37,31 @@ export const ChartComponent: FC<ChartSectionProps> = ({
 }) => {
   const [selectedChart, setSelectedChart] = useState(0);
 
+  const [refreshedData, setRefreshedData] = useState<any>(data);
+
+  const onTimeframeChange = async (frame: string) => {
+    const { data } = await fetchTokenHistory({
+      refresh: 0,
+      limit: 1000,
+      timeframe: frame,
+      metoken: metoken as any,
+    });
+    setTimeframe(frame);
+    setRefreshedData(data);
+  };
+
   const { chartData, currentValues } = transformPriceDiscoverData(
     data.latestState,
     data.candles?.length - 1,
   );
 
-  const { currentRate, balanceLocked, supply } = data.latestState || {
+  const { currentRate, supply, sellRate, spendRate } = refreshedData.latestState || {
     currentRate: { current: 0 },
     balanceLocked: { current: 0 },
     supply: { current: 0 },
+    sellRate: { current: 0 },
+    spendRate: { current: 0 },
   };
-
-  const currentSpendRate =
-    Number(supply.current) === 0
-      ? Number(balanceLocked.current)
-      : Number(currentRate.current) + Number(balanceLocked.current) / Number(supply.current);
 
   return (
     <Styled.ChartSection>
@@ -75,23 +85,23 @@ export const ChartComponent: FC<ChartSectionProps> = ({
       </Styled.ChartSelectInterface>
       {selectedChart === 0 && (
         <StepLineChart
-          firstLoadData={data.candles}
-          metoken={metoken}
+          data={refreshedData.candles}
           height={300}
           xKey="date"
           yKey="tvl"
           setTimeframe={setTimeframe}
           timeframe={timeframe}
+          onTimeframeChange={onTimeframeChange}
           timeframes={TIMEFRAMES}
           dataTypes={[
             {
-              change: data.latestState?.tvl?.change,
+              change: refreshedData.latestState?.tvl?.change,
               label: "Total Value Locked (TVL)",
               tooltip: "The total amount of collateral backing the meToken",
               value: Number(tvl),
             },
             {
-              change: data.latestState?.currentRate?.change,
+              change: refreshedData.latestState?.currentRate?.change,
               label: "Token Price",
               tooltip: "The current price of a meToken",
               value: tokenPrice,
@@ -121,17 +131,17 @@ export const ChartComponent: FC<ChartSectionProps> = ({
               legendColor: theme.palette.electric400,
             },
             {
-              change: data.latestState?.sellRate?.change,
+              change: sellRate?.change,
               label: "Sell rate",
               tooltip: "The current price of a meToken",
-              value: Number(data.latestState?.sellRate?.current),
+              value: Number(sellRate?.current),
               legendColor: theme.palette.red400,
             },
             {
-              change: data.latestState?.balanceLocked?.change,
+              change: spendRate?.change,
               label: "Spend rate",
               tooltip: "The total amount of collateral backing the meToken",
-              value: Number(currentSpendRate),
+              value: Number(spendRate?.current),
               legendColor: theme.palette.green400,
             },
             {

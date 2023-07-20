@@ -23,7 +23,7 @@ export const InteractionModal: FC<ITokenOwnershipModal> = ({ onClose, open, text
       }}
     >
       <Styled.CenterDiv>
-        <Spinner />
+        <Spinner color="#4486E9" height={40} margin={0} width={40} />
         <Styled.CreatingText variant="ui_text3">{text}</Styled.CreatingText>
         {txUrl ? (
           <Styled.Caption variant="ui_sm">

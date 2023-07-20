@@ -37,7 +37,7 @@ import { IOrbisProfile } from "utilities/types";
 
 const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO;
 const VAULT_CONTRACT = process.env.NEXT_PUBLIC_VAULT_CONTRACT || ADDRESS_ZERO;
-const CHAIN_ID = process.env.CHAIN_ID || 5;
+const CHAIN_ID = Number(process.env.CHAIN_ID) || 5;
 
 // Dinamic Components (with no SSR)
 const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
@@ -69,21 +69,16 @@ const liquidTokens: ISwappingToken[] = [
 export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) => {
   const [sourceInput, setSourceInput] = useState("");
   const [targetInput, setTargetInput] = useState("");
-  const [spendableHoldings, setSpendingHoldings] = useState("0");
-  const [sellableHoldings, setSellableHoldings] = useState("0");
   const [modalMessage, setModalMessage] = useState("");
   const [swapped, setSwapped] = useState(false);
   const [transactionUrl, setTransactionUrl] = useState("");
   const [hasApprovedDai, setHasApprovedDai] = useState(false);
-
-  const [newMeTokenBalance, setNewMeTokenBalance] = useState<any>();
 
   const { daiBalance, meTokenBalance, updateBalances } = balances;
 
   const { isConnected } = useAuth();
   const { address, provider, signer } = useWallet();
   const daiContract = useMetokenContract(DAI_CONTRACT, signer as Signer);
-  const metokenContract = useMetokenContract(metoken.address, signer as Signer);
   const { calculateMeTokensMinted, calculateAssetsReturned, mint, burn } = useFoundryContract();
 
   const [sourceToken, setSourceToken] = useState<ISwappingToken>(liquidTokens[0]);
@@ -98,54 +93,12 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
   const { pathname } = useRouter();
 
   useEffect(() => {
-    setSourceToken(liquidTokens[0]);
-    setTargetToken({
-      address: metoken.address,
-      image: metoken.image || "",
-      symbol: metoken.symbol,
-    });
-  }, [pathname, metoken]);
-
-  useEffect(() => {
     if (!provider || !address) return;
     if (!isConnected) return;
     (async () => {
-      const [daiAllowance, metokenBalance] = await Promise.all([
-        daiContract.allowance(address, VAULT_CONTRACT),
-        metokenContract.balanceOf(address),
-      ]);
+      const daiAllowance = await daiContract.allowance(address, VAULT_CONTRACT);
       const hasApproved = daiAllowance !== "0";
       setHasApprovedDai(hasApproved);
-
-      setNewMeTokenBalance(meTokenBalance);
-
-      // console.log("NEW BALANCE: ", meTokenBalance)
-
-      const sellableHoldingsUSD = await calculateAssetsReturned(
-        metoken.address,
-        metokenBalance,
-        address,
-      );
-      const spendableHoldingsUSD = await calculateAssetsReturned(
-        metoken.address,
-        metokenBalance,
-        metoken.ownerAddress,
-      );
-
-      setSellableHoldings(
-        formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
-      );
-      setSpendingHoldings(
-        formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
-      );
-
-      const swappingToken: ISwappingToken = {
-        address: metoken.address,
-        image: metoken.image || "",
-        symbol: metoken.symbol,
-      };
-      setTargetToken(swappingToken);
-      setSourceToken(liquidTokens[0]);
     })();
     // eslint-disable-next-line
   }, [metoken, provider, address, isConnected, VAULT_CONTRACT, pathname]);
@@ -172,7 +125,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
       }
       const receipt = await tx.wait(2);
       await updateBalances();
-      setTransactionUrl(getTransactionUrl(Number(CHAIN_ID), tx.hash));
+      setTransactionUrl(getTransactionUrl(CHAIN_ID, tx.hash));
       const dbPendingTx = await createBuyTransaction({
         to: metoken.ownerAddress,
         from: address,
@@ -186,7 +139,9 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
       }
       // await updateBalances();
       toast.success(`Minted ${sourceInput} ${metoken.symbol}`);
+      setModalMessage("");
       setSourceInput("0");
+      setTargetInput("0");
     } catch (error) {
       // eslint-disable-next-line no-console
       console.log(error);
@@ -202,12 +157,12 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
     // Burn metokens
     try {
       setModalMessage("Burning meTokens");
-      const tx = await burn(metoken.address, address, sourceInput);
+      const tx = await burn(metoken.address, sourceInput, address);
       if (!tx) {
         toast.error("Burn transaction failed");
         return;
       }
-      setTransactionUrl(getTransactionUrl(Number(CHAIN_ID), tx.hash));
+      setTransactionUrl(getTransactionUrl(CHAIN_ID, tx.hash));
 
       const dbPendingTx = await createSellTransaction({
         to: metoken.ownerAddress,
@@ -222,7 +177,9 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
       }
       await updateBalances();
       toast.success(`Burned ${sourceInput} ${metoken.symbol}`);
+      setModalMessage("");
       setSourceInput("0");
+      setTargetInput("0");
     } catch (error) {
       // eslint-disable-next-line no-console
       console.log(error);

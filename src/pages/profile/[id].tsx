@@ -70,25 +70,7 @@ const Profile = (props: ProfileProps) => {
     <MainLayout>
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
-          <ProfileContainer
-            token={meToken}
-            profile={profile}
-            id={id}
-            // socialLinks={{
-            //   github:
-            //     profile?.accounts?.find(
-            //       // TODO: Add type
-            //       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            //       (arr: any) => arr.host === 'github.com',
-            //     )?.id || '',
-            //   twitter:
-            //     profile?.accounts?.find(
-            //       // TODO: Add type
-            //       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            //       (arr: any) => arr.host === 'twitter.com',
-            //     )?.id || '',
-            // }}
-          />
+          <ProfileContainer token={meToken} profile={profile} id={id} />
           {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
               <TokenSwap
