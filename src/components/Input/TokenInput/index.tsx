@@ -29,7 +29,7 @@ const TokenInput = ({
           name={name}
           onChange={onChange}
           placeholder="0.00"
-          style={{ ...inputStyle }}
+          style={{ ...inputStyle, width: onMax ? "70%" : "" }}
           type={"string"}
           value={parsedValue}
         />
