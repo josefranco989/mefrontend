@@ -32,7 +32,7 @@ import { InteractionModal } from "components/InteractionModal";
 import { getTransactionUrl } from "web3/helpers";
 import * as Styled from "./styles";
 import makeBlockie from "ethereum-blockies-base64";
-import { IUseBalances } from "hooks/contracts/useBalances";
+import { IUseBalances, useBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
 
 const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO;
@@ -66,7 +66,7 @@ const liquidTokens: ISwappingToken[] = [
   },
 ];
 
-export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) => {
+export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile }) => {
   const [sourceInput, setSourceInput] = useState("");
   const [targetInput, setTargetInput] = useState("");
   const [modalMessage, setModalMessage] = useState("");
@@ -74,7 +74,10 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
   const [transactionUrl, setTransactionUrl] = useState("");
   const [hasApprovedDai, setHasApprovedDai] = useState(false);
 
-  const { daiBalance, meTokenBalance, updateBalances } = balances;
+  // const { daiBalance, meTokenBalance, updateBalances } = balances;
+  const { daiBalance, meTokenBalance, updateBalances } = useBalances(
+    metoken?.address || ADDRESS_ZERO,
+  );
 
   const { isConnected } = useAuth();
   const { address, provider, signer } = useWallet();
@@ -109,6 +112,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, balances, profile }) =>
     (async () => {
       const daiAllowance = await daiContract.allowance(address, VAULT_CONTRACT);
       const hasApproved = daiAllowance !== "0";
+      await updateBalances();
       setHasApprovedDai(hasApproved);
     })();
     // eslint-disable-next-line

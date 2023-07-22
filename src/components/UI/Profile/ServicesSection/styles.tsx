@@ -166,11 +166,15 @@ export const ServiceButtonColumn = styled("div")(() => ({
   justifyContent: "end",
   alignItems: "center",
   paddingRight: "8px",
+  [`@media(max-width: ${breakpoints.sm}px)`]: {
+    width: "100%",
+  },
 }));
 
 export const ServiceTitle = styled("div")(({ theme }) => ({
   ...theme.typography.ui_sm,
   marginBottom: "6px",
+  minWidth: "80px",
 }));
 
 export const ServicePrice = styled("div")(({ theme }) => ({
