@@ -66,7 +66,7 @@ const liquidTokens: ISwappingToken[] = [
   },
 ];
 
-export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile }) => {
+export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) => {
   const [sourceInput, setSourceInput] = useState("");
   const [targetInput, setTargetInput] = useState("");
   const [modalMessage, setModalMessage] = useState("");
@@ -78,6 +78,9 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile }) => {
   const { daiBalance, meTokenBalance, updateBalances } = useBalances(
     metoken?.address || ADDRESS_ZERO,
   );
+
+  console.log({ daiBalance, meTokenBalance });
+  console.log({ balances });
 
   const { isConnected } = useAuth();
   const { address, provider, signer } = useWallet();
