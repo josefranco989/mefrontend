@@ -69,7 +69,7 @@ const Profile = (props: ProfileProps) => {
 
   return (
     <MainLayout>
-      <HeadMeta />
+      <HeadMeta title={profile?.username} description={profile?.description} />
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
           <ProfileContainer token={meToken} profile={profile} id={id} />
