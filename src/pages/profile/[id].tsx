@@ -72,7 +72,7 @@ const Profile = (props: ProfileProps) => {
       <HeadMeta
         title={profile && profile.username !== "" ? profile.username : undefined}
         description={profile && profile.description !== "" ? profile.description : undefined}
-        image={parseIpfsImage(profile?.pfp || "")}
+        image={parseIpfsImage(profile?.cover || "")}
       />
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
