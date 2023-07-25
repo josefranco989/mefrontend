@@ -14,6 +14,7 @@ import { OrbisProfileProvider } from "contexts/Orbis";
 import { AuthProvider } from "contexts/Auth";
 // Toast
 import "react-toastify/dist/ReactToastify.css";
+import { Analytics } from "@vercel/analytics/react";
 import { ToastContainer } from "react-toastify";
 import { XmtpProvider } from "contexts/Xmtp";
 import { ChatProvider } from "contexts/Chat";
@@ -73,6 +74,7 @@ export default function MyApp(props: MyAppProps) {
                   {/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
                   <CssBaseline />
                   <Component {...pageProps} />
+                  <Analytics />
                   <ToastContainer />
                 </ThemeProvider>
               </CacheProvider>
