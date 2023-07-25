@@ -19,7 +19,7 @@ import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
 import { getMetokens } from "graphql/getMetokens";
 import { MeToken2 } from "web3/types";
 import { IOrbisProfile } from "utilities/types";
-import { formatCurrency, getOrbisProfileByAddress } from "utilities/helpers";
+import { formatCurrency, getOrbisProfileByAddress, parseIpfsImage } from "utilities/helpers";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
 import { CommunitySection } from "components/UI/Profile/CommunitySection";
@@ -69,7 +69,11 @@ const Profile = (props: ProfileProps) => {
 
   return (
     <MainLayout>
-      <HeadMeta title={profile?.username} description={profile?.description} />
+      <HeadMeta
+        title={profile && profile.username !== "" ? profile.username : undefined}
+        description={profile && profile.description !== "" ? profile.description : undefined}
+        image={parseIpfsImage(profile?.pfp || "")}
+      />
       <ProfilePageContainer>
         <ProfilePageContainerLeft>
           <ProfileContainer token={meToken} profile={profile} id={id} />

@@ -10,6 +10,7 @@ export const HeadMeta: FC<HeadMetaProps> = props => {
   const {
     title = "meTokens | Discover your true value",
     description = "Create your own personal token on the Ethereum blockchain. Monetize your time, attention, and labor. Invest in the success of others. meTokens is open source.",
+    image,
   } = props;
   const router = useRouter();
   const currentURL = `${process.env.NEXT_PUBLIC_FRONTEND_URL}${router?.asPath}`;
@@ -33,7 +34,7 @@ export const HeadMeta: FC<HeadMetaProps> = props => {
       <meta property="og:type" content="website" />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={currentURL} />
-      <meta property="og:image" content="https://www.metokens.com/banner.png" />
+      <meta property="og:image" content={image && image !== "" ? image : "/banner.png"} />
       <meta property="og:site_name" content={SITE_TITLE} />
       <meta property="og:locale" content="en_US" />
       <meta property="og:image:width" content="1200" />
@@ -42,9 +43,9 @@ export const HeadMeta: FC<HeadMetaProps> = props => {
 
       {/* BEGIN TWITTER */}
       <meta name="twitter:card" content="summary" />
-      <meta name="twitter:title" content="meTokens" />
-      <meta name="twitter:description" content="Discover your true value" />
-      <meta name="twitter:image" content="https://www.metokens.com/metokens_logo.png" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content="/metokens_logo.svg" />
       {/* END TWITTER */}
     </Head>
   );
