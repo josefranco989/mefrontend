@@ -32,7 +32,7 @@ import { InteractionModal } from "components/InteractionModal";
 import { getTransactionUrl } from "web3/helpers";
 import * as Styled from "./styles";
 import makeBlockie from "ethereum-blockies-base64";
-import { IUseBalances, useBalances } from "hooks/contracts/useBalances";
+import { IUseBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
 
 const DAI_CONTRACT = process.env.NEXT_PUBLIC_DAI_CONTRACT || ADDRESS_ZERO;
@@ -74,13 +74,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
   const [transactionUrl, setTransactionUrl] = useState("");
   const [hasApprovedDai, setHasApprovedDai] = useState(false);
 
-  // const { daiBalance, meTokenBalance, updateBalances } = balances;
-  const { daiBalance, meTokenBalance, updateBalances } = useBalances(
-    metoken?.address || ADDRESS_ZERO,
-  );
-
-  console.log({ daiBalance, meTokenBalance });
-  console.log({ balances });
+  const { daiBalance, meTokenBalance, updateBalances } = balances;
 
   const { isConnected } = useAuth();
   const { address, provider, signer } = useWallet();
