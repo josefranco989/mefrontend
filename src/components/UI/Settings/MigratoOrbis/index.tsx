@@ -13,13 +13,16 @@ const chainId = process.env.CHAIN_ID || "5";
 
 export const MigrateToOrbis: FC = () => {
   const { address, signer } = useWallet();
-  const { connect, updateOrbisPorifle, loading } = useOrbisContext();
+  const { isConnected, connect, updateOrbisPorifle, loading } = useOrbisContext();
   const { publicProfile, setProfileState, loading: authLoading } = useAuth();
 
   const initilizeOrbisProfile = async () => {
     if (!address || !signer) return;
     try {
-      await connect(signer);
+      if (!isConnected) {
+        await connect(signer);
+        return;
+      }
       const _metoken = await getOwnersMetoken(Number(chainId), address);
       const _userProfile = {
         address: address as string,
@@ -75,9 +78,13 @@ export const MigrateToOrbis: FC = () => {
             <>
               Loading... <ArrowRightOutlined sx={{ m: 0, p: 0 }} />
             </>
+          ) : isConnected ? (
+            <>
+              Connect Orbis <ArrowRightOutlined sx={{ m: 0, p: 0 }} />
+            </>
           ) : (
             <>
-              Update <ArrowRightOutlined sx={{ m: 0, p: 0 }} />
+              Update Profile <ArrowRightOutlined sx={{ m: 0, p: 0 }} />
             </>
           )}
         </Button>

@@ -27,31 +27,29 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
 
   useEffect(() => {
     const fetchBalance = async () => {
-      if (address) {
-        setIsLoading(true);
-
-        const sellableHoldingsUSD = await calculateAssetsReturned(
-          metoken.address,
-          BigNumber.from(meTokenBalance),
-          address,
-        );
-        const spendableHoldingsUSD = await calculateAssetsReturned(
-          metoken.address,
-          BigNumber.from(meTokenBalance),
-          metoken.ownerAddress,
-        );
-
-        setSellableHoldings(
-          formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
-        );
-        setSpendingHoldings(
-          formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
-        );
-        setIsLoading(false);
-      }
+      if (!address) return;
+      setIsLoading(true);
+      const sellableHoldingsUSD = await calculateAssetsReturned(
+        metoken.address,
+        BigNumber.from(meTokenBalance),
+        address,
+      );
+      const spendableHoldingsUSD = await calculateAssetsReturned(
+        metoken.address,
+        BigNumber.from(meTokenBalance),
+        metoken.ownerAddress,
+      );
+      setSellableHoldings(
+        formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
+      );
+      setSpendingHoldings(
+        formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
+      );
+      setIsLoading(false);
     };
     fetchBalance();
-  }, [metoken, meTokenBalance]);
+  }, [metoken.address]);
+
   return (
     <>
       <Styled.TokenSwapContainer>
@@ -76,7 +74,8 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
               <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
             ) : (
               <>
-                {formatCurrency(meTokenBalance.toString(), metoken.symbol)} &nbsp;{metoken.symbol}
+                {formatNumber(formatCurrency(meTokenBalance.toString(), metoken.symbol))} &nbsp;
+                {metoken.symbol}
               </>
             )}
           </Typography>
