@@ -7,7 +7,7 @@ import { useWallet } from "hooks/useWallet";
 import { IUseBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
 import { IMetokenDetails } from "utilities/types/metoken";
-import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+// import { useFoundryContract } from "hooks/contracts/useFoundryContract";
 import * as Styled from "./styles";
 
 interface BalanceBoxProps {
@@ -20,10 +20,10 @@ interface BalanceBoxProps {
 const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) => {
   const { address } = useWallet();
   const [isLoading, setIsLoading] = useState(false);
-  const [spendableHoldings, setSpendingHoldings] = useState("0");
-  const [sellableHoldings, setSellableHoldings] = useState("0");
+  // const [spendableHoldings, setSpendingHoldings] = useState("0");
+  // const [sellableHoldings, setSellableHoldings] = useState("0");
 
-  const { calculateAssetsReturned } = useFoundryContract();
+  // const { calculateAssetsReturned } = useFoundryContract();
 
   const { meTokenBalance } = balances;
 
@@ -32,27 +32,27 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
     const fetchBalance = async () => {
       if (!address) return;
       setIsLoading(true);
-      const sellableHoldingsUSD = await calculateAssetsReturned(
-        metoken.address,
-        meTokenBalance,
-        address,
-      );
-      const spendableHoldingsUSD = await calculateAssetsReturned(
-        metoken.address,
-        meTokenBalance,
-        metoken.ownerAddress,
-      );
-      setSellableHoldings(
-        formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
-      );
-      setSpendingHoldings(
-        formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
-      );
+      // const sellableHoldingsUSD = await calculateAssetsReturned(
+      //   metoken.address,
+      //   meTokenBalance,
+      //   address,
+      // );
+      // const spendableHoldingsUSD = await calculateAssetsReturned(
+      //   metoken.address,
+      //   meTokenBalance,
+      //   metoken.ownerAddress,
+      // );
+      // setSellableHoldings(
+      //   formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
+      // );
+      // setSpendingHoldings(
+      //   formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
+      // );
       setIsLoading(false);
     };
     fetchBalance();
     // eslint-disable-next-line
-  }, [metoken.address]);
+  }, [metoken.address, address]);
 
   return (
     <>
@@ -113,7 +113,13 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
                 {isLoading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
-                  <>${spendableHoldings}</>
+                  // <>${spendableHoldings}</>
+                  <>
+                    $
+                    {formatNumber(
+                      formatCurrency(metoken.spendableHoldingsUSD.toString(), metoken.symbol),
+                    )}
+                  </>
                 )}
               </Typography>
             </Styled.Stat>
@@ -147,7 +153,13 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
                 {isLoading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
-                  <>${sellableHoldings}</>
+                  // <>${sellableHoldings}</>
+                  <>
+                    $
+                    {formatNumber(
+                      formatCurrency(metoken.sellableHoldingsUSD.toString(), metoken.symbol),
+                    )}
+                  </>
                 )}
               </Typography>
             </Styled.Stat>
@@ -182,7 +194,13 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
                 {isLoading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
-                  <>${sellableHoldings}</>
+                  // <>${sellableHoldings}</>
+                  <>
+                    $
+                    {formatNumber(
+                      formatCurrency(metoken.sellableHoldingsUSD.toString(), metoken.symbol),
+                    )}
+                  </>
                 )}
               </Typography>
             </Styled.Stat>
