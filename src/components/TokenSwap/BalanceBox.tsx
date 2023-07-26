@@ -4,48 +4,40 @@ import theme from "styles/theme/theme";
 import { IconButton, Skeleton, Tooltip, Typography } from "@mui/material";
 import { InfoOutlined } from "@mui/icons-material";
 import { calculateAssetsReturned, formatCurrency, formatNumber } from "utilities/helpers";
-import { getBalance } from "web3/balance";
 import { useWallet } from "hooks/useWallet";
 import { BigNumber } from "ethers";
-import { useBalances } from "hooks/contracts/useBalances";
+import { IUseBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
+import { IMetokenDetails } from "utilities/types/metoken";
 
-const BalanceBox = ({
-  metoken,
-  isOwner,
-  profile,
-}: {
-  metoken: any;
-  isOwner: any;
+interface BalanceBoxProps {
+  metoken: IMetokenDetails;
+  isOwner: boolean;
   profile: IOrbisProfile | null;
-}) => {
-  const { provider, address } = useWallet();
+  balances: IUseBalances;
+}
+
+const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) => {
+  const { address } = useWallet();
   const [isLoading, setIsLoading] = useState(false);
-  const [balance, setBalance] = useState("0.0");
   const [spendableHoldings, setSpendingHoldings] = useState("0");
   const [sellableHoldings, setSellableHoldings] = useState("0");
 
-  const { daiBalance, meTokenBalance } = useBalances(metoken.address);
+  const { meTokenBalance } = balances;
 
   useEffect(() => {
     const fetchBalance = async () => {
       if (address) {
         setIsLoading(true);
-        const newBalance = await getBalance(provider, metoken.address, address);
-        const formattedBalance = formatNumber(
-          formatCurrency(newBalance.toString(), metoken.symbol),
-        );
-
-        setBalance(formattedBalance);
 
         const sellableHoldingsUSD = await calculateAssetsReturned(
           metoken.address,
-          BigNumber.from(newBalance),
+          BigNumber.from(meTokenBalance),
           address,
         );
         const spendableHoldingsUSD = await calculateAssetsReturned(
           metoken.address,
-          BigNumber.from(newBalance),
+          BigNumber.from(meTokenBalance),
           metoken.ownerAddress,
         );
 
@@ -59,7 +51,7 @@ const BalanceBox = ({
       }
     };
     fetchBalance();
-  }, [metoken, daiBalance, meTokenBalance]);
+  }, [metoken, meTokenBalance]);
   return (
     <>
       <Styled.TokenSwapContainer>
@@ -84,7 +76,7 @@ const BalanceBox = ({
               <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
             ) : (
               <>
-                {balance} &nbsp;{metoken.symbol}
+                {formatCurrency(meTokenBalance.toString(), metoken.symbol)} &nbsp;{metoken.symbol}
               </>
             )}
           </Typography>

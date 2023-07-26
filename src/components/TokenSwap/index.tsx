@@ -388,7 +388,9 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
         />
       </Styled.TokenSwapContainer>
 
-      {isConnected && <BalanceBox metoken={metoken} isOwner={isOwner} profile={profile} />}
+      {isConnected && (
+        <BalanceBox metoken={metoken} isOwner={isOwner} profile={profile} balances={balances} />
+      )}
     </>
   );
 };
