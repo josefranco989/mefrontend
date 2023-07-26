@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
-import * as Styled from "./styles";
 import theme from "styles/theme/theme";
 import { IconButton, Skeleton, Tooltip, Typography } from "@mui/material";
 import { InfoOutlined } from "@mui/icons-material";
-import { calculateAssetsReturned, formatCurrency, formatNumber } from "utilities/helpers";
+import { formatCurrency, formatNumber } from "utilities/helpers";
 import { useWallet } from "hooks/useWallet";
-import { BigNumber } from "ethers";
 import { IUseBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
 import { IMetokenDetails } from "utilities/types/metoken";
+import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import * as Styled from "./styles";
 
 interface BalanceBoxProps {
   metoken: IMetokenDetails;
@@ -23,20 +23,23 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
   const [spendableHoldings, setSpendingHoldings] = useState("0");
   const [sellableHoldings, setSellableHoldings] = useState("0");
 
+  const { calculateAssetsReturned } = useFoundryContract();
+
   const { meTokenBalance } = balances;
 
   useEffect(() => {
+    console.log("****************** Running useEffect");
     const fetchBalance = async () => {
       if (!address) return;
       setIsLoading(true);
       const sellableHoldingsUSD = await calculateAssetsReturned(
         metoken.address,
-        BigNumber.from(meTokenBalance),
+        meTokenBalance,
         address,
       );
       const spendableHoldingsUSD = await calculateAssetsReturned(
         metoken.address,
-        BigNumber.from(meTokenBalance),
+        meTokenBalance,
         metoken.ownerAddress,
       );
       setSellableHoldings(
@@ -48,6 +51,7 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
       setIsLoading(false);
     };
     fetchBalance();
+    // eslint-disable-next-line
   }, [metoken.address]);
 
   return (
