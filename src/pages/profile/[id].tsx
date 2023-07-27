@@ -9,7 +9,7 @@ import {
   ProfilePageTokenSwapContainer,
 } from "components/UI/Profile/styles";
 import ProfileContainer from "components/UI/Profile/ProfileContainer";
-import { TokenSwap } from "components/TokenSwap";
+// import { TokenSwap } from "components/TokenSwap";
 import { Divider, useMediaQuery } from "@mui/material";
 import { fetchTokenHistory } from "hooks/useTokenHistory";
 import { getMetoken } from "web3/metoken";
@@ -111,11 +111,11 @@ const Profile = (props: ProfileProps) => {
         <ProfilePageContainerRight>
           {sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap
+              {/* <TokenSwap
                 metoken={{ ...meToken, image: profile?.pfp }}
                 balances={balances}
                 profile={profile}
-              />
+              /> */}
             </ProfilePageTokenSwapContainer>
           )}
         </ProfilePageContainerRight>

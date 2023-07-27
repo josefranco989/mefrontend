@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import theme from "styles/theme/theme";
 import { IconButton, Skeleton, Tooltip, Typography } from "@mui/material";
 import { InfoOutlined } from "@mui/icons-material";
-import { formatCurrency, formatNumber } from "utilities/helpers";
+import { calculateAssetsReturned, formatCurrency, formatNumber } from "utilities/helpers";
 import { useWallet } from "hooks/useWallet";
 import { IUseBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
@@ -18,41 +18,40 @@ interface BalanceBoxProps {
 }
 
 const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) => {
-  const { address } = useWallet();
+  const { address, provider } = useWallet();
   const [isLoading, setIsLoading] = useState(false);
-  const spendableHoldings = "0";
-  const sellableHoldings = "0";
-  // const [spendableHoldings, setSpendingHoldings] = useState("0");
-  // const [sellableHoldings, setSellableHoldings] = useState("0");
+  const [spendableHoldings, setSpendingHoldings] = useState("0");
+  const [sellableHoldings, setSellableHoldings] = useState("0");
 
-  // const { calculateAssetsReturned } = useFoundryContract();
   const { meTokenBalance } = balances;
 
   useEffect(() => {
     const fetchBalance = async () => {
-      if (!address) return;
+      if (!address || !provider) return;
       setIsLoading(true);
-      // const sellableHoldingsUSD = await calculateAssetsReturned(
-      //   metoken.address,
-      //   meTokenBalance,
-      //   address,
-      // );
-      // const spendableHoldingsUSD = await calculateAssetsReturned(
-      //   metoken.address,
-      //   meTokenBalance,
-      //   metoken.ownerAddress,
-      // );
-      // setSellableHoldings(
-      //   formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
-      // );
-      // setSpendingHoldings(
-      //   formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
-      // );
+      const sellableHoldingsUSD = await calculateAssetsReturned(
+        provider,
+        metoken.address,
+        meTokenBalance,
+        address,
+      );
+      const spendableHoldingsUSD = await calculateAssetsReturned(
+        provider,
+        metoken.address,
+        meTokenBalance,
+        metoken.ownerAddress,
+      );
+      setSellableHoldings(
+        formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
+      );
+      setSpendingHoldings(
+        formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
+      );
       setIsLoading(false);
     };
     fetchBalance();
     // eslint-disable-next-line
-  }, [metoken.address, address]);
+  }, [metoken.address, address, provider]);
 
   return (
     <>

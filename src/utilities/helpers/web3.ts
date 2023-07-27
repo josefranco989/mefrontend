@@ -31,13 +31,14 @@ export const calculateMeTokensMinted = async (
 };
 
 export const calculateAssetsReturned = async (
+  provider: any,
   meTokenAddress: string,
   amountBurned: BigNumber,
   senderAddress: string,
 ): Promise<BigNumber> => {
   if (!(DIAMOND_CONTRACT && meTokenAddress && senderAddress)) return BigNumber.from("0");
   if (!meTokenAddress || !DIAMOND_CONTRACT) return BigNumber.from("0");
-  const provider = new providers.JsonRpcProvider(RPC_URLS[chainId]);
+  // const provider = new providers.JsonRpcProvider(RPC_URLS[chainId]);
   const abi = new utils.Interface([
     "function calculateAssetsReturned(address, uint256, address) external view returns (uint256)",
     "function getOwnerMeToken(address) external view returns(address)",
