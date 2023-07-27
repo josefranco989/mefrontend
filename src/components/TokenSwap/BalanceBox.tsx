@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import theme from "styles/theme/theme";
 import { IconButton, Skeleton, Tooltip, Typography } from "@mui/material";
 import { InfoOutlined } from "@mui/icons-material";
-import { calculateAssetsReturned, formatCurrency, formatNumber } from "utilities/helpers";
-import { useWallet } from "hooks/useWallet";
+import { formatCurrency, formatNumber } from "utilities/helpers";
 import { IOrbisProfile } from "utilities/types";
 import { IMetokenDetails } from "utilities/types/metoken";
 import { BigNumber } from "ethers";
+import { useHoldingsState } from "hooks/contracts/useHoldings";
 import * as Styled from "./styles";
 
 interface BalanceBoxProps {
@@ -17,36 +17,11 @@ interface BalanceBoxProps {
 }
 
 const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxProps) => {
-  const { address, provider } = useWallet();
-  const [isLoading, setIsLoading] = useState(false);
-  const [spendableHoldings, setSpendingHoldings] = useState("0");
-  const [sellableHoldings, setSellableHoldings] = useState("0");
-
-  useEffect(() => {
-    const fetchBalance = async () => {
-      if (!address || !provider) return;
-      setIsLoading(true);
-      const sellableHoldingsUSD = await calculateAssetsReturned(
-        metoken.address,
-        meTokenBalance,
-        address,
-      );
-      const spendableHoldingsUSD = await calculateAssetsReturned(
-        metoken.address,
-        meTokenBalance,
-        metoken.ownerAddress,
-      );
-      setSellableHoldings(
-        formatNumber(formatCurrency(sellableHoldingsUSD.toString(), metoken.symbol)),
-      );
-      setSpendingHoldings(
-        formatNumber(formatCurrency(spendableHoldingsUSD.toString(), metoken.symbol)),
-      );
-      setIsLoading(false);
-    };
-    fetchBalance();
-    // eslint-disable-next-line
-  }, [metoken.address, address, provider]);
+  const { sellableHoldings, spendableHoldings, loading } = useHoldingsState(
+    metoken.address,
+    meTokenBalance,
+    metoken.ownerAddress,
+  );
 
   return (
     <>
@@ -68,7 +43,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
             </Tooltip>
           </Styled.StatLeft>
           <Typography variant="ui_sm" color={theme.palette.glass900}>
-            {isLoading ? (
+            {loading ? (
               <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
             ) : (
               <>
@@ -104,7 +79,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
                 </Tooltip>
               </Styled.StatLeft>
               <Typography variant="ui_sm" color={theme.palette.glass400}>
-                {isLoading ? (
+                {loading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
                   <>${spendableHoldings}</>
@@ -138,7 +113,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
                 </Tooltip>
               </Styled.StatLeft>
               <Typography variant="ui_sm" color={theme.palette.glass400}>
-                {isLoading ? (
+                {loading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
                   <>${sellableHoldings}</>
@@ -173,7 +148,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
                 </Tooltip>
               </Styled.StatLeft>
               <Typography variant="ui_sm" color={theme.palette.glass400}>
-                {isLoading ? (
+                {loading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
                   <>${sellableHoldings}</>

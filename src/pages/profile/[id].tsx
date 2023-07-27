@@ -70,7 +70,7 @@ const Profile = (props: ProfileProps) => {
   return (
     <MainLayout>
       <HeadMeta
-        title={profile && profile.username !== "" ? profile.username : undefined}
+        title={profile && profile.username !== "" ? `${profile.username} | meTokens` : undefined}
         description={profile && profile.description !== "" ? profile.description : undefined}
         image={parseIpfsImage(profile?.cover || "")}
       />
