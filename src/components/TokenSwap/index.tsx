@@ -77,7 +77,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
   const { daiBalance, meTokenBalance, updateBalances } = balances;
 
   const { isConnected } = useAuth();
-  const { address, provider, signer } = useWallet();
+  const { address, signer } = useWallet();
   const daiContract = useMetokenContract(DAI_CONTRACT, signer as Signer);
   const { calculateMeTokensMinted, calculateAssetsReturned, mint, burn } = useFoundryContract();
 
@@ -104,19 +104,19 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
   }, [metoken.address]);
 
   useEffect(() => {
-    if (!provider || !address) return;
+    if (!address) return;
     if (!isConnected) return;
     (async () => {
       const daiAllowance = await daiContract.allowance(address, VAULT_CONTRACT);
       const hasApproved = daiAllowance !== "0";
-      await updateBalances();
+      // await updateBalances();
       setHasApprovedDai(hasApproved);
     })();
     // eslint-disable-next-line
-  }, [metoken, provider, address, isConnected, VAULT_CONTRACT, pathname]);
+  }, [metoken, address, isConnected, VAULT_CONTRACT, pathname]);
 
   const handleBuy = async () => {
-    if (!(address && provider)) return;
+    if (!address) return;
     // Approve DAI allowance if not already
     try {
       if (!hasApprovedDai) {
@@ -149,7 +149,6 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
         const dbCompleteTx = await completeTransaction({ hash: dbPendingTx.hash });
         if (!dbCompleteTx) console.log("Failed to update pending transaction in db");
       }
-      // await updateBalances();
       toast.success(`Minted ${sourceInput} ${metoken.symbol}`);
       setModalMessage("");
       setSourceInput("0");
@@ -165,7 +164,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
   };
 
   const handleSell = async () => {
-    if (!(address && provider)) return;
+    if (!address) return;
     // Burn metokens
     try {
       setModalMessage("Burning meTokens");
