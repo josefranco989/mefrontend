@@ -43,9 +43,9 @@ const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
   ssr: false,
 });
 
-// const BalanceBox = dynamic(() => import("./BalanceBox"), {
-//   ssr: false,
-// });
+const BalanceBox = dynamic(() => import("./BalanceBox"), {
+  ssr: false,
+});
 
 interface TokenSwapProps {
   metoken: IMetokenDetails;
@@ -299,8 +299,6 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
 
   const isOwner = metoken.ownerAddress?.toLowerCase() === address?.toLowerCase();
 
-  console.log(isOwner, profile);
-
   return (
     <>
       <Styled.TokenSwapContainer>
@@ -387,9 +385,14 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
         />
       </Styled.TokenSwapContainer>
 
-      {/* {isConnected && (
-        <BalanceBox metoken={metoken} isOwner={isOwner} profile={profile} balances={balances} />
-      )} */}
+      {isConnected && (
+        <BalanceBox
+          metoken={metoken}
+          isOwner={isOwner}
+          profile={profile}
+          meTokenBalance={balances.meTokenBalance}
+        />
+      )}
     </>
   );
 };
