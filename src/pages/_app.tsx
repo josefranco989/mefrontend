@@ -31,7 +31,7 @@ const isDev = process.env.NEXT_PUBLIC_ENV === "dev";
 const chainss = [isDev ? goerli : mainnet];
 
 const { provider } = configureChains(chainss, [
-  infuraProvider({ apiKey: process.env.INFURA_PROJECT_ID || "" }),
+  infuraProvider({ apiKey: process.env.NEXT_PUBLIC_INFURA_PROJECT_ID || "" }),
 ]);
 
 const client = createClient({

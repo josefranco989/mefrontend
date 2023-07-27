@@ -27,7 +27,6 @@ import { ArrowForward } from "@mui/icons-material";
 import SwapVertOutlinedIcon from "@mui/icons-material/SwapVertOutlined";
 import daiLog from "@public/images/logos/dai.png";
 import theme from "styles/theme/theme";
-import { useRouter } from "next/router";
 import { InteractionModal } from "components/InteractionModal";
 import { getTransactionUrl } from "web3/helpers";
 import * as Styled from "./styles";
@@ -44,9 +43,9 @@ const TokenInput = dynamic(() => import("../../components/Input/TokenInput"), {
   ssr: false,
 });
 
-const BalanceBox = dynamic(() => import("./BalanceBox"), {
-  ssr: false,
-});
+// const BalanceBox = dynamic(() => import("./BalanceBox"), {
+//   ssr: false,
+// });
 
 interface TokenSwapProps {
   metoken: IMetokenDetails;
@@ -90,8 +89,6 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
 
   const isSourceDai = sourceToken.symbol === "DAI";
 
-  const { pathname } = useRouter();
-
   // Reset source and target tokens when user goes from one profile page to a different profile.
   useEffect(() => {
     setSourceToken(liquidTokens[0]);
@@ -100,8 +97,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
       image: metoken.image || "",
       symbol: metoken.symbol,
     });
+    if (isConnected) updateBalances();
     // eslint-disable-next-line
-    // updateBalances();
   }, [metoken.address]);
 
   useEffect(() => {
@@ -114,7 +111,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
       setHasApprovedDai(hasApproved);
     })();
     // eslint-disable-next-line
-  }, [metoken, address, isConnected, VAULT_CONTRACT, pathname]);
+  }, [metoken, address, isConnected]);
 
   const handleBuy = async () => {
     if (!address) return;
@@ -302,6 +299,8 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
 
   const isOwner = metoken.ownerAddress?.toLowerCase() === address?.toLowerCase();
 
+  console.log(isOwner, profile);
+
   return (
     <>
       <Styled.TokenSwapContainer>
@@ -388,9 +387,9 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
         />
       </Styled.TokenSwapContainer>
 
-      {isConnected && (
+      {/* {isConnected && (
         <BalanceBox metoken={metoken} isOwner={isOwner} profile={profile} balances={balances} />
-      )}
+      )} */}
     </>
   );
 };
