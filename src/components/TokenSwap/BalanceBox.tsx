@@ -2,33 +2,29 @@ import React, { useEffect, useState } from "react";
 import theme from "styles/theme/theme";
 import { IconButton, Skeleton, Tooltip, Typography } from "@mui/material";
 import { InfoOutlined } from "@mui/icons-material";
-import { formatCurrency, formatNumber } from "utilities/helpers";
+import { calculateAssetsReturned, formatCurrency, formatNumber } from "utilities/helpers";
 import { useWallet } from "hooks/useWallet";
-import { IUseBalances } from "hooks/contracts/useBalances";
 import { IOrbisProfile } from "utilities/types";
 import { IMetokenDetails } from "utilities/types/metoken";
-import { useFoundryContract } from "hooks/contracts/useFoundryContract";
+import { BigNumber } from "ethers";
 import * as Styled from "./styles";
 
 interface BalanceBoxProps {
   metoken: IMetokenDetails;
   isOwner: boolean;
   profile: IOrbisProfile | null;
-  balances: IUseBalances;
+  meTokenBalance: BigNumber;
 }
 
-const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) => {
-  const { address } = useWallet();
+const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxProps) => {
+  const { address, provider } = useWallet();
   const [isLoading, setIsLoading] = useState(false);
   const [spendableHoldings, setSpendingHoldings] = useState("0");
   const [sellableHoldings, setSellableHoldings] = useState("0");
 
-  const { calculateAssetsReturned } = useFoundryContract();
-  const { meTokenBalance } = balances;
-
   useEffect(() => {
     const fetchBalance = async () => {
-      if (!address) return;
+      if (!address || !provider) return;
       setIsLoading(true);
       const sellableHoldingsUSD = await calculateAssetsReturned(
         metoken.address,
@@ -50,7 +46,7 @@ const BalanceBox = ({ metoken, isOwner, profile, balances }: BalanceBoxProps) =>
     };
     fetchBalance();
     // eslint-disable-next-line
-  }, [metoken.address, address]);
+  }, [metoken.address, address, provider]);
 
   return (
     <>
