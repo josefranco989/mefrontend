@@ -101,6 +101,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
       symbol: metoken.symbol,
     });
     // eslint-disable-next-line
+    updateBalances();
   }, [metoken.address]);
 
   useEffect(() => {
