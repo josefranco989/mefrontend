@@ -37,7 +37,6 @@ export const calculateAssetsReturned = async (
 ): Promise<BigNumber> => {
   if (!(DIAMOND_CONTRACT && meTokenAddress && senderAddress)) return BigNumber.from("0");
   if (!meTokenAddress || !DIAMOND_CONTRACT) return BigNumber.from("0");
-  console.log("Running calculateAssetsReturned");
   const provider = new providers.JsonRpcProvider(RPC_URLS[chainId]);
   const abi = new utils.Interface([
     "function calculateAssetsReturned(address, uint256, address) external view returns (uint256)",
