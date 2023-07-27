@@ -76,9 +76,6 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
 
   const { daiBalance, meTokenBalance, updateBalances } = balances;
 
-  // const balances = useBalances(metoken.address || ADDRESS_ZERO);
-  // const { daiBalance, meTokenBalance, updateBalances } = balances;
-
   const { isConnected } = useAuth();
   const { address, provider, signer } = useWallet();
   const daiContract = useMetokenContract(DAI_CONTRACT, signer as Signer);
