@@ -79,11 +79,11 @@ const Profile = (props: ProfileProps) => {
           <ProfileContainer token={meToken} profile={profile} id={id} />
           {!sm && meToken && (
             <ProfilePageTokenSwapContainer>
-              <TokenSwap
+              {/* <TokenSwap
                 metoken={{ ...meToken, image: profile?.pfp }}
                 balances={balances}
                 profile={profile}
-              />
+              /> */}
             </ProfilePageTokenSwapContainer>
           )}
           <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
