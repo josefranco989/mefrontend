@@ -19,9 +19,11 @@ interface BalanceBoxProps {
 const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxProps) => {
   const { sellableHoldings, spendableHoldings, loading } = useHoldingsState(
     metoken.address,
-    meTokenBalance,
     metoken.ownerAddress,
+    meTokenBalance,
   );
+
+  console.log({ sellableHoldings, spendableHoldings });
 
   return (
     <>
