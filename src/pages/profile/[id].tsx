@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+// import { useMemo, useState } from "react";
 import MainLayout from "components/Layouts/MainLayout";
 import { useRouter } from "next/router";
 import { breakpoints } from "styles/theme";
@@ -19,11 +19,12 @@ import { fetchUsers, getMigrationStatus, getPublicProfile } from "api/users";
 import { getMetokens } from "graphql/getMetokens";
 import { MeToken2 } from "web3/types";
 import { IOrbisProfile } from "utilities/types";
-import { formatCurrency, getOrbisProfileByAddress, parseIpfsImage } from "utilities/helpers";
+// import { formatCurrency, getOrbisProfileByAddress, parseIpfsImage } from "utilities/helpers";
+import { getOrbisProfileByAddress, parseIpfsImage } from "utilities/helpers";
 import { IMetokenDetails } from "utilities/types/metoken";
-import { BigNumber } from "ethers";
-import { CommunitySection } from "components/UI/Profile/CommunitySection";
-import { ChartComponent } from "components/UI/Profile/ChartsSection";
+// import { BigNumber } from "ethers";
+// import { CommunitySection } from "components/UI/Profile/CommunitySection";
+// import { ChartComponent } from "components/UI/Profile/ChartsSection";
 import { useBalances } from "hooks/contracts/useBalances";
 import { ADDRESS_ZERO } from "web3/constants";
 import { getResolvedAddress } from "web3/helpers";
@@ -45,25 +46,26 @@ const Profile = (props: ProfileProps) => {
   const sm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
   const id = Array.isArray(router.query.id) ? router.query.id[0] : router.query.id;
 
-  const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
+  // const [timeframe, setTimeframe] = useState(TIMEFRAMES[1]);
 
-  const { meToken, data, profile } = props;
+  const { meToken, profile } = props;
+  // const { meToken, data, profile } = props;
   const balances = useBalances(meToken?.address || ADDRESS_ZERO);
 
   // eslint-disable-next-line
-  const [tokenPrice, tvl] = useMemo(() => {
-    if (!meToken) return [0, 0];
-    const { symbol, balancePooled, balanceLocked, supply } = meToken;
+  // const [tokenPrice, tvl] = useMemo(() => {
+  //   if (!meToken) return [0, 0];
+  //   const { symbol, balancePooled, balanceLocked, supply } = meToken;
 
-    const numBalancePooled = formatCurrency(balancePooled, symbol);
-    const numSupply = formatCurrency(supply, symbol);
-    const tokenPrice = Number(numBalancePooled) / 0.5 / Number(numSupply);
+  //   const numBalancePooled = formatCurrency(balancePooled, symbol);
+  //   const numSupply = formatCurrency(supply, symbol);
+  //   const tokenPrice = Number(numBalancePooled) / 0.5 / Number(numSupply);
 
-    const tvl = BigNumber.from(balancePooled).add(BigNumber.from(balanceLocked));
-    const formattedTvl = formatCurrency(tvl.toString(), symbol);
+  //   const tvl = BigNumber.from(balancePooled).add(BigNumber.from(balanceLocked));
+  //   const formattedTvl = formatCurrency(tvl.toString(), symbol);
 
-    return [tokenPrice, Number(formattedTvl)];
-  }, [meToken]);
+  //   return [tokenPrice, Number(formattedTvl)];
+  // }, [meToken]);
 
   if (!id) return;
 
@@ -94,7 +96,7 @@ const Profile = (props: ProfileProps) => {
             balances={balances}
           />
           <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
-          <ChartComponent
+          {/* <ChartComponent
             data={data}
             metoken={meToken}
             tvl={tvl}
@@ -102,10 +104,10 @@ const Profile = (props: ProfileProps) => {
             fetchingTokenHistory={false}
             setTimeframe={setTimeframe}
             timeframe={timeframe}
-          />
+          /> */}
           <Divider style={{ marginBlock: "52px 40px", marginLeft: sm ? "32px" : "0px" }} />
           <div>
-            <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} />
+            {/* <CommunitySection metoken={meToken} tokenPrice={tokenPrice} ownerAddress={id} /> */}
           </div>
         </ProfilePageContainerLeft>
         <ProfilePageContainerRight>
