@@ -19,8 +19,6 @@ export const useHoldingsState = (
   const { address } = useWallet();
   const { isConnected } = useAuth();
 
-  console.log({ meTokenAddress, userBalance, ownerAddress });
-
   const [loading, setLoading] = useState(false);
   const [sellableHoldings, setSellableHoldings] = useState<BigNumber>(BigNumber.from("0"));
   const [spendableHoldings, setSpendableHoldings] = useState<BigNumber>(BigNumber.from("0"));
@@ -31,7 +29,7 @@ export const useHoldingsState = (
       await fetchHoldings();
     })();
     // eslint-disable-next-line
-  }, [address, isConnected]);
+  }, [address, isConnected, userBalance]);
 
   const fetchHoldings = async () => {
     console.log("Running fetchHoldings");

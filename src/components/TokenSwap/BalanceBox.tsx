@@ -23,8 +23,6 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
     meTokenBalance,
   );
 
-  console.log({ sellableHoldings, spendableHoldings });
-
   return (
     <>
       <Styled.TokenSwapContainer>
