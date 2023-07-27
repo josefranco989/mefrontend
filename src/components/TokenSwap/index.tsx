@@ -102,7 +102,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
   }, [metoken.address]);
 
   useEffect(() => {
-    if (!address || !isConnected) return;
+    if (!address) return;
     (async () => {
       const daiAllowance = await daiContract.allowance(address, VAULT_CONTRACT);
       const hasApproved = daiAllowance !== "0";
@@ -110,7 +110,7 @@ export const TokenSwap: FC<TokenSwapProps> = ({ metoken, profile, balances }) =>
       setHasApprovedDai(hasApproved);
     })();
     // eslint-disable-next-line
-  }, [address, isConnected]);
+  }, [address]);
 
   const handleBuy = async () => {
     if (!address) return;
