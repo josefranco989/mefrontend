@@ -82,7 +82,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
                 {loading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
-                  <>${spendableHoldings}</>
+                  <>${formatNumber(formatCurrency(spendableHoldings.toString(), metoken.symbol))}</>
                 )}
               </Typography>
             </Styled.Stat>
@@ -116,7 +116,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
                 {loading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
-                  <>${sellableHoldings}</>
+                  <>${formatNumber(formatCurrency(sellableHoldings.toString(), metoken.symbol))}</>
                 )}
               </Typography>
             </Styled.Stat>
@@ -151,7 +151,7 @@ const BalanceBox = ({ metoken, isOwner, profile, meTokenBalance }: BalanceBoxPro
                 {loading ? (
                   <Skeleton variant="text" sx={{ fontSize: "14px" }} width={40} />
                 ) : (
-                  <>${sellableHoldings}</>
+                  <>${formatNumber(formatCurrency(sellableHoldings.toString(), metoken.symbol))}</>
                 )}
               </Typography>
             </Styled.Stat>
