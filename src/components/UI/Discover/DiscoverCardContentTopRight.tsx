@@ -1,5 +1,5 @@
 import { styled } from "@mui/material/styles";
-import { Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { formatNumber } from "utilities/helpers";
 import theme from "styles/theme/theme";
 
@@ -17,27 +17,16 @@ const DiscoverCardContentTopRightContainer = styled("div")(({}) => ({
 const DiscoverCardContentTopRight = ({ tvl, tvlChange = 0 }: DiscoverCardContentTopRightProps) => {
   return (
     <DiscoverCardContentTopRightContainer>
-      <>
-        <Typography
-          variant="ui_text5"
-          sx={{
-            display: "flex",
-            gap: "4px",
-          }}
-        >
-          ${formatNumber(tvl || "0")}
-        </Typography>
+      <Box sx={{ display: "flex", gap: "6px" }}>
+        <Typography variant="ui_text5">${formatNumber(tvl || "0")}</Typography>
         <Typography
           variant="ui_text5"
           color={tvlChange >= 0 ? theme.palette.green400 : theme.palette.red400}
-          sx={{
-            display: "flex",
-            gap: "4px",
-          }}
         >
-          {tvlChange >= 0 ? "+" : "-"} {formatNumber(tvlChange)}%
+          {tvlChange >= 0 ? "+" : "-"}
+          {formatNumber(tvlChange, 0)}%
         </Typography>
-      </>
+      </Box>
       <Typography variant="ui_xs" sx={{ marginTop: "8px" }}>
         TVL
       </Typography>
