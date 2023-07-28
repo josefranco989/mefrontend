@@ -10,7 +10,6 @@ import {
 import { IInitializeUserArgs, ISettings, IUpdateSettingsArgs } from "api/users/types";
 import { useOrbisContext } from "contexts/Orbis";
 import { IOrbisFollowers, IOrbisFollowing } from "contexts/Orbis/types";
-import { useXmtp } from "contexts/Xmtp";
 import { useWallet } from "hooks/useWallet";
 import { clearLocalStorage, getOrbisData } from "utilities/helpers";
 import { IOrbisProfile, IPublicProfile, IRole } from "utilities/types";
@@ -39,7 +38,6 @@ interface IAuthContext {
   hasMigrated: boolean;
   followers: IOrbisFollowers[] | undefined;
   followings: IOrbisFollowing[] | undefined;
-  unreadMessages: number | undefined;
   settings: ISettings | undefined;
   userMeToken: IUserMeToken | null;
 }
@@ -66,7 +64,6 @@ export const AuthContext = createContext<IAuthContext>({
   hasMigrated: false,
   followers: undefined,
   followings: undefined,
-  unreadMessages: undefined,
   settings: undefined,
   userMeToken: null,
 });
@@ -103,9 +100,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [role, setRole] = useState<IRole>(IRole.GUEST);
   // Logged User meToken:
   const [userMeToken, setUserMeToken] = useState<IUserMeToken | null>(null);
-  // FIXME: Experimental
-  const [unreadMessages, setUnreadMessages] = useState(0);
-  const { connectXmtp, initXmtp, conversations } = useXmtp();
 
   const connectWallet = async (connector: Connector, chainId: number) => {
     try {
@@ -146,12 +140,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
           name: _userMeToken.name,
           symbol: _userMeToken.symbol,
         });
-      }
-
-      if (signer) {
-        connectXmtp(signer);
-        await initXmtp(signer);
-        setUnreadMessages(conversations.length);
       }
       if (data && _hasMigrated) {
         const { profile: _profile, followings: _followings, followers: _followers } = data;
@@ -341,7 +329,6 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         hasMigrated,
         followers,
         followings,
-        unreadMessages,
         settings,
         userMeToken,
       }}
