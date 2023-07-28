@@ -102,7 +102,10 @@ const Discover = (props: DiscoverPageProps) => {
                             tokenCreator={ownerName}
                             tokenSymbol={metoken.symbol}
                           />
-                          <DiscoverCardContentTopRight tvlChange={metoken.tvl.change} />
+                          <DiscoverCardContentTopRight
+                            tvl={metoken.tvl.current}
+                            tvlChange={metoken.tvl.change}
+                          />
                         </DiscoverCardContentTop>
 
                         <DiscoverCardDescriptionText descriptionText={description} />
