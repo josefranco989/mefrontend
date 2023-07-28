@@ -6,7 +6,7 @@ import { ServiceRow } from "./ServiceRow";
 import { useWallet } from "hooks/useWallet";
 import { useRouter } from "next/router";
 import { IUseBalances } from "hooks/contracts/useBalances";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import theme from "styles/theme/theme";
 import Image from "next/image";
 import { SendFundsModal } from "components/SendFundsModal";
@@ -131,8 +131,13 @@ const ServicesComponent = ({
     : "0";
 
   const isOwner = metoken?.ownerAddress?.toLowerCase() === address?.toLowerCase();
+  const [selectedService, setSelectedService] = useState(0);
 
-  const [selectedService, setSelectedService] = useState(isOwner ? 1 : 0);
+  useEffect(() => {
+    setSelectedService(metoken?.ownerAddress?.toLowerCase() === address?.toLowerCase() ? 1 : 0);
+  }, [metoken]);
+
+  console.log("meToken: ", metoken?.ownerAddress, selectedService, isOwner);
 
   return (
     <>
