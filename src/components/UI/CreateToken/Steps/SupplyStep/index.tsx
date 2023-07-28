@@ -15,6 +15,7 @@ import Button from "components/Button";
 import TokenInput from "components/Input/TokenInput";
 import { ICreateTokenData } from "../../types";
 import { formatNumber } from "utilities/helpers";
+import { useOrbisContext } from "contexts/Orbis";
 
 interface SupplyStepInput {
   createTokenData: ICreateTokenData;
@@ -36,6 +37,7 @@ const SupplyStep = ({
   handleComplete,
 }: SupplyStepInput) => {
   const isMobile = !useMediaQuery(`(min-width: ${breakpoints.sm}px)`);
+  const { isConnected } = useOrbisContext();
 
   const [isInvesting, setIsInvesting] = useState(false);
   const { depositAmount, tokenSymbol } = createTokenData;
@@ -138,7 +140,7 @@ const SupplyStep = ({
           <Button style={{ backgroundColor: "white", color: "black" }} onClick={() => setStep(3)}>
             <img src="/images/icons/back.png" alt="back" width={"20"} />
           </Button>
-          <Button onClick={handleComplete}>Mint</Button>
+          <Button onClick={handleComplete}>{isConnected ? "Mint" : "Connect to Orbis"}</Button>
         </ButtonWrapper>
       </InputContainer>
     </ProfileWrapper>
