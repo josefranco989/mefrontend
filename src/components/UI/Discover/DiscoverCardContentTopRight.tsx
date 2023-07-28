@@ -1,9 +1,10 @@
 import { styled } from "@mui/material/styles";
 import { Typography } from "@mui/material";
 import { formatNumber } from "utilities/helpers";
+import theme from "styles/theme/theme";
 
 interface DiscoverCardContentTopRightProps {
-  tokenTVL?: string;
+  tvlChange?: number;
 }
 
 const DiscoverCardContentTopRightContainer = styled("div")(({}) => ({
@@ -12,17 +13,18 @@ const DiscoverCardContentTopRightContainer = styled("div")(({}) => ({
   flexDirection: "column",
 }));
 
-const DiscoverCardContentTopRight = ({ tokenTVL }: DiscoverCardContentTopRightProps) => {
+const DiscoverCardContentTopRight = ({ tvlChange = 0 }: DiscoverCardContentTopRightProps) => {
   return (
     <DiscoverCardContentTopRightContainer>
       <Typography
         variant="ui_text5"
+        color={tvlChange >= 0 ? theme.palette.green400 : theme.palette.red400}
         sx={{
           display: "flex",
           gap: "4px",
         }}
       >
-        ${formatNumber(tokenTVL || 0)}
+        ${formatNumber(tvlChange)}
       </Typography>
       <Typography variant="ui_xs" sx={{ marginTop: "8px" }}>
         TVL
