@@ -130,8 +130,6 @@ const ServicesComponent = ({
     ? formatCurrency(balances.meTokenBalance.toString(), metoken.symbol)
     : "0";
 
-  // const isOwner = metoken?.ownerAddress?.toLowerCase() === address?.toLowerCase();
-
   const [isOwner, setIsOwner] = useState(false);
   const [selectedService, setSelectedService] = useState(0);
 
@@ -140,8 +138,6 @@ const ServicesComponent = ({
     setIsOwner(isMeTokenOwner);
     setSelectedService(isMeTokenOwner ? 1 : 0);
   }, [metoken]);
-
-  console.log("meToken: ", metoken?.ownerAddress, selectedService, isOwner);
 
   return (
     <>
