@@ -4,28 +4,17 @@ import MenuIcon from "@mui/icons-material/Menu";
 import SearchIcon from "@mui/icons-material/Search";
 import { useMediaQuery } from "@mui/material";
 import { useWallet } from "hooks/useWallet";
-import { useAuth } from "contexts/Auth";
 import { WalletConnectButton } from "components/WalletButton";
 import SearchBox from "components/SearchBox";
 import { Breakpoints } from "styles/theme/breakpoints";
 import { DiscoverLocation, InboxLocation } from "Locations";
 import * as Styled from "./styles";
 
-// const settings = ["Profile", "Account", "Dashboard", "Logout"];
-
-// const MeTokensNavbar = styled(AppBar)<AppBarProps>(({ theme }) => ({
-//   zIndex: 999,
-// }));
-
-// const MeTokensNavbarContainer = styled(Container)<ContainerProps>(({ theme }) => ({
-//   borderBottom: 1,
-//   borderColor: theme.palette.glass100,
-//   zIndex: 999,
-// }));
-
 function ResponsiveAppBar({ handleDrawerToggle }: { handleDrawerToggle: any }) {
   const { isConnected } = useWallet();
-  const { unreadMessages } = useAuth();
+
+  // TODO Find out what to do for this. Initializing to 0 temporarily.
+  const unreadMessages = 0;
 
   const router = useRouter();
   const sm = useMediaQuery(`(min-width: ${Breakpoints.sm}px)`);

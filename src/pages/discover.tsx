@@ -103,8 +103,8 @@ const Discover = (props: DiscoverPageProps) => {
                             tokenSymbol={metoken.symbol}
                           />
                           <DiscoverCardContentTopRight
-                            // FIXME: Must use hook
-                            tokenTVL={metoken.tvl.current}
+                            tvl={metoken.tvl.current}
+                            tvlChange={metoken.tvl.change}
                           />
                         </DiscoverCardContentTop>
 

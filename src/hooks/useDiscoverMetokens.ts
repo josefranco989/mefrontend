@@ -1,6 +1,6 @@
 import { fetchUsers } from "api/users";
 import { getMetokens } from "graphql/getMetokens";
-import { getOrbisProfileByAddress } from "utilities/helpers";
+import { calculatePercentageChange, getOrbisProfileByAddress } from "utilities/helpers";
 import { IOrbisProfile } from "utilities/types";
 import { MeTokenCardNew } from "utils/types";
 import { MeToken2 } from "web3/types";
@@ -48,12 +48,9 @@ export const fetchDiscoverMeTokens = async ({
 
       if (!_profile) return result;
 
-      // FIXME: Solve TVL Hook
-      const tvlChange = 0;
-      // const tvlChange = calculateTVLChange(subgraphToken);
+      const tvlChange = calculateTVLChange(subgraphToken);
       const viewMeToken: MeTokenCardNew = {
         id: index + 1,
-        // cta: () => router.push(ProfileLocation(address || '')),
         ownerName: _profile.username || "",
         ownerAddress: address,
         description: _profile.description || "",
@@ -78,4 +75,10 @@ export const fetchDiscoverMeTokens = async ({
     console.log("errored on: ", e);
     return { formattedTokens: [], error: true };
   }
+};
+
+const calculateTVLChange = (token?: MeToken2) => {
+  if (!token) return 0;
+  const start = token.before[0] ?? token.after[token.after.length - 1];
+  return calculatePercentageChange(token?.state?.tvl || 0, start.last.tvl);
 };

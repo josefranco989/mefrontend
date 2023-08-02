@@ -4,7 +4,7 @@ import { ReactNode, createContext, useCallback, useContext, useEffect, useState 
 import { IOrbisProfile, KeyValuePair } from "utilities/types";
 
 import { IOrbisContext, IOrbisFollowers, IOrbisFollowing } from "./types";
-import { getMigrationStatus, setUserAttribute } from "api/users";
+import { setUserAttribute } from "api/users";
 import { getOrbisDidByAddress } from "utilities/helpers";
 
 export const OrbisContext = createContext<IOrbisContext>({
@@ -33,11 +33,13 @@ interface OrbisProfileProviderProps {
 }
 
 export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ children }) => {
-  const { address, isConnected: walletConnected, signer } = useWallet();
+  const { address, signer } = useWallet();
+  // TODO Remove profile from here, profile is used from auth provider.
   const [profile, setProfile] = useState<IOrbisProfile>();
   const [isUpdating, setIsUpdating] = useState(false);
   const [isConnecting, setIsConnecting] = useState(false);
   const [isConnected, setIsConnected] = useState(false);
+  // TODO Remove migrationStatus from here, migrationStatus is used from auth provider, check if migrationStatus is being used from here in the app.
   const [migrationStatus, setMigrationStatus] = useState(true);
   const [errors, setErrors] = useState<KeyValuePair<string>>({});
   const [followers, setFollowers] = useState<IOrbisFollowers[]>([]);
@@ -165,13 +167,10 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
     [userDid, isConnected],
   );
 
+  // Load followers and followings when orbis is connected.
   useEffect(() => {
-    if (!address || !walletConnected) return;
-    const load = async () => {
-      await connect();
-      const status = await getMigrationStatus(address);
-      setMigrationStatus(status);
-      if (!status) return;
+    if (!isConnected || !address) return;
+    const fetchOrbisDetails = async () => {
       await connect();
       const did = await getOrbisDidByAddress(address);
       setUserDid(did);
@@ -180,9 +179,25 @@ export const OrbisProfileProvider: React.FC<OrbisProfileProviderProps> = ({ chil
       if (followingStatus === 200) setFollowings(following);
       if (followersStatus === 200) setFollowers(followers);
     };
-    load();
+    fetchOrbisDetails();
     // eslint-disable-next-line
-  }, [walletConnected, address]);
+  }, [isConnected]);
+
+  // When wallet is connected, check if Orbis already has a stored signature and connect.
+  useEffect(() => {
+    if (!address) return;
+    const fetchOrbisDetails = async () => {
+      const storedRes = await orbis.isConnected();
+      if (storedRes.status === 200) {
+        const profile = storedRes.details.profile as IOrbisProfile;
+        setProfile(profile);
+        setIsConnected(true);
+        return;
+      }
+    };
+    fetchOrbisDetails();
+    // eslint-disable-next-line
+  }, [address]);
 
   const loading = isConnecting || isUpdating;
 
